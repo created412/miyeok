@@ -1,4 +1,4 @@
-/* 미역 극장 시안 3종 — style.css 위에 덮어씀 */
+/* 미역 극장 시안 3종 — style.css 위에 덮어씀. 이 파일은 github.com/created412/miyeok 에서 고치면 홈피에 바로 반영됩니다. */
 
 /* 공통: 레일은 C에서만, 필름 카운트다운도 C에서만 */
 html:not([data-d="c"]){--rail:0px}
