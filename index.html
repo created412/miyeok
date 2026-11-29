@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미역 극장 | 미디어와 역사수업실천모임</title>
+<meta name="description" content="영화, 예능, 뮤지컬, 게임, 사진, 독서로 배우는 역사 수업. 미역 선생님들이 만든 수업 자료를 모두 상영합니다.">
+<meta name="theme-color" content="#07140e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miyeok.pages.dev/">
+<meta property="og:site_name" content="미역">
+<meta property="og:title" content="미역 | 미디어와 역사수업실천모임">
+<meta property="og:description" content="영화, 예능, 뮤지컬, 게임, 사진, 독서로 배우는 역사 수업. 미역 선생님들이 만든 수업 자료 모음">
+<meta property="og:image" content="https://miyeok.pages.dev/og.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css?v=23">
+<link rel="stylesheet" href="/theme.css?v=23">
+<script>(function(){var d=(new URLSearchParams(location.search).get('d')||localStorage.getItem('miyeok-design')||'a').toLowerCase();if('abc'.indexOf(d)<0||d.length!==1)d='a';document.documentElement.dataset.d=d;})();</script>
+</head>
+<body class="is-loading">
+<div class="grain" aria-hidden="true"></div>
+
+<div class="leader" id="leader" aria-hidden="true">
+  <div class="leader-ring"><div class="leader-sweep"></div><span class="leader-num">3</span></div>
+  <i class="leader-h"></i><i class="leader-v"></i>
+  <span class="leader-tc mono">MIYEOK CINEMA — REEL 01</span>
+</div>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="cur cur-l"></div><div class="cur cur-r"></div>
+  <div class="valance"></div>
+  <div class="cur-sign" id="curSign"><span class="cur-k mono">MIYEOK CINEMA</span><b class="cur-t">미역 극장</b><span class="cur-s">곧 막이 오릅니다</span></div>
+</div>
+
+<div class="shutter" id="shutter" aria-hidden="true"><span class="shutter-label"></span></div>
+
+<aside class="rail" aria-hidden="true"><span class="rail-txt">MIYEOK CINEMA — MEDIA &amp; HISTORY CLASSROOM</span></aside>
+
+<header class="hd" id="hd">
+  <a class="logo" href="#/" data-cursor="로비"><span class="logo-k">미역 극장</span><span class="logo-dot"></span></a>
+  <nav class="hd-nav" id="hdnav" aria-label="상영관"></nav>
+  <div class="hd-act">
+    <button class="hd-btn" id="openSearch" data-cursor="찾기"><span class="mono">SEARCH</span><b>찾기</b></button>
+    <button class="hd-btn burger" id="openMenu" aria-label="전체 메뉴" data-cursor="안내"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-in">
+    <p class="mono menu-k">PROGRAM — 상영관 안내</p>
+    <ol class="menu-list" id="menuList"></ol>
+    <div class="menu-foot mono"><a href="#/about">모임 소개</a><span id="menuCount"></span></div>
+  </div>
+</div>
+
+<div class="search" id="search" aria-hidden="true">
+  <div class="search-in">
+    <div class="search-top"><span class="mono">BOX OFFICE — 상영작 찾기</span><button class="search-x" id="closeSearch" data-cursor="닫기">닫기 ✕</button></div>
+    <input id="q" type="search" placeholder="무엇을 수업하세요?" autocomplete="off" aria-label="자료 검색">
+    <div class="search-chips mono" id="chips"></div>
+    <p class="search-count mono" id="qcount"></p>
+    <div class="search-res" id="qres"></div>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+<main id="app"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script src="/data.js?v=23"></script>
+<script src="/theme.js?v=23"></script>
+<script src="/app.js?v=23"></script>
+</body>
+</html>
