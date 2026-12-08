@@ -1,8 +1,8 @@
 /* 미역 극장 — 시안 4종 (A 막이 오르는 극장 / B 매표소 / C 네온 간판 / D 미역 벨벳 극장 = A+B) */
 (function () {
   'use strict';
-  const D = document.documentElement.dataset.d || 'a';
-  try { localStorage.setItem('miyeok-design', D); } catch (e) {}
+  const D = document.documentElement.dataset.d || 'd';
+  try { localStorage.setItem('miyeok-design2', D); } catch (e) {}
   const NAMES = { a: '막이 오르는 극장', b: '매표소', c: '네온 간판', d: '벨벳 극장' };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -15,7 +15,7 @@
   bar.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return; e.preventDefault();
     const k = a.dataset.k; if (k === D) return;
-    try { localStorage.setItem('miyeok-design', k); sessionStorage.removeItem('miyeok-intro-' + k); } catch (err) {}
+    try { localStorage.setItem('miyeok-design2', k); sessionStorage.removeItem('miyeok-intro-' + k); } catch (err) {}
     location.href = location.pathname + '?d=' + k + location.hash;
   });
 

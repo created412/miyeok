@@ -16,7 +16,7 @@ html[data-d="c"] body:not(.is-loading) .leader{display:grid}
 .pick a b{font-family:var(--m);font-size:12px;opacity:.7}
 .pick a:hover{background:rgba(255,255,255,.12)}
 .pick a.on{background:#eef4ea;color:#0a1410}
-@media (max-width:640px){.pick-k{display:none}.pick a{padding:8px 11px;font-size:12px}.pick{bottom:10px}}
+@media (max-width:640px){.pick-k,.pick a span{display:none}.pick a{padding:8px 16px;font-size:12px}.pick{bottom:10px}}
 
 /* 무대 막 (시안 A) */
 .curtain{display:none;position:fixed;inset:0;z-index:180;overflow:hidden;pointer-events:none}
@@ -438,7 +438,9 @@ html[data-mode="night"] .heroD .dneon{display:flex;position:absolute;z-index:3;r
 .ds-hint{margin:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;font-size:13.5px;font-weight:500;letter-spacing:.06em;color:rgba(236,230,210,.78)}
 .ds-hint b{font-weight:700;color:#E8D49A}
 .ds-hint i{width:3px;height:3px;border-radius:50%;background:rgba(201,164,92,.7)}
-@media (max-width:560px){.ds-hint{flex-wrap:nowrap;white-space:nowrap;font-size:11px;letter-spacing:0;gap:6px}}
+@media (max-width:560px){.ds-hint{flex-wrap:nowrap;white-space:nowrap;font-size:11px;letter-spacing:0;gap:6px}
+  /* 좁은 화면: 글자가 티켓 테두리에 걸리지 않게 최소 크기를 풀고 티켓 폭에 맞춤 */
+  .ds-house{margin-top:1.6cqw;font-size:2cqw}.ds-orn{margin:.8cqw 0}.ds-sub{margin-top:.8cqw;font-size:2.4cqw}.ds-info{margin-top:1.2cqw;font-size:2.7cqw}.ds-ad,.ds-no{font-size:1.7cqw;letter-spacing:.06em}.ds-title{width:48cqw}}
 .ds-skip{position:absolute;right:22px;bottom:76px;z-index:7;pointer-events:auto;font-size:13px;font-weight:700;color:#cfc6a8;border:1px solid rgba(232,210,154,.4);border-radius:999px;padding:10px 16px;background:rgba(10,13,6,.6)}
 .ds-skip:hover{color:#12160B;background:var(--gold2)}
 #dstage.settled .ds-skip{display:none}
