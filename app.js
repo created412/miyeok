@@ -9,7 +9,7 @@
     { id: 1, key: '1 영화·예능', name: '영화·예능', en: 'FILM & TV', peek: 'covers/movie-korea.webp' },
     { id: 2, key: '2 독서활동', name: '독서활동', en: 'READING', peek: 'covers/josaengtam.jpg' },
     { id: 3, key: '3 교과서 연계', name: '교과서 연계', en: 'TEXTBOOK', peek: 'covers/mirae-east.webp' },
-    { id: 4, key: '4 史AI연구소', name: '史AI연구소', en: 'AI LAB', peek: '' },
+    { id: 4, key: '4 史AI연구소', name: '史AI연구소', en: 'AI LAB', peek: 'covers/lab-arcade.webp' },
     { id: 5, key: '5 자료집·교육자료', name: '자료집·교육자료', en: 'ARCHIVE', peek: 'covers/ticket-world.webp' },
   ];
   const CHIPS = ['1987', '병인양요', '홀로코스트', '런닝맨', '이슬람', '꼬꼬무', '뮤지컬', '조생탐', '세계 대전', '5·18'];
@@ -209,6 +209,22 @@
       <div class="tk-foot"><div class="tags">${tags(it)}</div><div class="row-a">${acts(it)}</div></div></div></article>`;
   }
 
+  /* ---------------- 史AI연구소: 시트의 중분류별로 방(ROOM)을 나눔. 한 편뿐인 방은 큰 간판 카드 ---------------- */
+  function labHTML(lab) {
+    const rooms = [...new Set(lab.map(i => i.sub || '기타'))].map(s => [s, lab.filter(i => (i.sub || '기타') === s)]);
+    let k = 0;
+    const card = (it, solo) => {
+      const vid = /영상/.test(it.type), go = vid ? '보러 가기' : '입장하기';
+      return `<a class="lab-card" ${ext(it.link)} data-cursor="${vid ? '재생' : '입장'}">
+        <span class="lab-shot">${it.img ? `<img src="${esc(src(it.img))}" alt="${esc(it.title)} 화면" loading="lazy">` : `<span class="lab-ph">${esc(it.title)}</span>`}${solo ? '' : `<span class="lab-tag mono">${esc(it.type || 'LAB')}</span>`}</span>
+        <span class="lab-meta"><span class="n mono">${solo ? 'NOW PLAYING' : 'NO. ' + pad(++k, 2)}</span><b>${esc(it.title)}</b><small>${esc(it.desc)}</small><span class="lab-go">${go} ↗</span></span></a>`;
+    };
+    return `<div class="lab-rooms">${rooms.map(([s, g], r) => `<div class="lab-room${g.length === 1 ? ' solo' : ''}">
+      <div class="lab-rh"><span class="mono">ROOM ${pad(r + 1, 2)}</span><h3>${esc(s)}</h3><i></i><span class="mono">${g.length === 1 ? 'OPEN' : g.length + ' TITLES'}</span></div>
+      ${g.length === 1 ? `<div class="lab-marquee">${card(g[0], true)}</div>` : `<div class="lab-cards">${g.map(it => card(it, false)).join('')}</div>`}
+    </div>`).join('')}</div>`;
+  }
+
   /* ---------------- HOME ---------------- */
   function home() {
     const n = ITEMS.length, crew = people();
@@ -263,7 +279,7 @@
       <p class="k" style="position:relative">LAB — 04</p>
       <h2 class="h2"><span class="typed" data-type="${esc(tx('메뉴4 이름', '史AI연구소'))}">${esc(tx('메뉴4 이름', '史AI연구소'))}</span></h2>
       <p style="position:relative;color:var(--mute);font-size:18px;margin:18px 0 0">${esc(tx('메뉴4 소개', ''))}</p>
-      <div class="lab-list">${lab.map((l, k) => `<a ${ext(l.link)} data-cursor="실행"><span class="n">${pad(k + 1, 2)}</span><b>${esc(l.title)}</b><small>${esc(l.desc)}</small></a>`).join('')}</div>
+      ${labHTML(lab)}
     </section>` : ''}
 
     ${creditsHTML(crew, n)}`;
@@ -295,7 +311,9 @@
     // lab typing
     const ty = $('.typed');
     if (ty) { const full = ty.dataset.type; ty.textContent = ''; ST.create({ trigger: ty, start: 'top 85%', once: true, onEnter: () => { let i = 0; const iv = setInterval(() => { ty.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(iv); }, 110); } }); }
-    G.from('.lab-list a', { x: -40, opacity: 0, duration: .9, stagger: .07, ease: 'expo.out', scrollTrigger: { trigger: '.lab-list', start: 'top 85%' } });
+    $('.lab-rh').forEach(h => G.from(h.children, { y: 24, opacity: 0, duration: .9, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+    $('.lab-cards').forEach(c => G.from(c.children, { y: 90, rotate: i => (i % 2 ? 4 : -4), opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 85%' } }));
+    $('.lab-marquee').forEach(m => G.from(m, { y: 80, scale: .96, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 85%' } }));
     credits();
   }
 

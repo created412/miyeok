@@ -301,6 +301,20 @@ html[data-d="d"] .frame{border-color:#2b3419}
 html[data-d="d"] .strip-row.alt .frame{color:#7d8662}
 html[data-d="d"] .books{background:#1E2512}
 html[data-d="d"] .lab{background:linear-gradient(180deg,#12160B,#1E2512)}
+html[data-d="d"] .lab-rh .mono:first-child{color:var(--gold)}
+html[data-d="d"] .lab-rh h3{font-family:var(--serif);font-weight:900;color:#F3E7C4}
+html[data-d="d"] .lab-rh i{background:linear-gradient(90deg,var(--gold),rgba(201,164,92,0))}
+html[data-d="d"] .lab-card{border:0;background:#171C0D;padding:9px;box-shadow:0 30px 50px -30px rgba(0,0,0,.85)}
+html[data-d="d"] .lab-cards .lab-card{background:linear-gradient(135deg,#7E6128,#E8D29A 28%,#A98538 52%,#F3E1A6 74%,#7E6128)}
+html[data-d="d"] .lab-cards .lab-meta{background:#F4EEDC;color:#1E2512}
+html[data-d="d"] .lab-cards .lab-meta .n{font-family:var(--cg);font-size:14px;font-weight:600;letter-spacing:.14em;color:#8A6E33}
+html[data-d="d"] .lab-cards .lab-meta b{font-family:var(--serif);font-weight:900}
+html[data-d="d"] .lab-cards .lab-meta small{color:#5d6447}
+html[data-d="d"] .lab-cards .lab-go{color:var(--olive)}
+html[data-d="d"] .lab-cards .lab-card:hover .lab-meta b{color:var(--wine)}
+html[data-d="d"] .lab-cards .lab-card:hover{box-shadow:0 46px 70px -30px rgba(0,0,0,.9),0 0 0 1px var(--gold2)}
+html[data-d="d"] .lab-tag{background:rgba(18,22,11,.78);border-color:rgba(232,210,154,.6);color:var(--gold2)}
+html[data-d="d"] .lab-marquee .lab-card{padding:0}
 html[data-d="d"] .credits{background:linear-gradient(180deg,#1E2512,#12160B 40%)}
 
 /* 숫자·상영관 안내 (A의 목록, 아이보리 위) */
