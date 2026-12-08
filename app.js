@@ -311,9 +311,9 @@
     // lab typing
     const ty = $('.typed');
     if (ty) { const full = ty.dataset.type; ty.textContent = ''; ST.create({ trigger: ty, start: 'top 85%', once: true, onEnter: () => { let i = 0; const iv = setInterval(() => { ty.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(iv); }, 110); } }); }
-    $('.lab-rh').forEach(h => G.from(h.children, { y: 24, opacity: 0, duration: .9, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
-    $('.lab-cards').forEach(c => G.from(c.children, { y: 90, rotate: i => (i % 2 ? 4 : -4), opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 85%' } }));
-    $('.lab-marquee').forEach(m => G.from(m, { y: 80, scale: .96, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 85%' } }));
+    $$('.lab-rh').forEach(h => G.from(h.children, { y: 24, opacity: 0, duration: .9, stagger: .06, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } }));
+    $$('.lab-cards').forEach(c => G.from(c.children, { y: 90, rotate: i => (i % 2 ? 4 : -4), opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: c, start: 'top 85%' } }));
+    $$('.lab-marquee').forEach(m => G.from(m, { y: 80, scale: .96, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: m, start: 'top 85%' } }));
     credits();
   }
 
