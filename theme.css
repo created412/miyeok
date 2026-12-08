@@ -517,3 +517,8 @@ body.d-intro .d-myticket{z-index:190}
 /* 휴대폰 뒷면: 가로 티켓 밖으로 넘치지 않게 상영관 이름만 두 줄로 */
 @media (max-width:560px){.ds-bk{top:8%;bottom:8%}.ds-bk-h{font-size:4.2cqw;margin-bottom:1.5cqw;padding-bottom:1.5cqw}.ds-bk-h span{font-size:2.4cqw}
   .ds-bk-list{grid-template-columns:1fr 1fr;align-content:space-around;column-gap:2cqw}.ds-bk-list li{grid-template-columns:auto 1fr;gap:1.4cqw;padding:0;border:0;font-size:3.4cqw}.ds-bk-list b{font-size:3.2cqw}.ds-bk-list em,.ds-bk-f{display:none}.ds-bk-no{font-size:1.9cqw;letter-spacing:.04em}}
+
+/* 뒤집었을 때 반대 면은 아예 숨김: 휴대폰 브라우저는 backface-visibility만으로는 앞면 글자가 비칠 수 있음 */
+.ds-tk:not(.isback):not(.flipped) .ds-back,.ds-tk.isback .ds-front{visibility:hidden}
+.d-tkm .ds-front,.d-tkm .ds-back{transition:visibility 0s .12s}
+.d-tkm .ds-tk.flipped .ds-front{visibility:hidden}

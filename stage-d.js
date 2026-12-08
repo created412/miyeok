@@ -351,6 +351,7 @@ export function run(G, done, opt = {}) {
         spring(K, 'spin', 'vspin', K.snap, 0.04, 0.74);   /* 천천히, 튕김 없이 */
       }
       tk.style.transform = `perspective(1100px) translateY(${K.y.toFixed(2)}px) rotateX(${K.rx.toFixed(2)}deg) rotateY(${(K.ry + K.spin).toFixed(2)}deg) scale(${K.s.toFixed(4)})`;
+      tk.classList.toggle('isback', !front());
       const gy = front() ? 1 : -1;
       tk.style.setProperty('--gx', (50 + gy * K.ry * 4 + Math.sin(K.spin * Math.PI / 90) * 30).toFixed(1) + '%');
       tk.style.setProperty('--gy', (38 - K.rx * 5).toFixed(1) + '%');
