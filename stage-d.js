@@ -456,8 +456,9 @@ export function run(G, done, opt = {}) {
       const P = [], st = { d: 0 }; let r0 = null, t0 = performance.now(), last = t0, live = true;
       const REL = 3.3;               /* 이 순간 진짜 글자가 나타나고 가루는 녹아 사라짐 */
       const COL = ['255,249,232', '243,232,200', '232,206,140', '214,180,104', '201,164,92', '246,226,160'];
-      G.to(stub, { x: '+=6', y: '-=14', rotation: 0, duration: 0.35, ease: 'power2.out', onComplete: () => { r0 = stub.getBoundingClientRect(); } });
-      G.to(st, { d: 1, duration: 1.1, ease: 'power1.in', delay: 0.35, onUpdate: () => { stub.style.clipPath = `inset(0 0 0 ${(st.d * 100).toFixed(1)}%)`; } });
+      const tall = stub.offsetHeight < stub.offsetWidth && matchMedia('(orientation:portrait)').matches;   /* 세로 티켓: 찢긴 쪽이 위 */
+      G.to(stub, { x: '+=6', y: tall ? '+=14' : '-=14', rotation: 0, duration: 0.35, ease: 'power2.out', onComplete: () => { r0 = stub.getBoundingClientRect(); } });
+      G.to(st, { d: 1, duration: 1.1, ease: 'power1.in', delay: 0.35, onUpdate: () => { const v = (st.d * 100).toFixed(1) + '%'; stub.style.clipPath = tall ? `inset(${v} 0 0 0)` : `inset(0 0 0 ${v})`; } });
       const frame = now => {
         if (!live) return; requestAnimationFrame(frame);
         const dt = Math.min(0.05, (now - last) / 1000); last = now; const T = (now - t0) / 1000;
@@ -465,7 +466,7 @@ export function run(G, done, opt = {}) {
           const ex = r0.left + r0.width * st.d;
           for (let k = 0; k < 34; k++) {
             const big = Math.random() < 0.05, sp = SPOTS.length && Math.random() < 0.8 ? SPOTS[(Math.random() * SPOTS.length) | 0] : null;
-            P.push({ x: ex + (Math.random() - 0.5) * 6, y: r0.top + Math.random() * r0.height, vx: 30 + Math.random() * 120, vy: -20 - Math.random() * 110, s: big ? 2 + Math.random() * 1.5 : 0.6 + Math.random() * 1.3, big, c: COL[(Math.random() * COL.length) | 0], a: 0, ph: Math.random() * 6.28, sw: 0.6 + Math.random() * 1.4, tx: sp && sp[0], ty: sp && sp[1], go: 0.3 + Math.random() * 0.4, life: 1.6 + Math.random() * 1.2 });
+            P.push({ x: tall ? r0.left + Math.random() * r0.width : ex + (Math.random() - 0.5) * 6, y: tall ? r0.top + r0.height * st.d + (Math.random() - 0.5) * 6 : r0.top + Math.random() * r0.height, vx: 30 + Math.random() * 120, vy: -20 - Math.random() * 110, s: big ? 2 + Math.random() * 1.5 : 0.6 + Math.random() * 1.3, big, c: COL[(Math.random() * COL.length) | 0], a: 0, ph: Math.random() * 6.28, sw: 0.6 + Math.random() * 1.4, tx: sp && sp[0], ty: sp && sp[1], go: 0.3 + Math.random() * 0.4, life: 1.6 + Math.random() * 1.2 });
           }
         }
         const fade = T < REL ? 1 : Math.max(0, 1 - (T - REL) / 0.75);
