@@ -160,7 +160,7 @@ function markup() {
         <span class="ds-bk-no">ADMIT ONE · № ${no}</span>
       </div>
     </div></div>
-    <p class="ds-hint"><span><b>톡</b> 누르면 뒤집혀요</span><i></i><span><b>좌우로 끌면</b> 빙글빙글</span><i></i><span><b>오른쪽 조각</b>을 떼면 입장</span></p>
+    <p class="ds-hint"><span><b>톡</b> 누르면 뒤집혀요</span><i></i><span><b>좌우로 끌면</b> 빙글빙글</span><i></i><span><b><u class="h">오른쪽</u><u class="v">아래</u> 조각</b>을 떼면 입장</span></p>
 
     <canvas class="ds-burst" aria-hidden="true"></canvas>
   </div>
@@ -436,7 +436,7 @@ export function run(G, done, opt = {}) {
       K.run = false; ensureBadge(tkNo, true);
       const b = document.querySelector('.d-myticket .mini').getBoundingClientRect(), w = $('.ds-tkw'), r = w.getBoundingClientRect();
       const main = $('.ds-main').getBoundingClientRect();
-      G.to(w, { x: b.left + b.width / 2 - (main.left + main.width / 2), y: b.top + b.height / 2 - (main.top + main.height / 2), scale: b.width / main.width, rotation: -8, duration: 0.85, ease: 'power3.inOut', transformOrigin: `${((main.left + main.width / 2 - r.left) / r.width * 100).toFixed(1)}% 50%` });
+      G.to(w, { x: b.left + b.width / 2 - (main.left + main.width / 2), y: b.top + b.height / 2 - (main.top + main.height / 2), scale: b.width / main.width, rotation: -8, duration: 0.85, ease: 'power3.inOut', transformOrigin: `${((main.left + main.width / 2 - r.left) / r.width * 100).toFixed(1)}% ${((main.top + main.height / 2 - r.top) / r.height * 100).toFixed(1)}%` });
       G.to(w, { opacity: 0, duration: 0.2, delay: 0.72 });
       G.fromTo('.d-myticket', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, delay: 0.75, ease: 'back.out(2.5)' });
     }
