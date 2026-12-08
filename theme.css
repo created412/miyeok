@@ -439,7 +439,8 @@ html[data-mode="night"] .heroD .dneon{display:flex;position:absolute;z-index:3;r
 .ds-hint b{font-weight:700;color:#E8D49A}
 .ds-hint i{width:3px;height:3px;border-radius:50%;background:rgba(201,164,92,.7)}
 @media (max-width:560px){.ds-hint{flex-wrap:nowrap;white-space:nowrap;font-size:11px;letter-spacing:0;gap:6px}
-}
+  /* 좁은 화면: 글자가 티켓 테두리에 걸리지 않게 최소 크기를 풀고 티켓 폭에 맞춤 */
+  .ds-house{margin-top:1.6cqw;font-size:2cqw}.ds-orn{margin:.8cqw 0}.ds-sub{margin-top:.8cqw;font-size:2.4cqw}.ds-info{margin-top:1.2cqw;font-size:2.7cqw}.ds-ad,.ds-no{font-size:1.7cqw;letter-spacing:.06em}.ds-title{width:48cqw}}
 .ds-skip{position:absolute;right:22px;bottom:76px;z-index:7;pointer-events:auto;font-size:13px;font-weight:700;color:#cfc6a8;border:1px solid rgba(232,210,154,.4);border-radius:999px;padding:10px 16px;background:rgba(10,13,6,.6)}
 .ds-skip:hover{color:#12160B;background:var(--gold2)}
 #dstage.settled .ds-skip{display:none}
@@ -495,41 +496,10 @@ body.d-intro .d-myticket{z-index:190}
 .ds-sign.gleam b{background-image:linear-gradient(100deg,transparent 35%,rgba(255,250,228,.95) 50%,transparent 65%),var(--foil);background-size:50% 100%,auto;background-repeat:no-repeat,repeat;background-position:-80% 0,0 0;animation:dGleam 1.3s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes dGleam{to{background-position:200% 0,0 0}}
 .heroD .reel img{filter:brightness(.2) saturate(.4) sepia(.2) blur(5px)}
-
-/* 휴대폰 세로 화면: 입장권을 세로로(조각은 아래). 글자는 티켓 폭(cqw)에 맞춤 */
-.ds-hint u{text-decoration:none}.ds-hint u.v{display:none}
-@media (max-width:560px) and (orientation:portrait){
-  .ds-hint u.h{display:none}.ds-hint u.v{display:inline}
-  .ds-tkl{gap:16px;padding:12px}
-  .ds-skip{top:8px;bottom:auto;padding:6px 12px;font-size:12px}
-  .ds-tk{--tkimg:url(assets/ticket-v-d.webp);width:min(80vw,calc((100svh - 150px) * .36));aspect-ratio:361/1002}
-  .ds-front{flex-direction:column}
-  .ds-main{background-position:center top;background-size:100% calc(100% / .7894)}
-  .ds-stub{background-position:center bottom;background-size:100% calc(100% / .2106)}
-  .ds-front .ds-glare{-webkit-mask-position:center top;mask-position:center top;-webkit-mask-size:100% calc(100% / .7894);mask-size:100% calc(100% / .7894)}
-  .ds-front .ds-stub .ds-glare{-webkit-mask-position:center bottom;mask-position:center bottom;-webkit-mask-size:100% calc(100% / .2106);mask-size:100% calc(100% / .2106)}
-  .ds-txt{transform:none;width:80cqw}
-  .ds-house{margin:0;font-size:max(11px,5.2cqw);letter-spacing:.3em;padding-left:.3em}
-  .ds-orn{width:40cqw;margin:6cqw 0}
-  .ds-title{width:80cqw}
-  .ds-sub{margin-top:6cqw;font-size:max(11px,5.4cqw);letter-spacing:.04em;white-space:nowrap}
-  .ds-info{flex-wrap:wrap;justify-content:center;gap:4cqw 3cqw;margin-top:14cqw;font-size:7cqw;letter-spacing:.08em}
-  .ds-info span:first-child{flex-basis:100%}.ds-info i:first-of-type{display:none}
-  .ds-ad,.ds-no{font-size:max(10px,4.8cqw);letter-spacing:.06em}.ds-ad{top:5%}.ds-no{bottom:15%}
-  .ds-seal{left:50%;width:33cqw;height:33cqw;margin:-16.5cqw 0 0 -16.5cqw}
-  .ds-back{background-image:url(assets/ticket-back-v-d.webp)}
-  .ds-back .ds-glare{-webkit-mask-image:url(assets/ticket-back-v-d.webp);mask-image:url(assets/ticket-back-v-d.webp)}
-  .ds-bk{left:9%;right:9%;top:4%;bottom:23%}
-  .ds-bk-h{flex-direction:column;gap:2cqw;font-size:8cqw;padding-bottom:3cqw}.ds-bk-h span{font-size:4.6cqw}
-  .ds-bk-list li{grid-template-columns:auto 1fr;gap:1cqw 3cqw;align-content:center;font-size:6.2cqw}
-  .ds-bk-list b{font-size:5.6cqw}.ds-bk-list em{grid-column:1/-1;white-space:normal;word-break:keep-all;font-size:max(11px,5.2cqw);line-height:1.35}
-  .ds-bk-f{font-size:max(10px,4.4cqw);line-height:1.5;word-break:keep-all;text-align:center}
-  .ds-bk-no{left:0;right:0;width:auto;top:auto;bottom:9%;transform:none;font-size:max(10px,4.4cqw)}
-  .d-tkm .ds-tk{width:min(80vw,calc((100svh - 150px) * .36));left:0;top:calc(min(80vw,calc((100svh - 150px) * .36)) * .292);transform-origin:50% 39.47%}
-  .d-tkm .ds-back{clip-path:inset(0 0 21.1% 0)}
-}
 /* 휴대폰: '내 입장권'은 작게 왼쪽 아래 구석에(본문을 가리지 않게) */
-@media (max-width:560px){.d-myticket{left:8px;bottom:12px;padding:7px}.d-myticket span{display:none}.d-myticket .mini{width:52px}.ds-tk.kept .ds-info i{display:none}}
-@media (max-width:560px){.d-tkm-hint{left:-60px;right:-60px;white-space:nowrap;letter-spacing:.04em}}
+@media (max-width:560px){.d-myticket{left:8px;bottom:12px;padding:7px}.d-myticket span{display:none}.d-myticket .mini{width:52px}}
 /* 가로로 눕힌 휴대폰: 버튼이 입장권·간판 제목을 가리지 않게 */
 @media (max-height:460px){.pick{display:none}.ds-skip{bottom:8px;right:10px;padding:6px 12px;font-size:12px}.ds-tkl{gap:12px;padding:8px 20px 40px}.ds-tk{max-width:calc((100svh - 100px) * 2.77)}}
+/* 휴대폰 뒷면: 가로 티켓 밖으로 넘치지 않게 상영관 이름만 두 줄로 */
+@media (max-width:560px){.ds-bk{top:8%;bottom:8%}.ds-bk-h{font-size:4.2cqw;margin-bottom:1.5cqw;padding-bottom:1.5cqw}.ds-bk-h span{font-size:2.4cqw}
+  .ds-bk-list{grid-template-columns:1fr 1fr;align-content:space-around;column-gap:2cqw}.ds-bk-list li{grid-template-columns:auto 1fr;gap:1.4cqw;padding:0;border:0;font-size:3.4cqw}.ds-bk-list b{font-size:3.2cqw}.ds-bk-list em,.ds-bk-f{display:none}.ds-bk-no{font-size:1.9cqw;letter-spacing:.04em}}
