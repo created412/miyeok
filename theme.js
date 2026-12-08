@@ -1,16 +1,16 @@
-/* 미역 극장 — 시안 3종 (A 막이 오르는 극장 / B 매표소 / C 네온 간판) */
+/* 미역 극장 — 시안 4종 (A 막이 오르는 극장 / B 매표소 / C 네온 간판 / D 미역 벨벳 극장 = A+B) */
 (function () {
   'use strict';
   const D = document.documentElement.dataset.d || 'a';
   try { localStorage.setItem('miyeok-design', D); } catch (e) {}
-  const NAMES = { a: '막이 오르는 극장', b: '매표소', c: '네온 간판' };
+  const NAMES = { a: '막이 오르는 극장', b: '매표소', c: '네온 간판', d: '벨벳 극장' };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* 시안 고르기 막대 */
   const bar = document.createElement('div');
   bar.className = 'pick';
-  bar.innerHTML = `<span class="pick-k">시안 고르기</span>` + ['a', 'b', 'c'].map(k => `<a href="?d=${k}" data-k="${k}" class="${k === D ? 'on' : ''}"><b>${k.toUpperCase()}</b><span>${NAMES[k]}</span></a>`).join('');
+  bar.innerHTML = `<span class="pick-k">시안 고르기</span>` + ['a', 'b', 'c', 'd'].map(k => `<a href="?d=${k}" data-k="${k}" class="${k === D ? 'on' : ''}"><b>${k.toUpperCase()}</b><span>${NAMES[k]}</span></a>`).join('');
   document.body.appendChild(bar);
   bar.addEventListener('click', e => {
     const a = e.target.closest('a'); if (!a) return; e.preventDefault();
@@ -19,10 +19,29 @@
     location.href = location.pathname + '?d=' + k + location.hash;
   });
 
+  /* 시안 D: 세리프 글꼴 + 조명 스위치(낮/밤). 밤에는 밝은 구간이 어두워지고 네온이 켜집니다. */
+  if (D === 'd') {
+    const fl = document.createElement('link');
+    fl.rel = 'stylesheet';
+    fl.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap';
+    document.head.appendChild(fl);
+    const setMode = m => { document.documentElement.dataset.mode = m; try { localStorage.setItem('miyeok-mode', m); } catch (e) {} const b = $('#lamp'); if (b) { b.setAttribute('aria-pressed', m === 'night'); b.querySelector('b').textContent = m === 'night' ? '네온' : '조명'; } };
+    const act = $('.hd-act');
+    if (act) {
+      const b = document.createElement('button');
+      b.className = 'hd-btn lamp'; b.id = 'lamp'; b.type = 'button'; b.dataset.cursor = '조명';
+      b.setAttribute('aria-label', '낮·밤 조명 바꾸기');
+      b.innerHTML = '<i class="lamp-ico" aria-hidden="true"></i><b></b>';
+      act.prepend(b);
+      b.addEventListener('click', () => setMode(document.documentElement.dataset.mode === 'night' ? 'day' : 'night'));
+      setMode(document.documentElement.dataset.mode === 'night' ? 'night' : 'day');
+    }
+  }
+
   /* ---------- 첫 화면 ---------- */
   function bulbs(nx, ny) {
     let h = '', i = 0;
-    const add = (l, t) => { h += `<i style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%;animation-delay:${(i++ * 0.07).toFixed(2)}s"></i>`; };
+    const add = (l, t) => { h += `<i style="left:${l.toFixed(2)}%;top:${t.toFixed(2)}%;animation-delay:${(i * 0.07).toFixed(2)}s;--k:${i++}"></i>`; };
     for (let k = 0; k < nx; k++) add(k / nx * 100, 0);
     for (let k = 0; k < ny; k++) add(100, k / ny * 100);
     for (let k = 0; k < nx; k++) add(100 - k / nx * 100, 100);
@@ -36,8 +55,8 @@
   function lobbyHTML(H) {
     const { tx, esc } = H;
     const pad = tx('패들렛 주소');
-    const k = D === 'a' ? '로비에 걸린 포스터' : D === 'b' ? '매표소 게시판' : '극장 앞 진열창';
-    return `<section class="lobby wrap sec" ${D === 'b' ? '' : 'data-dark'}>
+    const k = D === 'a' ? '로비에 걸린 포스터' : D === 'b' ? '매표소 게시판' : D === 'd' ? 'LOBBY GALLERY — 로비 갤러리' : '극장 앞 진열창';
+    return `<section class="lobby wrap sec" ${D === 'b' || D === 'd' ? '' : 'data-dark'}>
       <p class="k">${k}</p>
       <h2 class="h2"><span class="line-mask"><span>미역이 실제로 열어 온</span></span><span class="line-mask"><span><span class="r">연수</span>들</span></span></h2>
       <div class="lobby-row">${POSTERS.map(p => `<figure class="lp"><img src="/posters/${p}" alt="미역 연수 안내 포스터" loading="lazy"></figure>`).join('')}</div>
@@ -89,7 +108,7 @@
     </section>`;
 
     return `
-    <section class="hero heroA" data-dark>
+    <section class="hero heroA${D === 'd' ? ' heroD' : ''}" data-dark>${D === 'd' ? '<div class="dneon" aria-hidden="true"><span class="dn-dot"></span><span class="dn-t">NOW SHOWING</span><span class="dn-k">상영 중</span></div>' : ''}
       <div class="sbeam sb-l"></div><div class="sbeam sb-r"></div><div class="spot"></div>
       <div class="drape drape-l"></div><div class="drape drape-r"></div><div class="pelmet"></div>
       <div class="msign"><div class="reel" aria-hidden="true">${REEL.map((u, i) => `<img src="${u}" alt="" style="animation-delay:${i * 5}s">`).join('')}</div>${bulbs(22, 9)}
@@ -99,7 +118,7 @@
         <div class="ms-now"><span class="mono">NOW SHOWING</span><b>${n}</b><span>편 절찬 상영 중</span></div>
       </div>
       <div class="floor"></div>
-      <div class="scroll-hint mono"><i></i>SCROLL</div>
+      <div class="scroll-hint mono"><i></i>SCROLL</div>${D === 'd' ? '<button class="d-replay" type="button" data-cursor="다시"><i aria-hidden="true"></i>인트로 다시 보기</button>' : ''}
     </section>`;
   }
 
@@ -141,7 +160,7 @@
   function homeMotion(G, ST) {
     const sc = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
     if (document.querySelector('.lobby-row')) G.from('.lp', { y: 70, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.lobby-row', start: 'top 86%' } });
-    if (D === 'a') {
+    if (D === 'a' || D === 'd') {
       const hero = $('.heroA');
       hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
       G.to('.msign', { scale: .86, yPercent: -8, opacity: .25, ease: 'none', scrollTrigger: sc });
@@ -161,8 +180,38 @@
     }
   }
 
+  /* 시안 D: 첫 화면에 3D 벨벳 커튼·밸런스·금색 끈을 늘 걸어 둠 (인트로를 이미 본 뒤에도) */
+  function mountD(G) {
+    if (D !== 'd' || !G || matchMedia('(prefers-reduced-motion: reduce)').matches || document.getElementById('dstage') || !document.querySelector('.heroD')) return;
+    import('/stage-d.js').then(m => m.run(G, () => {}, { mounted: true })).catch(err => console.warn('커튼을 걸지 못했습니다', err));
+  }
+
+  /* 인트로 다시 보기: 걸려 있던 커튼을 내리고 입장권부터 다시 */
+  function replayD(G) {
+    const old = document.getElementById('dstage'); if (old) old.remove();
+    if (window.lenis && window.lenis.scrollTo) window.lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0);
+    import('/stage-d.js').then(m => m.run(G, () => {})).catch(err => console.warn('인트로를 다시 열지 못했습니다', err));
+  }
+
+  /* 시안 D 간판 제목: 그라데이션을 단어 전체에 잇고, 테두리를 도는 전구 불빛 반대쪽으로 그림자가 움직임 */
+  let lightRAF = 0;
+  function titleLight() {
+    const title = $('.heroD .ms-t'); if (!title) return;
+    const fit = () => {
+      const tr = title.getBoundingClientRect();
+      title.querySelectorAll('.ch>span').forEach(s => { const r = s.getBoundingClientRect(); s.style.setProperty('--gw', tr.width + 'px'); s.style.setProperty('--gx', -(r.left - tr.left) + 'px'); });
+    };
+    fit(); setTimeout(fit, 1600); if (document.fonts) document.fonts.ready.then(fit);
+    addEventListener('resize', fit);
+    /* 그림자 없음: 글자 위로 천천히 지나가는 빛 반사만(CSS dSheen) */
+  }
+
   function heroIntro(G) {
-    if (D === 'a') {
+    mountD(G);
+    if (D === 'd') titleLight();
+    const rb = $('.d-replay');
+    if (rb && !rb.dataset.on) { rb.dataset.on = '1'; rb.addEventListener('click', () => replayD(G)); }
+    if (D === 'a' || D === 'd') {
       G.timeline()
         .from('.msign', { scale: .88, opacity: 0, duration: 1.2, ease: 'expo.out' })
         .from('.ms-t .ch>span', { yPercent: 110, duration: 1.2, stagger: .08, ease: 'expo.out' }, '-=.9')
@@ -193,6 +242,11 @@
     const key = 'miyeok-intro-' + D;
     let seen = false; try { seen = !!sessionStorage.getItem(key); sessionStorage.setItem(key, '1'); } catch (e) {}
     if (!anim || seen || D === 'b') { hide(); done(); return Promise.resolve(); }
+    /* 시안 D: 입장권을 찢으면 3D 벨벳 커튼이 열리고 스포트라이트가 켜짐 (stage-d.js, 처음 한 번만 불러옴) */
+    if (D === 'd') {
+      hide();
+      return import('/stage-d.js').then(m => m.run(G, done)).catch(err => { console.warn('시안 D 인트로를 건너뜁니다', err); const s = document.getElementById('dstage'); if (s) s.remove(); done(); });
+    }
     if (D === 'a') return new Promise(res => {
       lead.classList.add('gone');
       G.timeline({ onComplete: () => { cur.style.display = 'none'; } })
@@ -232,5 +286,10 @@
       .to('.cur-r', { xPercent: 102, duration: 1, ease: 'power3.inOut' }, '<');
   }
 
-  window.MY = { D, heroHTML, progHTML, lobbyHTML, homeMotion, heroIntro, intro, transition: D === 'a' ? transitionA : null };
+  /* D: 오프닝과 똑같은 3D 벨벳 커튼으로 넘김. WebGL이 안 되면 기존 커튼 */
+  function transitionD(G, labelHTML, mid, end) {
+    import('/stage-d.js').then(m => m.curtainTransition(G, labelHTML, mid, end)).catch(() => transitionA(G, labelHTML, mid, end));
+  }
+
+  window.MY = { D, heroHTML, progHTML, lobbyHTML, homeMotion, heroIntro, intro, transition: D === 'd' ? transitionD : D === 'a' ? transitionA : null };
 })();
