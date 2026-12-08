@@ -256,14 +256,14 @@
         <div class="num"><b data-count="${crew.length}">0</b><span>명의 선생님</span><small>CAST & CREW</small></div>
       </div>
       <p class="k" style="margin-top:110px">PROGRAM — 상영관 안내</p>
-      <h2 class="h2"><span class="line-mask"><span>오늘 어느 상영관에</span></span><span class="line-mask"><span>들어가 볼까요<span class="r">?</span></span></span></h2>
+      <h2 class="h2"><span class="line-mask"><span>오늘 어느 상영관에 들어가 볼까요<span class="r">?</span></span></span></h2>
       ${MY.progHTML(H)}
     </section>
 
     ${MY.lobbyHTML(H)}
 
     ${books.length ? `<section class="books" data-dark><div class="books-pin">
-      <div class="wrap"><p class="k">SHELF — 미역이 쓰고 만든 책</p><h2 class="h2"><span class="line-mask"><span>책장에서 꺼낸</span></span><span class="line-mask"><span><span class="r">수업</span>들</span></span></h2></div>
+      <div class="wrap"><p class="k">SHELF — 미역이 쓰고 만든 책</p><h2 class="h2"><span class="line-mask"><span>책장에서 꺼낸 <span class="r">수업</span>들</span></span></h2></div>
       <div class="books-track">${books.map((b, k) => `<a class="bk" ${b.link ? ext(b.link) : ''} data-cursor="펼치기"><div class="bk-tilt"><div class="bk-3d"><div class="bk-face" style="background:${SPINE[k % SPINE.length]}">${b.img ? `<img src="${esc(src(b.img))}" alt="${esc(b.title)} 표지" loading="lazy">` : `<span>${esc(b.title)}</span>`}</div><div class="bk-spine"></div></div></div><span class="bk-n">VOL. ${pad(k + 1, 2)}</span><b>${esc(b.title.replace(/\s*\((책|책·영상 클립)\)\s*$/, ''))}</b><small>${esc(b.desc)}</small></a>`).join('')}</div>
     </div></section>` : ''}
 
@@ -271,7 +271,7 @@
 
     <section class="wrap sec" style="padding-top:${fresh.length ? 0 : 120}px">
       <p class="k">TODAY'S SCREENING — 오늘의 상영작</p>
-      <h2 class="h2"><span class="line-mask"><span>분과 선생님들의</span></span><span class="line-mask"><span><span class="r">수업 나눔</span></span></span></h2>
+      <h2 class="h2"><span class="line-mask"><span>분과 선생님들의 <span class="r">수업 나눔</span></span></span></h2>
       <div class="tix" id="today">${pick.map((it, k) => ticketHTML(it, k + 1)).join('')}</div>
     </section>
 

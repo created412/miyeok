@@ -58,7 +58,7 @@
     const k = D === 'a' ? '로비에 걸린 포스터' : D === 'b' ? '매표소 게시판' : D === 'd' ? 'LOBBY GALLERY — 로비 갤러리' : '극장 앞 진열창';
     return `<section class="lobby wrap sec" ${D === 'b' || D === 'd' ? '' : 'data-dark'}>
       <p class="k">${k}</p>
-      <h2 class="h2"><span class="line-mask"><span>미역이 실제로 열어 온</span></span><span class="line-mask"><span><span class="r">연수</span>들</span></span></h2>
+      <h2 class="h2"><span class="line-mask"><span>미역이 실제로 열어 온 <span class="r">연수</span>들</span></span></h2>
       <div class="lobby-row">${POSTERS.map(p => `<figure class="lp"><img src="/posters/${p}" alt="미역 연수 안내 포스터" loading="lazy"></figure>`).join('')}</div>
       ${pad ? `<p class="lobby-f"><a class="go ghost" href="${esc(pad)}" target="_blank" rel="noopener">연수 후기 보기 ↗</a></p>` : ''}
     </section>`;
