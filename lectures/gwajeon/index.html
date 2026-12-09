@@ -40,10 +40,11 @@ h1 .ch{display:inline-block;animation:rise .62s cubic-bezier(.2,.85,.25,1) both}
 #desc.sw{animation:sw .5s cubic-bezier(.2,.85,.25,1) both}
 @keyframes sw{from{opacity:0;filter:blur(6px);transform:translateY(10px)}to{opacity:1;filter:none;transform:none}}
 .src{margin-top:14px;border:none;border-bottom:1px dotted #5a6296;border-radius:0;background:none;padding:3px 0;font-size:15px;color:var(--sub)}
-#extra{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:auto;max-width:450px}
+#extra{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:auto;max-width:600px}
 .mode[aria-pressed=true]{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:800}
 .facts{flex-basis:100%;font-size:20px;line-height:1.65;margin:2px 0 0;padding:0;list-style:none}
 .facts b{color:var(--gold);margin-right:8px}
+.facts small{font-size:14px;color:var(--sub);margin-left:4px;padding:1px 7px;border:1px solid #3b4375;border-radius:20px;white-space:nowrap}
 .facts li{animation:sw .5s both}
 .facts li:nth-child(2){animation-delay:.15s}.facts li:nth-child(3){animation-delay:.3s}
 #stamp{position:absolute;right:56px;top:84px;z-index:2;text-align:right;transform-origin:80% 50%;pointer-events:none;opacity:0}
@@ -132,7 +133,7 @@ function tokA(i){const o=TK[i].owner;if(o==='S'){const s=g('S.s');return[g('S.x'
 function own(i,o,delay){const f=()=>{const t=TK[i];if(t.owner===o)return;t.owner=o;if(!RM)t.fl={x0:t.x,y0:t.y,u:0}};delay?later(delay,f):f()}
 snap('cam.z',1);SP['cam.z'].k=140;SP['cam.z'].c=13;
 mk('gate',0);mk('meter',0);mk('alarm',0,20,8);mk('led',0);snap('wm',1);
-let shk=0,flash=0,greedy=false,ledTxt='',wmA='',wmB='';
+let shk=0,flash=0,greedy=false,ledTxt='',wmA='',wmB='',gateCap='';
 function shake(a){if(!RM)shk=Math.max(shk,a)}
 function wm(t){if(t===wmA)return;wmB=wmA;wmA=t;snap('wm',0);to('wm',1,18,8)}
 function led(t){ledTxt=t;to('led',1)}
@@ -272,7 +273,7 @@ function drawTok(i){const a=g(`k${i}.a`);if(a<.02)return;const t=TK[i],o=t.owner
 function drawGate(){const v=g('gate');if(v<.02||!ST.A.G)return;const[mx,my]=bz(ST.A.G,.5);ctx.save();ctx.globalAlpha=clamp(v*2.5,0,1);ctx.translate(mx,my+(1-v)*-300);ctx.rotate((1-v)*.06);
   ctx.fillStyle='#454b78';rr(-84,-58,8,98,3);ctx.fill();rr(76,-58,8,98,3);ctx.fill();const gg=ctx.createLinearGradient(0,-50,0,-4);gg.addColorStop(0,'#f4705f');gg.addColorStop(1,'#d94a3d');ctx.fillStyle=gg;rr(-104,-50,208,46,10);ctx.fill();
   ctx.save();rr(-104,-50,208,46,10);ctx.clip();ctx.fillStyle='rgba(255,255,255,.1)';for(let i=-4;i<8;i++){ctx.beginPath();ctx.moveTo(i*36,-50);ctx.lineTo(i*36+16,-50);ctx.lineTo(i*36-8,-4);ctx.lineTo(i*36-24,-4);ctx.fill()}ctx.restore();
-  ctx.fillStyle='#fff';ctx.font=`800 21px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('직접 거두기 금지',0,-26);ctx.restore()}
+  ctx.fillStyle='#fff';ctx.font=`800 21px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('직접 거두기 금지',0,-26);ctx.restore();if(gateCap&&v>.6){ctx.globalAlpha=clamp(v*2.5-1.5,0,1);pill(mx,my+68,gateCap,{fs:17,fg:'#ffc2b8',bd:'rgba(240,96,79,.7)'});ctx.globalAlpha=1}}
 function drawMeter(){const v=clamp(g('meter'),0,1);if(v<.03)return;const x=720,y=528,w=360,f=clamp(.38*g('A.r')/24,0,.97)+(greedy?Math.sin(T*13)*.012:0),over=f>.41;
   ctx.save();ctx.globalAlpha=v;ctx.fillStyle='rgba(7,9,22,.86)';rr(x-16,y-44,w+32,96,12);ctx.fill();
   ctx.fillStyle='#232a4c';rr(x,y,w,20,10);ctx.fill();ctx.fillStyle=over?mix(GOLD,RED,clamp((f-.38)*2.4,0,1)):GOLD;rr(x,y,w*f,20,10);ctx.fill();
@@ -303,7 +304,7 @@ const SLOT=[250,610,970,1330],QX=[1215,1320,1425],QY=420;
 function reset(){for(const id in PE){to(id+'.a',0);PE[id].mood='idle';PE[id].tag=''}
   for(let i=0;i<4;i++){TI(i,{a:0,vac:0,sack:0,tag:'',sad:0});to(`t${i}.keep`,1,30,9);to(`k${i}.a`,0);to(`k${i}.ring`,0)}
   for(const id in ST){to(id+'.r',0,60,14);to(id+'.l',0);to(id+'.n',0,40,12)}
-  to('gate',0,80,13);to('meter',0);to('alarm',0,20,8);to('led',0);SV.tag='나라';greedy=false}
+  to('gate',0,80,13);to('meter',0);to('alarm',0,20,8);to('led',0);SV.tag='나라';greedy=false;gateCap=''}
 function tri(h){HOLD[0]=h;TI(0,{x:330,y:690,s:1.25,a:1,sack:1});for(let i=1;i<4;i++)TI(i,{x:330,y:690,s:1.25,a:0});
   P(h,{x:1300,y:690,s:1.5,a:1,ax:-78,ay:-6,g:0});to('S.x',900);to('S.y',332);to('S.s',1);to('HV.r',7)}
 function grid(hs){for(let i=0;i<4;i++){TI(i,{x:SLOT[i]-40,y:770,s:.8,a:1});HOLD[i]=hs[i];P(hs[i],{x:SLOT[i],y:640,s:1,a:1,ax:30,ay:-26})}
@@ -316,7 +317,7 @@ let stKey='';
 function stamp(v,quiet){const el=$('stamp');if(!v){el.className='';stKey='';return}el.querySelector('b').textContent=v[0];el.querySelector('span').textContent=v[1];el.querySelector('i').textContent=v[2];
   if(v[0]!==stKey&&!quiet&&!RM){el.className='';void el.offsetWidth;el.className='on slam';}else el.className='on';stKey=v[0]}
 let cmp=0;
-function mode(m){cmp=m;reset();tri('n0');wm('租');SV.tag=m===2?'관청':'나라';to('k0.a',1);own(0,'n0');P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'});
+function mode(m){cmp=m;reset();tri('n0');wm(['科田','職田','官收官給'][m]);SV.tag=m===2?'관청':'나라';to('k0.a',1);own(0,'n0');P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'});
   if(m===0){stamp(Y1);flow('A',24,'조 · 관리가 직접 거둠');flow('X',2);P('o0',{x:1462,y:636,s:.9,a:1,g:1,tag:'전직'});P('w2',{x:1520,y:742,s:.82,a:1,tag:'유족'});to('k1.a',1);to('k2.a',1);own(1,'o0',200);own(2,'w2',380)}
   else{own(1,'S');own(2,'S');to('k0.ring',1);if(m===1){stamp(Y2);flow('A',24,'조 · 관리가 직접 거둠');flow('X',2)}else{stamp(Y3);to('gate',1,190,21);later(260,()=>shake(3));flow('C',24,'조 · 관청이 거둠');flow('D',22,'관청이 관리에게 지급')}}
   const who=['전직·현직 관리, 유족에게도','현직 관리만','현직 관리만'][m],hand=['관리가 직접','관리가 직접','관청이 거두어 지급'][m];
@@ -367,16 +368,16 @@ const SC=[
  {d:'관청이 농민에게서 조를 거두고, 그것을 관리에게 나누어 줍니다. 관리와 농민 사이의 길이 끊겼습니다.',
   run(){reset();tri('n0');stamp(Y3,true);wm('官收官給');SV.tag='관청';to('k0.a',1);own(0,'n0');to('k0.ring',1);P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'});to('gate',1,190,21);flow('C',24,'조 · 관청이 거둠');later(1000,()=>flow('D',22,'관청이 관리에게 지급'))}}]},
 {k:'비교',t:'세 제도,|무엇이 달라졌나',src:'비교 · 세 제도',
- note:'버튼(또는 숫자 키 1·2·3)으로 제도를 바꾸며 두 가지만 묻습니다. ① 수조권을 받는 사람은 어떻게 달라졌나? ② 조를 거두는 손은 언제 바뀌었나? 과전법 → 직전법은 “받는 사람”이, 직전법 → 관수관급제는 “거두는 손”이 바뀐다는 점을 학생이 말로 정리하게 해 주세요.',
- beats:[{d:'제도를 바꿔 가며 보세요. 받는 사람과 거두는 손 가운데 무엇이 바뀌나요?',run(){mode(cmp)}}]},
+ note:'화면은 방금 본 관수관급제에서 시작합니다. 버튼(또는 숫자 키 1·2·3)으로 앞의 두 제도로 바꿔 가며 두 가지만 묻습니다. ① 수조권을 받는 사람은 어떻게 달라졌나? ② 조를 거두는 손은 언제 바뀌었나? 과전법 → 직전법은 “받는 사람”이, 직전법 → 관수관급제는 “거두는 손”이 바뀐다는 점을 학생이 말로 정리하게 해 주세요.',
+ beats:[{d:'버튼을 눌러 앞의 두 제도와 견주어 보세요. 받는 사람과 거두는 손 가운데 무엇이 달라졌나요?',run(){mode(cmp)}}]},
 {k:'그 뒤',t:'수조권이|사라지다',src:'근거 · 직전 지급 중단',
  note:'명종 11년(1556) 직전 지급이 중단되어 관리는 녹봉만 받게 됩니다. 나라의 토지와 농민에 대한 지배는 강해졌고, 수조권에 기댄 지배는 약해졌습니다. 이후 양반이 땅을 직접 소유하고 소작을 주는 지주 전호제의 확대로 수업을 이어갈 수 있습니다.',
  beats:[{d:'16세기 중엽에는 직전을 주는 일마저 중단됩니다. 관리에게 남은 것은 나라에서 받는 녹봉뿐입니다.',
-  run(){reset();tri('n0');stamp(Y4);wm('祿');to('gate',1,190,21);flow('C',24,'조세');flow('D',22,'녹봉');P('n0',{tag:'관리 · 녹봉만 받음'});TI(0,{tag:'농민이 농사짓는 땅'});to('k0.a',1);own(0,'n0');
+  run(){reset();tri('n0');stamp(Y4);wm('祿');gateCap='관수관급제 · 1470년부터';to('gate',1,190,21);flow('C',24,'조세');flow('D',22,'녹봉');P('n0',{tag:'관리 · 녹봉만 받음'});TI(0,{tag:'농민이 농사짓는 땅'});to('k0.a',1);own(0,'n0');
    later(900,()=>{const t=TK[0];burst(t.x,t.y,JADE,16,280);ring(t.x,t.y,JADE,18);to('k0.a',0)})}},
  {d:'받는 사람이 줄고, 거두는 손이 바뀌고, 마침내 수조권이 사라졌습니다.',
-  run(){reset();tri('n0');stamp(Y4,true);wm('祿');to('gate',1,190,21);flow('C',24,'조세');flow('D',22,'녹봉');P('n0',{tag:'관리 · 녹봉만 받음'});TI(0,{tag:'농민이 농사짓는 땅'});
-   $('extra').innerHTML='<ul class="facts"><li><b>받는 사람</b>전직·현직 → 현직 → 없음</li><li><b>거두는 손</b>관리 → 관청</li><li><b>결과</b>나라의 토지 지배가 강해짐</li></ul>';kick('S.glow',1.2)}}]}
+  run(){reset();tri('n0');stamp(Y4,true);wm('祿');gateCap='관수관급제 · 1470년부터';to('gate',1,190,21);flow('C',24,'조세');flow('D',22,'녹봉');P('n0',{tag:'관리 · 녹봉만 받음'});TI(0,{tag:'농민이 농사짓는 땅'});
+   $('extra').innerHTML='<ul class="facts"><li><b>받는 사람</b>전직·현직<small>과전법</small> → 현직<small>직전법</small> → 없음</li><li><b>거두는 손</b>관리 → 관청<small>관수관급제</small></li><li><b>결과</b>나라의 토지 지배가 강해짐</li></ul>';kick('S.glow',1.2)}}]}
 ];
 const SRC=[['우리역사넷 · 한국사 연대기 「과전법」','https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i301300&code=kc_age_30'],['우리역사넷 · 교과서 용어 해설 「직전법」','https://contents.history.go.kr/front/tg/view.do?ganada&levelId=tg_003_0630&pageUnit=10&treeId=0105'],['우리역사넷 · 교과서 용어 해설 「관수관급제」','https://contents.history.go.kr/front/tg/view.do?ganada&levelId=tg_003_0110&pageUnit=10&treeId=0105'],['우리역사넷 · 사료로 본 한국사 「관수관급제」','https://contents.history.go.kr/front/hm/view.do?levelId=hm_080_0040'],['한국민족문화대백과사전 「직전」','https://encykorea.aks.ac.kr/Article/E0054533'],['한국민족문화대백과사전 「녹봉」','https://encykorea.aks.ac.kr/Article/E0012978']];
 let si=0,bi=0;
@@ -384,7 +385,7 @@ function show(s,b,first){Q.length=0;const sc=SC[s],bt=sc.beats[b],fresh=first||s
   $('k').textContent=`장면 ${String(s+1).padStart(2,'0')} · ${sc.k}`;
   if(fresh){const h=$('h');h.innerHTML=sc.t.split('|').map((ln,i)=>`<span class="ln">${[...ln].map((ch,j)=>`<span class="ch" style="animation-delay:${(i*6+j)*32}ms">${ch===' '?'&nbsp;':ch}</span>`).join('')}</span>`).join('');h.setAttribute('aria-label',sc.t.replace('|',' '))}
   const d=$('desc');d.textContent=bt.d;d.classList.remove('sw');void d.offsetWidth;d.classList.add('sw');
-  $('src').textContent=sc.src+' ↗';$('extra').innerHTML='';bt.run();$('live').textContent=`${sc.k}. ${bt.d}`;
+  $('src').textContent=sc.src+' ↗';$('extra').innerHTML='';if(s===6&&fresh)cmp=2;bt.run();$('live').textContent=`${sc.k}. ${bt.d}`;
   $('num').textContent=String(s+1).padStart(2,'0');$('of').textContent=`/ 0${SC.length}`+(sc.beats.length>1?`  ·  ${b+1}/${sc.beats.length}`:'');
   [...$('dots').children].forEach((el,j)=>j===s?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
   $('prev').disabled=s===0&&b===0;$('next').textContent=s===SC.length-1&&b===sc.beats.length-1?'처음부터 ↺':'다음 →';kick('cam.z',.1)}
