@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>쌀알의 길이 바뀌다 | 과전법·직전법·관수관급제</title>
+<meta name="description" content="농민이 낸 쌀알이 누구에게 가는지 따라가며 과전법, 직전법, 관수관급제의 차이를 보여 주는 강의 자료.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="미역 극장 · 강의식 수업용 ppt">
+<meta property="og:title" content="쌀알의 길이 바뀌다: 과전법·직전법·관수관급제">
+<meta property="og:description" content="농민이 낸 쌀알이 누구에게 가는지 따라가며 과전법, 직전법, 관수관급제의 차이를 보여 주는 강의 자료.">
+<meta property="og:url" content="https://miyeok.pages.dev/lectures/gwajeon/">
+<meta property="og:image" content="https://miyeok.pages.dev/covers/lecture-gwajeon.jpg">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#0a0d1c;--ink:#f6f0e1;--sub:#b9bfd6;--gold:#f6c95c;--jade:#5fe0aa;--red:#f0604f;--line:#2b3157}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#04050c;overflow:hidden;color:var(--ink);font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;background:var(--bg);overflow:hidden;transform:translate(-50%,-50%)}
+#cv{position:absolute;left:0;top:0;width:1600px;height:900px;cursor:pointer}
+button{font:inherit;color:inherit;background:rgba(10,13,28,.72);border:1.5px solid #3b4375;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:18px}
+button:hover{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.3;cursor:default}
+a{color:var(--jade)}
+.bar{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;z-index:3}
+.bar.top{top:0}.bar.bot{bottom:0}
+.bar>div{display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:19px}
+.tagline{font-size:15px;color:var(--sub);margin-left:6px;padding-left:16px;border-left:1px solid var(--line)}
+.copy{position:absolute;left:48px;top:90px;width:580px;z-index:2;pointer-events:none}
+.copy button{pointer-events:auto}
+.eyebrow{font:700 16px Consolas,'Malgun Gothic',monospace;letter-spacing:.14em;color:var(--gold)}
+h1{font-size:64px;line-height:1.17;letter-spacing:-.05em;margin:12px 0 16px;font-weight:800}
+h1 .ln{display:block;white-space:nowrap}
+h1 .ch{display:inline-block;animation:rise .7s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(70%) rotate(8deg) scale(.7);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+#desc{font-size:24px;line-height:1.56;color:#e1e4f0;margin:0}
+#desc.sw{animation:sw .45s ease-out both}
+@keyframes sw{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.src{margin-top:14px;border:none;border-bottom:1px dotted #5a6296;border-radius:0;background:none;padding:3px 0;font-size:15px;color:var(--sub)}
+#extra{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:auto;max-width:450px}
+.mode[aria-pressed=true]{background:var(--gold);color:#17120a;border-color:var(--gold);font-weight:800}
+.facts{flex-basis:100%;font-size:20px;line-height:1.65;margin:2px 0 0;padding:0;list-style:none}
+.facts b{color:var(--gold);margin-right:8px}
+.facts li{animation:sw .5s both}
+.facts li:nth-child(2){animation-delay:.15s}.facts li:nth-child(3){animation-delay:.3s}
+#stamp{position:absolute;right:56px;top:84px;z-index:2;text-align:right;transform-origin:80% 50%;pointer-events:none;opacity:0}
+#stamp.on{opacity:1}
+#stamp.slam{animation:slam .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes slam{0%{opacity:0;transform:scale(3.2) rotate(-14deg)}45%{opacity:1;transform:scale(.92) rotate(2deg)}70%{transform:scale(1.06) rotate(-1deg)}100%{opacity:1;transform:none}}
+#stamp b{display:block;font:900 92px Georgia,'Times New Roman',serif;line-height:.9;color:var(--gold);letter-spacing:-.03em;text-shadow:0 0 34px rgba(246,201,92,.45)}
+#stamp span{display:inline-block;margin-top:8px;font-size:29px;font-weight:800;background:var(--gold);color:#1a1405;padding:2px 14px;border-radius:6px}
+#stamp i{display:block;font-style:normal;font-size:16px;color:var(--sub);margin-top:5px}
+.count{font-size:15px;color:var(--sub)}
+.count b{font:900 30px Georgia,serif;color:var(--gold);margin-right:6px}
+.dots{display:flex;gap:5px}
+.dots button{width:30px;height:28px;border:none;background:none;padding:0;position:relative}
+.dots button:before{content:'';position:absolute;left:2px;right:2px;top:12px;height:4px;border-radius:2px;background:#2f3660}
+.dots button[aria-current=step]:before{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.next{background:var(--ink);color:#12131f;border-color:var(--ink);font-weight:800}
+.next:hover{background:var(--gold);color:#12131f}
+.hint{font-size:14px;color:#7f87ad;margin-right:8px}
+dialog{width:min(680px,92vw);max-height:84vh;overflow:auto;color:var(--ink);background:#141934;border:1px solid #4a5390;border-radius:10px;line-height:1.7;padding:30px;font-size:17px}
+dialog::backdrop{background:rgba(2,3,10,.82)}
+dialog h2{margin:0 0 6px;font-size:24px}
+dialog h3{font-size:14px;color:var(--gold);margin:18px 0 4px}
+dialog p{margin:6px 0;color:#d6d9ea}
+dialog .small{font-size:14px;color:var(--sub)}
+.close{float:right}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="bar top">
+    <div><span class="brand">한국사 강의실</span><span class="tagline">조선 전기 · 토지 제도 / 화면의 논·인물·쌀알은 제도를 단순화한 모형</span></div>
+    <div><button id="memo">교사 노트</button><button id="full">전체 화면</button></div>
+  </div>
+  <section class="copy">
+    <div class="eyebrow" id="k"></div>
+    <h1 id="h"></h1>
+    <p id="desc"></p>
+    <button class="src" id="src"></button>
+    <div id="extra"></div>
+  </section>
+  <div id="stamp"><b></b><span></span><i></i></div>
+  <div class="bar bot">
+    <div class="count"><b id="num"></b><span id="of"></span></div>
+    <nav class="dots" id="dots" aria-label="장면 바로가기"></nav>
+    <div><span class="hint">→ 또는 화면 클릭</span><button id="prev">← 이전</button><button id="next" class="next">다음 →</button></div>
+  </div>
+  <div class="sr" id="live" aria-live="polite"></div>
+</div>
+<dialog id="dlg"><button class="close" id="close">닫기</button><div id="dbody"></div></dialog>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),W=1600,H=900,TAU=Math.PI*2;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GOLD='#f6c95c',JADE='#5fe0aa',RED='#f0604f',INK='#f6f0e1',FONT='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+const stage=$('stage'),cv=$('cv'),ctx=cv.getContext('2d');let K=1;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(-50%,-50%) scale(${s})`;const d=Math.min(devicePixelRatio||1,2);K=Math.max(.6,Math.min(1.75,s*d));cv.width=Math.round(W*K);cv.height=Math.round(H*K)}
+addEventListener('resize',fit);fit();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
+
+/* ---------- 시간·스프링 ---------- */
+let T=0;const Q=[];
+function later(ms,fn){Q.push({at:T+ms/1000,fn})}
+const SP={};
+function mk(n,v,k=80,c=13){return SP[n]||(SP[n]={v,t:v,vel:0,k,c})}
+function to(n,t,k,c){const s=mk(n,t);s.t=t;if(k!=null)s.k=k;if(c!=null)s.c=c}
+function snap(n,v){const s=mk(n,v);s.v=s.t=v;s.vel=0}
+function kick(n,v){const s=SP[n];if(s&&!RM)s.vel+=v}
+const g=n=>SP[n].v;
+
+/* ---------- 등장 요소 ---------- */
+const PE={},HOLD=['o0','o1','o2','o3'];
+function mkP(id,kind,x,y){PE[id]={id,kind,tag:'',mood:'idle',ph:Math.random()*TAU,pile:0,got:-9};snap(id+'.x',x);snap(id+'.y',y);snap(id+'.s',1);snap(id+'.a',0);snap(id+'.g',0);snap(id+'.ax',30);snap(id+'.ay',-26);mk(id+'.hop',0,170,9)}
+mkP('o0','off',1300,690);mkP('o1','off',610,640);mkP('o2','off',970,640);mkP('o3','off',1330,640);
+mkP('w2','widow',970,640);mkP('c3','child',1330,640);mkP('n0','off',1760,420);mkP('n1','off',1800,420);mkP('n2','off',1840,420);
+function P(id,o){const p=PE[id];for(const k in o){if(k==='tag')p.tag=o.tag;else if(k==='mood')p.mood=o.mood;else to(id+'.'+k,o[k])}}
+const TL=[];for(let i=0;i<4;i++){TL.push({tag:'',sad:0,ph:i*1.7});snap(`t${i}.x`,330);snap(`t${i}.y`,690);snap(`t${i}.s`,1.25);snap(`t${i}.a`,0);snap(`t${i}.vac`,0);snap(`t${i}.sack`,0);mk(`t${i}.keep`,1,30,9)}
+function TI(i,o){for(const k in o){if(k==='tag')TL[i].tag=o.tag;else if(k==='sad')TL[i].sad=o.sad;else to(`t${i}.${k}`,o[k])}}
+const SV={tag:'나라',pile:0};snap('S.x',900);snap('S.y',332);snap('S.s',1);mk('S.glow',0,60,8);
+const TK=[];for(let i=0;i<4;i++){TK.push({owner:'S',x:900,y:350,rot:0,fl:null});snap(`k${i}.a`,0);snap(`k${i}.ring`,0)}
+function tokA(i){const o=TK[i].owner;if(o==='S'){const s=g('S.s');return[g('S.x')+(i-1.5)*40*s,g('S.y')+18*s]}const p=PE[o],s=g(o+'.s')*(p.kind==='child'?.74:1);return[g(o+'.x')+46*s,g(o+'.y')-104*s+g(o+'.hop')]}
+function own(i,o,delay){const f=()=>{const t=TK[i];if(t.owner===o)return;t.owner=o;if(!RM)t.fl={x0:t.x,y0:t.y,u:0}};delay?later(delay,f):f()}
+snap('cam.z',1);SP['cam.z'].k=140;SP['cam.z'].c=13;
+mk('gate',0);mk('meter',0);mk('alarm',0,20,8);mk('led',0);snap('wm',1);
+let shk=0,flash=0,greedy=false,ledTxt='',wmA='',wmB='';
+function shake(a){if(!RM)shk=Math.max(shk,a)}
+function wm(t){if(t===wmA)return;wmB=wmA;wmA=t;snap('wm',0);to('wm',1,18,8)}
+function led(t){ledTxt=t;to('led',1)}
+
+/* ---------- 쌀알의 길 ---------- */
+const ST={},PT=[];
+function mkS(id,from,dest,o){ST[id]=Object.assign({id,from,dest,acc:0,col:GOLD,w:8,bend:.16,label:'',lt:.5,sp:340,G:null},o);snap(id+'.r',0);snap(id+'.l',0);snap(id+'.n',0)}
+const tOut=i=>()=>{const s=g(`t${i}.s`);return[g(`t${i}.x`)+150*s,g(`t${i}.y`)-58*s]};
+const pIn=i=>()=>{const id=HOLD[i],s=g(id+'.s');return[g(id+'.x')+g(id+'.ax')*s,g(id+'.y')+g(id+'.ay')*s]};
+function got(id){const p=PE[id];p.pile+=1;p.got=T;const h=SP[id+'.hop'];if(Math.abs(h.vel)<150)kick(id+'.hop',-34)}
+mkS('A',tOut(0),pIn(0),{arr:()=>got(HOLD[0])});
+for(let i=1;i<4;i++)mkS('G'+i,tOut(i),pIn(i),{arr:()=>got(HOLD[i])});
+mkS('X',()=>{const id=HOLD[0],s=g(id+'.s');return[g(id+'.x')-30*s,g(id+'.y')-70*s]},()=>[g('S.x')+92*g('S.s'),g('S.y')-6*g('S.s')],{bend:.28,col:'#c9d2ff',w:4,arr:()=>{SV.pile+=1;kick('S.glow',.6)}});
+mkS('C',tOut(0),()=>[g('S.x')-78*g('S.s'),g('S.y')+44*g('S.s')],{bend:-.1,lt:.62,arr:()=>{SV.pile+=1;kick('S.glow',.5)}});
+mkS('D',()=>[g('S.x')+78*g('S.s'),g('S.y')+44*g('S.s')],pIn(0),{bend:.12,arr:()=>got(HOLD[0])});
+mkS('HV',()=>{const s=g('t0.s');return[g('t0.x')-10*s,g('t0.y')-22*s]},()=>{const s=g('t0.s');return[g('t0.x')+222*s,g('t0.y')-18*s]},{bend:-.32,w:5,sp:260});
+function geo(st){const a=st.from(),b=st.dest(),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1;return{a,b,d,c:[(a[0]+b[0])/2-dy/d*d*st.bend,(a[1]+b[1])/2+dx/d*d*st.bend]}}
+function bz(G,t){const u=1-t;return[u*u*G.a[0]+2*u*t*G.c[0]+t*t*G.b[0],u*u*G.a[1]+2*u*t*G.c[1]+t*t*G.b[1]]}
+function bzT(G,t){const u=1-t,x=2*u*(G.c[0]-G.a[0])+2*t*(G.b[0]-G.c[0]),y=2*u*(G.c[1]-G.a[1])+2*t*(G.b[1]-G.c[1]),d=Math.hypot(x,y)||1;return[x/d,y/d]}
+function spawn(st){if(PT.length>520)return;PT.push({st,t:0,v:st.sp/(st.G.d*1.08+1)*(.82+Math.random()*.36),off:Math.random()*2-1,sz:.8+Math.random()*.6,ph:Math.random()*TAU,free:null})}
+function ppos(p){const G=p.st.G,[x,y]=bz(G,p.t),[tx,ty]=bzT(G,p.t),n=g(p.st.id+'.n'),o=p.off*p.st.w*(1+n*1.7)+Math.sin(T*10+p.ph)*n*9;return[x-ty*o,y+tx*o,tx,ty]}
+function scatter(id){for(const p of PT)if(p.st.id===id&&!p.free){const[x,y]=ppos(p);p.free={x,y,vx:(Math.random()-.5)*560,vy:-Math.random()*430-90,life:1}}}
+const RG=[],SK=[];
+function ring(x,y,col,r){if(!RM)RG.push({x,y,r:r||12,life:1,col})}
+function burst(x,y,col,n,sp){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*TAU,v=(sp||320)*(.3+Math.random()*.7);SK.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col,sz:2+Math.random()*3})}}
+const MOTE=[];for(let i=0;i<42;i++)MOTE.push({x:Math.random()*W,y:Math.random()*H,v:6+Math.random()*16,ph:Math.random()*TAU,r:1+Math.random()*1.6});
+const MOUND=[];for(let r=0;r<13;r++)for(let c=0;c<13-r;c++)MOUND.push([(c-(12-r)/2)*9.5,-r*6.2-4]);MOUND.sort((a,b)=>(Math.abs(a[0])*.75-a[1]*1.5)-(Math.abs(b[0])*.75-b[1]*1.5));
+
+/* ---------- 갱신 ---------- */
+function update(dt){T+=dt;
+  const due=Q.filter(q=>q.at<=T);if(due.length){for(const q of due)Q.splice(Q.indexOf(q),1);due.sort((a,b)=>a.at-b.at).forEach(q=>q.fn())}
+  const n=Math.max(1,Math.ceil(dt*120)),h=dt/n;
+  for(const k in SP){const s=SP[k];if(RM){s.v=s.t;s.vel=0;continue}for(let i=0;i<n;i++){s.vel+=((s.t-s.v)*s.k-s.vel*s.c)*h;s.v+=s.vel*h}}
+  for(const id in ST){const st=ST[id];st.G=geo(st);if(RM)continue;st.acc+=Math.max(0,g(id+'.r'))*dt;while(st.acc>=1){st.acc-=1;spawn(st)}}
+  for(let i=PT.length-1;i>=0;i--){const p=PT[i];
+    if(p.free){const f=p.free;f.vy+=1100*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.life-=dt*1.1;if(f.life<=0)PT.splice(i,1);continue}
+    p.t+=p.v*dt;if(p.t>=1){if(p.st.arr){p.st.arr();if(Math.random()<.12)burst(p.st.G.b[0],p.st.G.b[1],p.st.col,2,120)}PT.splice(i,1)}}
+  for(let i=0;i<4;i++){const t=TK[i],[tx,ty]=tokA(i);
+    if(t.fl){t.fl.u+=dt/.85;const u=Math.min(1,t.fl.u),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,my=Math.min(t.fl.y0,ty)-170,mx=(t.fl.x0+tx)/2;
+      t.x=(1-e)*(1-e)*t.fl.x0+2*(1-e)*e*mx+e*e*tx;t.y=(1-e)*(1-e)*t.fl.y0+2*(1-e)*e*my+e*e*ty;t.rot=e*TAU*2;
+      if(g(`k${i}.a`)>.3&&Math.random()<dt*40)SK.push({x:t.x,y:t.y,vx:(Math.random()-.5)*60,vy:(Math.random()-.5)*60,life:.7,col:JADE,sz:3});
+      if(u>=1){t.fl=null;t.rot=0;if(g(`k${i}.a`)>.3){ring(tx,ty,JADE,16);burst(tx,ty,JADE,12,260);if(t.owner!=='S')kick(t.owner+'.hop',-260);else kick('S.glow',1.2)}}}
+    else{const f=RM?1:Math.min(1,dt*16);t.x+=(tx-t.x)*f;t.y+=(ty-t.y)*f}}
+  for(const id in PE)PE[id].pile-=PE[id].pile*.38*dt;SV.pile-=SV.pile*.3*dt;
+  for(let i=RG.length-1;i>=0;i--){const r=RG[i];r.r+=420*dt*r.life;r.life-=dt*1.7;if(r.life<=0)RG.splice(i,1)}
+  for(let i=SK.length-1;i>=0;i--){const s=SK[i];s.vx*=1-dt*2.4;s.vy=s.vy*(1-dt*2.4)+260*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;s.life-=dt*1.5;if(s.life<=0)SK.splice(i,1)}
+  for(const m of MOTE){m.y-=m.v*dt;m.x+=Math.sin(T*.4+m.ph)*6*dt;if(m.y<-10){m.y=H+10;m.x=Math.random()*W}}
+  if(greedy&&g('A.r')>55){if(Math.random()<dt*1.3)shake(5);if(Math.random()<dt*7){const s=g('t0.s');SK.push({x:g('t0.x')+(160+Math.random()*24)*s,y:g('t0.y')-66*s,vx:(Math.random()-.5)*90,vy:-70,life:.8,col:'#7fc4ff',sz:3})}}
+  shk*=Math.exp(-dt*7);flash*=Math.exp(-dt*6)}
+
+/* ---------- 그리기 ---------- */
+function rr(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h)}
+function pill(x,y,txt,o){o=o||{};const fs=o.fs||19;ctx.font=`700 ${fs}px ${FONT}`;const w=ctx.measureText(txt).width+fs*1.2,h=fs*1.75;ctx.fillStyle=o.bg||'rgba(7,9,22,.86)';rr(x-w/2,y-h/2,w,h,h/2);ctx.fill();if(o.bd){ctx.strokeStyle=o.bd;ctx.lineWidth=1.5;ctx.stroke()}ctx.fillStyle=o.fg||INK;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,x,y+1)}
+function grain(x,y,ang,sz,col){ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(0,0,5.4*sz,3.3*sz,0,0,TAU);ctx.fill();ctx.restore()}
+function tpt(u,v){return[-150+40*v+260*u,-45+90*v]}
+function drawTile(i){const a=g(`t${i}.a`);if(a<.02)return;const x=g(`t${i}.x`),y=g(`t${i}.y`),s=g(`t${i}.s`),vac=clamp(g(`t${i}.vac`),0,1),tl=TL[i];
+  ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.scale(s,s);
+  const quad=o=>{ctx.beginPath();ctx.moveTo(-150,-45+o);ctx.lineTo(110,-45+o);ctx.lineTo(150,45+o);ctx.lineTo(-110,45+o);ctx.closePath()};
+  ctx.fillStyle='rgba(0,0,0,.35)';quad(26);ctx.fill();ctx.fillStyle='#4a3524';quad(14);ctx.fill();
+  const wg=ctx.createLinearGradient(-150,-45,150,45);wg.addColorStop(0,'#1f5a55');wg.addColorStop(1,'#143b44');ctx.fillStyle=wg;quad(0);ctx.fill();ctx.strokeStyle='#d0a85c';ctx.lineWidth=3;ctx.stroke();
+  ctx.strokeStyle='rgba(190,240,230,.22)';ctx.lineWidth=1.5;for(let k=0;k<5;k++){const u=((T*.07+k*.21+tl.ph*.1)%1),[px,py]=tpt(u,.15+k*.17);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+18,py);ctx.stroke()}
+  const hgt=22*(1-vac*.5);
+  for(let r=0;r<4;r++)for(let c=0;c<10;c++){const[px,py]=tpt(.06+c*.098,.16+r*.24),sw=Math.sin(T*1.9+c*.55+r*1.1+tl.ph)*4.5;
+    ctx.strokeStyle=mix('#8fd46c','#5d6a58',vac);ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(px+sw*.4,py-hgt*.6,px+sw,py-hgt);ctx.stroke();
+    ctx.fillStyle=mix(GOLD,'#6f6d5c',vac);ctx.beginPath();ctx.arc(px+sw,py-hgt,2.7,0,TAU);ctx.fill()}
+  if(vac>.05){ctx.globalAlpha=a*vac*.45;ctx.fillStyle='#070914';quad(0);ctx.fill();ctx.globalAlpha=a}
+  /* 농민 */
+  ctx.save();ctx.translate(166,6);ctx.rotate(tl.sad?.3+Math.sin(T*2)*.03:Math.sin(T*3.2+tl.ph)*.12);
+  ctx.fillStyle='#e6dfcc';ctx.beginPath();ctx.moveTo(-12,-44);ctx.lineTo(12,-44);ctx.lineTo(18,0);ctx.lineTo(-18,0);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#e6dfcc';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-8,-36);ctx.lineTo(-19,-50+Math.sin(T*6+tl.ph)*(tl.sad?1:5));ctx.stroke();
+  ctx.fillStyle='#f1c9a2';ctx.beginPath();ctx.arc(0,-54,11,0,TAU);ctx.fill();
+  ctx.fillStyle='#d9b25f';ctx.beginPath();ctx.moveTo(-25,-58);ctx.lineTo(0,-82);ctx.lineTo(25,-58);ctx.closePath();ctx.fill();ctx.restore();
+  /* 농민의 자루 */
+  const sk=g(`t${i}.sack`);if(sk>.03){const keep=clamp(g(`t${i}.keep`),.12,1.1),hh=18+44*keep;ctx.globalAlpha=a*sk;ctx.translate(226,22);
+    ctx.fillStyle='#b9925a';ctx.beginPath();ctx.moveTo(-26,0);ctx.quadraticCurveTo(-34,-hh*.6,-17,-hh);ctx.lineTo(17,-hh);ctx.quadraticCurveTo(34,-hh*.6,26,0);ctx.closePath();ctx.fill();
+    ctx.fillStyle=GOLD;ctx.beginPath();ctx.ellipse(0,-hh,17,6,0,0,TAU);ctx.fill();ctx.fillStyle='#8a6a3a';ctx.fillRect(-20,-hh*.55,40,3)}
+  ctx.restore();
+  if(tl.tag&&a>.5)pill(x,y+45*s+34,tl.tag,{fs:s>1?19:16,fg:'#cfe8d4'});
+  if(g(`t${i}.sack`)>.5&&s>1&&a>.5)pill(x+226*s,y+22*s+30,'농민에게 남는 몫',{fs:15,fg:GOLD})}
+function drawState(){const x=g('S.x'),y=g('S.y'),s=g('S.s'),gl=clamp(g('S.glow'),0,1.5);
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  if(gl>.02){ctx.fillStyle=`rgba(246,201,92,${gl*.12})`;ctx.beginPath();ctx.arc(0,0,190,0,TAU);ctx.fill()}
+  ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(0,80,150,12,0,0,TAU);ctx.fill();
+  ctx.fillStyle='#141a36';ctx.fillRect(-104,-36,208,100);
+  const ph=clamp(SV.pile*.9,0,78);ctx.fillStyle='rgba(246,201,92,.85)';ctx.fillRect(-84,62-ph,168,ph);
+  ctx.fillStyle='#c24a40';for(const cx of[-98,-38,24,84])ctx.fillRect(cx,-36,14,100);
+  ctx.fillStyle='#2c335a';ctx.fillRect(-128,62,256,16);
+  ctx.fillStyle='#3d4778';ctx.strokeStyle='#8f9ad6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-178,-36);ctx.quadraticCurveTo(-118,-46,-94,-96);ctx.lineTo(94,-96);ctx.quadraticCurveTo(118,-46,178,-36);ctx.quadraticCurveTo(100,-26,0,-26);ctx.quadraticCurveTo(-100,-26,-178,-36);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#5663a8';rr(-100,-106,200,12,6);ctx.fill();
+  ctx.fillStyle='#0c1024';rr(-40,-22,80,30,4);ctx.fill();ctx.strokeStyle=GOLD;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle=GOLD;ctx.font=`800 19px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(SV.tag,0,-6);
+  ctx.restore()}
+function drawP(id){const p=PE[id],a=g(id+'.a');if(a<.02)return;const k=p.kind,s=g(id+'.s')*(k==='child'?.74:1),x=g(id+'.x'),y=g(id+'.y'),hop=g(id+'.hop'),gr=clamp(g(id+'.g'),0,1),vel=SP[id+'.hop'].vel;
+  const sy=clamp(1-vel*.0011,.86,1.16)*(1+Math.sin(T*2.3+p.ph)*.014),happy=T-p.got<.5,jx=p.mood==='wait'?Math.sin(T*16+p.ph)*2.6:0;
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle='rgba(0,0,0,.36)';ctx.beginPath();ctx.ellipse(x,y+3*s,38*s,8*s,0,0,TAU);ctx.fill();
+  ctx.translate(x+jx,y+hop);ctx.scale(s/sy,s*sy);
+  if(k==='off'){const wv=happy?Math.sin(T*14)*.25:0;
+    for(const d of[-1,1]){ctx.save();ctx.translate(d*27,-62);ctx.rotate(d*(.35+wv));ctx.fillStyle=mix('#a93a32','#565c75',gr);ctx.beginPath();ctx.ellipse(0,12,11,22,0,0,TAU);ctx.fill();ctx.restore()}
+    ctx.fillStyle=mix('#cf4a3f','#6b728c',gr);ctx.beginPath();ctx.moveTo(-22,-80);ctx.lineTo(22,-80);ctx.quadraticCurveTo(30,-30,36,0);ctx.lineTo(-36,0);ctx.quadraticCurveTo(-30,-30,-22,-80);ctx.fill();
+    ctx.fillStyle=mix('#f6c95c','#a7abb9',gr);ctx.fillRect(-29,-44,58,6);ctx.fillStyle=mix('#ffe9ae','#8c91a6',gr);rr(-10,-72,20,20,3);ctx.fill()}
+  else if(k==='widow'){ctx.fillStyle='#ece6d6';ctx.beginPath();ctx.moveTo(-15,-60);ctx.quadraticCurveTo(-36,-22,-38,0);ctx.lineTo(38,0);ctx.quadraticCurveTo(36,-22,15,-60);ctx.closePath();ctx.fill();ctx.fillStyle='#8591c4';rr(-21,-82,42,26,8);ctx.fill();ctx.strokeStyle='#ece6d6';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-5,-82);ctx.lineTo(5,-62);ctx.stroke()}
+  else{ctx.fillStyle='#e56d92';ctx.beginPath();ctx.moveTo(-15,-58);ctx.quadraticCurveTo(-32,-22,-34,0);ctx.lineTo(34,0);ctx.quadraticCurveTo(32,-22,15,-58);ctx.closePath();ctx.fill();ctx.fillStyle='#f3d267';rr(-21,-82,42,28,8);ctx.fill()}
+  ctx.fillStyle='#f1c9a2';ctx.beginPath();ctx.arc(0,-98,18,0,TAU);ctx.fill();
+  const bl=Math.sin(T*.9+p.ph*3)>.985?.15:1;ctx.fillStyle='#1c1a22';for(const d of[-1,1]){ctx.beginPath();ctx.ellipse(d*6.5,-100,2.2,2.7*bl,0,0,TAU);ctx.fill()}
+  ctx.strokeStyle='#1c1a22';ctx.lineWidth=2;ctx.lineCap='round';ctx.beginPath();
+  if(happy)ctx.arc(0,-94,6,.15*Math.PI,.85*Math.PI);else if(p.mood==='wait')ctx.arc(0,-86,5,1.15*Math.PI,1.85*Math.PI);else{ctx.moveTo(-4,-90);ctx.lineTo(4,-90)}ctx.stroke();
+  if(k==='off'){ctx.fillStyle='#262c4a';ctx.strokeStyle='#8f9ad6';ctx.lineWidth=1.6;const wr=clamp(vel*.004,-.5,.5);
+    if(gr<.97){ctx.globalAlpha=a*(1-gr);for(const d of[-1,1]){ctx.save();ctx.translate(d*18,-117);ctx.rotate(d*(.08+wr));ctx.beginPath();ctx.ellipse(d*17,0,17,5.5,0,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}ctx.globalAlpha=a}
+    rr(-18,-127,36,18,7);ctx.fill();ctx.stroke();rr(-13,-141,26,20,8);ctx.fill();ctx.stroke()}
+  else if(k==='widow'){ctx.fillStyle='#1f1d2a';ctx.beginPath();ctx.arc(0,-102,19,Math.PI*1.02,TAU*.99);ctx.fill();ctx.beginPath();ctx.arc(17,-92,8,0,TAU);ctx.fill();ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,-96);ctx.lineTo(30,-88);ctx.stroke()}
+  else{ctx.fillStyle='#1f1d2a';ctx.beginPath();ctx.arc(0,-102,19,Math.PI*1.02,TAU*.99);ctx.fill();for(const d of[-1,1]){ctx.beginPath();ctx.arc(d*16,-114,7.5,0,TAU);ctx.fill()}}
+  ctx.restore();
+  if(a>.5){const top=y-146*s;if(p.tag){if(g(id+'.s')>1.2)pill(x,y+32,p.tag,{fs:19});else pill(x,top-18,p.tag,{fs:16,fg:gr>.5||k!=='off'?'#cdd2e6':INK})}
+    if(p.mood==='wait'){const bx=x+34*s,by=top+18+Math.sin(T*5+p.ph)*4;ctx.fillStyle=GOLD;ctx.beginPath();ctx.arc(bx,by,13,0,TAU);ctx.fill();ctx.fillStyle='#17120a';ctx.font=`900 19px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',bx,by+1)}}}
+function drawMound(id){const p=PE[id];if(g(id+'.a')<.5||g(id+'.s')<1.2)return;const n=Math.min(MOUND.length,Math.round(p.pile*.45)),s=g(id+'.s'),bx=g(id+'.x')+g(id+'.ax')*s,by=g(id+'.y')+4;
+  for(let j=0;j<n;j++){const m=MOUND[j];grain(bx+m[0],by+m[1],(j*2.4)%3,1,j%5?GOLD:'#ffe39a')}}
+function drawGuide(st){const r=g(st.id+'.r'),l=clamp(g(st.id+'.l'),0,1),al=clamp(Math.max(l,r/8),0,1);if(al<.03||!st.G)return;const G=st.G;
+  ctx.save();ctx.globalAlpha=al;ctx.strokeStyle=st.col;ctx.lineCap='round';
+  ctx.globalAlpha=al*.1;ctx.lineWidth=st.w*3.2;ctx.beginPath();ctx.moveTo(G.a[0],G.a[1]);ctx.quadraticCurveTo(G.c[0],G.c[1],G.b[0],G.b[1]);ctx.stroke();
+  ctx.globalAlpha=al*.5;ctx.lineWidth=1.6;ctx.setLineDash([5,11]);ctx.lineDashOffset=-T*70;ctx.beginPath();ctx.moveTo(G.a[0],G.a[1]);ctx.quadraticCurveTo(G.c[0],G.c[1],G.b[0],G.b[1]);ctx.stroke();ctx.setLineDash([]);
+  if(G.d>180){const[tx,ty]=bzT(G,1);ctx.globalAlpha=al*.9;ctx.fillStyle=st.col;ctx.beginPath();ctx.moveTo(G.b[0],G.b[1]);ctx.lineTo(G.b[0]-tx*16-ty*8,G.b[1]-ty*16+tx*8);ctx.lineTo(G.b[0]-tx*16+ty*8,G.b[1]-ty*16-tx*8);ctx.fill()}
+  ctx.restore()}
+function drawParts(){for(const p of PT){if(p.free){const f=p.free;ctx.globalAlpha=clamp(f.life,0,1);grain(f.x,f.y,f.x*.05,p.sz,p.st.col);continue}
+    const[x,y,tx,ty]=ppos(p),al=Math.min(1,p.t*9,(1-p.t)*9);ctx.globalAlpha=al*.3;ctx.strokeStyle=p.st.col;ctx.lineWidth=2.2*p.sz;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-tx*13,y-ty*13);ctx.stroke();
+    ctx.globalAlpha=al;grain(x,y,Math.atan2(ty,tx),p.sz,p.st.col)}
+  if(RM)for(const id in ST){const st=ST[id],r=g(id+'.r');if(r<.5||!st.G)continue;const n=Math.max(3,Math.round(r/2.4));for(let i=0;i<n;i++){const[x,y]=bz(st.G,(i+.5)/n),[tx,ty]=bzT(st.G,(i+.5)/n);grain(x,y,Math.atan2(ty,tx),1,st.col)}}
+  ctx.globalAlpha=1}
+function drawTok(i){const a=g(`k${i}.a`);if(a<.02)return;const t=TK[i],o=t.owner,sc=o==='S'?.8:clamp(g(o+'.s'),.85,1.3),ring=clamp(g(`k${i}.ring`),0,1),by=Math.sin(T*2.4+i)*3;
+  ctx.save();ctx.globalAlpha=a;ctx.translate(t.x,t.y+by);
+  if(ring>.03&&!t.fl&&o!=='S'){ctx.save();ctx.globalAlpha=a*ring;ctx.rotate(T*.9);ctx.strokeStyle=JADE;ctx.lineWidth=2.5;ctx.setLineDash([7,7]);ctx.beginPath();ctx.arc(0,0,37*sc,0,TAU);ctx.stroke();ctx.restore()}
+  ctx.rotate(t.rot);ctx.scale(sc,sc);ctx.shadowColor=JADE;ctx.shadowBlur=14+Math.sin(T*3+i)*6;ctx.fillStyle=JADE;rr(-27,-15,54,30,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.strokeStyle='#0d3b2b';ctx.lineWidth=2;rr(-23,-11,46,22,4);ctx.stroke();ctx.fillStyle='#062a1d';ctx.font=`800 14px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('수조권',0,1);ctx.restore();
+  if(ring>.5&&!t.fl&&o!=='S'&&sc>1.2&&a>.5)pill(t.x+70,t.y-62,'벼슬에 있는 동안만',{fs:16,fg:JADE,bd:JADE})}
+function drawGate(){const v=g('gate');if(v<.02||!ST.A.G)return;const[mx,my]=bz(ST.A.G,.5);ctx.save();ctx.globalAlpha=clamp(v*2.5,0,1);ctx.translate(mx,my+(1-v)*-460);ctx.rotate((1-v)*.22);
+  ctx.fillStyle='#454b78';ctx.fillRect(-84,-58,8,98);ctx.fillRect(76,-58,8,98);ctx.fillStyle=RED;rr(-104,-50,208,46,8);ctx.fill();
+  ctx.save();rr(-104,-50,208,46,8);ctx.clip();ctx.fillStyle='rgba(255,255,255,.15)';for(let i=-4;i<8;i++){ctx.beginPath();ctx.moveTo(i*36,-50);ctx.lineTo(i*36+16,-50);ctx.lineTo(i*36-8,-4);ctx.lineTo(i*36-24,-4);ctx.fill()}ctx.restore();
+  ctx.fillStyle='#fff';ctx.font=`800 21px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('직접 거두기 금지',0,-26);ctx.restore()}
+function drawMeter(){const v=clamp(g('meter'),0,1);if(v<.03)return;const x=720,y=528,w=360,f=clamp(.38*g('A.r')/24,0,.97)+(greedy?Math.sin(T*13)*.012:0),over=f>.41;
+  ctx.save();ctx.globalAlpha=v;ctx.fillStyle='rgba(7,9,22,.86)';rr(x-16,y-44,w+32,96,12);ctx.fill();
+  ctx.fillStyle='#232a4c';rr(x,y,w,20,10);ctx.fill();ctx.fillStyle=over?mix(GOLD,RED,clamp((f-.38)*2.4,0,1)):GOLD;rr(x,y,w*f,20,10);ctx.fill();
+  ctx.fillStyle=INK;ctx.fillRect(x+w*.38-1.5,y-8,3,36);ctx.font=`700 16px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('정해진 양 · 수확의 1/10',x+w*.38,y-24);
+  ctx.textAlign='left';ctx.fillStyle=over?RED:'#cdd2e6';ctx.fillText(over?'정해진 양을 넘어 거둠':'실제로 거둔 양',x,y+38);ctx.restore()}
+function draw(){const c=ctx;c.setTransform(K,0,0,K,0,0);c.globalAlpha=1;
+  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b0f24');bg.addColorStop(1,'#070915');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  const z=g('cam.z')*(1+Math.sin(T*.5)*.004),jx=(Math.random()-.5)*2*shk,jy=(Math.random()-.5)*2*shk;c.translate(W/2+jx,H/2+jy);c.scale(z,z);c.translate(-W/2,-H/2);
+  c.fillStyle='rgba(150,165,255,.075)';const ox=(T*7)%50,oy=(T*4)%50;for(let x=-50;x<W+50;x+=50)for(let y=-50;y<H+50;y+=50)c.fillRect(x+ox,y+oy,2,2);
+  const hid=HOLD[0],fx=g(hid+'.x'),fy=g(hid+'.y')-80;let gl=c.createRadialGradient(fx,fy,0,fx,fy,430);gl.addColorStop(0,'rgba(246,201,92,.085)');gl.addColorStop(1,'rgba(246,201,92,0)');c.fillStyle=gl;c.fillRect(0,0,W,H);
+  gl=c.createRadialGradient(g('t0.x'),g('t0.y'),0,g('t0.x'),g('t0.y'),380);gl.addColorStop(0,'rgba(95,224,170,.07)');gl.addColorStop(1,'rgba(95,224,170,0)');c.fillStyle=gl;c.fillRect(0,0,W,H);
+  const wv=clamp(g('wm'),0,1);for(const[txt,al]of[[wmB,1-wv],[wmA,wv]]){if(!txt||al<.02)continue;c.save();c.font='900 430px Batang,"Noto Serif KR","Songti SC",serif';c.textAlign='center';c.textBaseline='middle';const mw=c.measureText(txt).width,sc=Math.min(1,900/mw);c.translate(1080+Math.sin(T*.21)*16,600+Math.cos(T*.17)*10+(1-al)*40);c.scale(sc,sc);c.strokeStyle=`rgba(150,165,255,${.1*al})`;c.lineWidth=2/sc;c.strokeText(txt,0,0);c.restore()}
+  for(const m of MOTE){c.globalAlpha=.16+.14*Math.sin(T*1.3+m.ph);c.fillStyle='#cfd6ff';c.beginPath();c.arc(m.x,m.y,m.r,0,TAU);c.fill()}c.globalAlpha=1;
+  for(let i=3;i>=0;i--)drawTile(i);drawState();
+  for(const id in ST)drawGuide(ST[id]);
+  const ids=Object.keys(PE).sort((a,b)=>g(a+'.y')-g(b+'.y'));for(const id of ids)drawP(id);
+  drawMound(HOLD[0]);drawParts();for(let i=0;i<4;i++)drawTok(i);drawGate();drawMeter();
+  for(const id in ST){const st=ST[id],l=clamp(g(id+'.l'),0,1);if(l>.05&&st.label&&st.G){const[x,y]=bz(st.G,st.lt),[tx,ty]=bzT(st.G,st.lt),up=ty*0+1;c.globalAlpha=l;pill(x+ty*34*(tx>=0?1:-1),y-Math.abs(tx)*34,st.label,{fs:19,fg:st.col,bd:st.col});c.globalAlpha=1}}
+  const lv=clamp(g('led'),0,1);if(lv>.03){c.globalAlpha=lv;pill(880,432,ledTxt,{fs:20,fg:'#17120a',bg:GOLD});c.globalAlpha=1}
+  for(const r of RG){c.globalAlpha=clamp(r.life,0,1)*.8;c.strokeStyle=r.col;c.lineWidth=4*r.life+1;c.beginPath();c.arc(r.x,r.y,r.r,0,TAU);c.stroke()}
+  for(const s of SK){c.globalAlpha=clamp(s.life,0,1);c.fillStyle=s.col;c.beginPath();c.arc(s.x,s.y,s.sz*s.life+.6,0,TAU);c.fill()}
+  c.setTransform(K,0,0,K,0,0);c.globalAlpha=1;
+  const al=clamp(g('alarm'),0,1);if(al>.02){const v=c.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*.95);v.addColorStop(0,'rgba(240,96,79,0)');v.addColorStop(1,`rgba(240,96,79,${al*(.3+.1*Math.sin(T*7))})`);c.fillStyle=v;c.fillRect(0,0,W,H)}
+  if(flash>.01){c.fillStyle=`rgba(255,255,255,${flash})`;c.fillRect(0,0,W,H)}}
+
+/* ---------- 장면 ---------- */
+const SLOT=[250,610,970,1330],QX=[1215,1320,1425],QY=420;
+function reset(){for(const id in PE){to(id+'.a',0);PE[id].mood='idle';PE[id].tag=''}
+  for(let i=0;i<4;i++){TI(i,{a:0,vac:0,sack:0,tag:'',sad:0});to(`t${i}.keep`,1,30,9);to(`k${i}.a`,0);to(`k${i}.ring`,0)}
+  for(const id in ST){to(id+'.r',0,60,14);to(id+'.l',0);to(id+'.n',0,40,12)}
+  to('gate',0,80,13);to('meter',0);to('alarm',0,20,8);to('led',0);SV.tag='나라';greedy=false}
+function tri(h){HOLD[0]=h;TI(0,{x:330,y:690,s:1.25,a:1,sack:1});for(let i=1;i<4;i++)TI(i,{x:330,y:690,s:1.25,a:0});
+  P(h,{x:1300,y:690,s:1.5,a:1,ax:-78,ay:-6,g:0});to('S.x',900);to('S.y',332);to('S.s',1);to('HV.r',7)}
+function grid(hs){for(let i=0;i<4;i++){TI(i,{x:SLOT[i]-40,y:770,s:.8,a:1});HOLD[i]=hs[i];P(hs[i],{x:SLOT[i],y:640,s:1,a:1,ax:30,ay:-26})}
+  to('S.x',1000);to('S.y',296);to('S.s',.76)}
+function flow(id,r,label){to(id+'.r',r);if(label!=null){ST[id].label=label;to(id+'.l',label?1:0)}}
+function queue(n){for(let i=0;i<n;i++)P('n'+i,{x:QX[i],y:QY,s:.86,a:1,g:0,mood:'wait',tag:'새 관리'})}
+function aside(id,slot,tag){P(id,{x:SLOT[slot]-108,y:670,s:.78,a:.3,tag})}
+const Y1=['1391','과전법','고려 공양왕 3년'],Y2=['1466','직전법','세조 12년'],Y3=['1470','관수관급제','성종 1년'],Y4=['1556','직전 지급 중단','명종 11년'];
+let stKey='';
+function stamp(v,quiet){const el=$('stamp');if(!v){el.className='';stKey='';return}el.querySelector('b').textContent=v[0];el.querySelector('span').textContent=v[1];el.querySelector('i').textContent=v[2];
+  if(v[0]!==stKey&&!quiet&&!RM){el.className='';void el.offsetWidth;el.className='on slam';later(240,()=>{shake(16);ring(1410,150,GOLD,30);burst(1410,150,GOLD,28,540);flash=.16})}else el.className='on';stKey=v[0]}
+let cmp=0;
+function mode(m){cmp=m;reset();tri('n0');wm('租');SV.tag=m===2?'관청':'나라';to('k0.a',1);own(0,'n0');P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'});
+  if(m===0){stamp(Y1);flow('A',24,'조 · 관리가 직접 거둠');flow('X',2);P('o0',{x:1432,y:640,s:.92,a:1,g:1,tag:'전직'});P('w2',{x:1520,y:742,s:.82,a:1,tag:'유족'});to('k1.a',1);to('k2.a',1);own(1,'o0',200);own(2,'w2',380)}
+  else{own(1,'S');own(2,'S');to('k0.ring',1);if(m===1){stamp(Y2);flow('A',24,'조 · 관리가 직접 거둠');flow('X',2)}else{stamp(Y3);to('gate',1,260,11);later(240,()=>shake(12));flow('C',24,'조 · 관청이 거둠');flow('D',22,'관청이 관리에게 지급')}}
+  const who=['전직·현직 관리, 유족에게도','현직 관리만','현직 관리만'][m],hand=['관리가 직접','관리가 직접','관청이 거두어 지급'][m];
+  $('extra').innerHTML=['과전법','직전법','관수관급제'].map((t,i)=>`<button class="mode" data-m="${i}" aria-pressed="${i===m}">${t}</button>`).join('')+`<ul class="facts"><li><b>받는 사람</b>${who}</li><li><b>거두는 손</b>${hand}</li></ul>`}
+const SC=[
+{k:'질문',t:'관리가 받은 것은|땅이었을까?',src:'도입 질문',
+ note:'학생들은 흔히 “과전을 받았다 = 땅을 받았다”로 이해합니다. 답을 말하지 말고 “그럼 이 논에서 농사는 누가 짓고 있지?”라고 되물어 주세요.',
+ beats:[{d:'1391년, 나라는 관리들에게 경기 지역의 과전을 나누어 주었습니다. 그런데 이 논에서는 여전히 농민이 농사를 짓습니다.',
+  run(){reset();tri('o0');stamp();wm('田');P('o0',{mood:'wait',tag:'관리'});TI(0,{tag:'농민이 농사짓는 땅'});for(let i=0;i<4;i++)own(i,'S')}}]},
+{k:'과전법',t:'땅이 아니라|거둘 권리',src:'근거 · 과전법의 수조권',
+ note:'수조권과 소유권을 구별하는 장면입니다. 굵은 금빛 줄기가 조(1결당 30두, 수확의 1/10), 관리에게서 나라로 가는 가는 줄기가 세(1결당 2두)입니다. 줄기의 굵기 차이를 학생이 먼저 말하게 해 보세요. 30두는 상한이고, 그해 작황에 따라 줄여서 거두게 되어 있었습니다.',
+ beats:[{d:'관리가 받은 것은 이 땅에서 조(租)를 거둘 권리, 곧 수조권입니다. 땅의 주인은 바뀌지 않았습니다.',
+  run(){reset();tri('o0');stamp(Y1);wm('科田');to('k0.a',1);own(0,'o0',520);P('o0',{tag:'관리 · 수조권을 받음'});TI(0,{tag:'땅 주인은 그대로 농민'});later(1500,()=>flow('A',24,'조(租)'))}},
+ {d:'관리는 수확의 10분의 1인 1결당 30두를 직접 거두고, 그 가운데 2두를 나라에 세(稅)로 냈습니다.',
+  run(){reset();tri('o0');stamp(Y1,true);wm('科田');to('k0.a',1);own(0,'o0');P('o0',{tag:'관리 · 수조권을 받음'});TI(0,{tag:'땅 주인은 그대로 농민'});flow('A',24,'조 · 1결당 30두');later(500,()=>flow('X',2,'세 · 1결당 2두'))}}]},
+{k:'문제',t:'권리가|돌아오지 않는다',src:'근거 · 수신전과 휼양전',
+ note:'과전은 받은 사람이 죽으면 나라에 돌려주는 것이 원칙이었습니다. 그러나 전직 관리도 계속 가졌고, 수신전(아내)·휼양전(어린 자녀)의 이름으로 이어졌습니다. 화면의 과전 4곳과 인물 수는 실제 통계가 아닌 모형입니다. “새 관리에게 줄 땅은 어디서 구할까?”를 물어보세요.',
+ beats:[{d:'과전은 전직과 현직 관리 모두에게, 경기 지역의 땅에서 주었습니다. 받은 사람이 죽으면 나라에 돌려주는 것이 원칙이었습니다.',
+  run(){reset();grid(['o0','o1','o2','o3']);stamp(Y1,true);wm('科田');for(let i=0;i<4;i++){P('o'+i,{g:0,tag:'현직'});to(`k${i}.a`,1);own(i,'o'+i,150+i*140)}flow('A',12);for(let i=1;i<4;i++)flow('G'+i,12);led('과전 4곳 · 현직 4명 · 기다리는 새 관리 0명')}},
+ {d:'그런데 벼슬에서 물러난 관리는 과전을 그대로 가졌고, 관리가 죽으면 수신전이라는 이름으로 아내에게 이어졌습니다.',
+  run(){reset();grid(['o0','o1','w2','o3']);stamp(Y1,true);wm('科田');P('o0',{g:1,tag:'전직'});P('o1',{g:0,tag:'현직'});P('o3',{g:0,tag:'현직'});P('o2',{a:0,y:585});P('w2',{tag:'아내 · 수신전'});
+   for(let i=0;i<4;i++)to(`k${i}.a`,1);own(0,'o0');own(1,'o1');own(2,'w2',380);own(3,'o3');ring(SLOT[0],560,'#9aa0b8',14);flow('A',12);for(let i=1;i<4;i++)flow('G'+i,12);queue(1);led('과전 4곳 · 현직 2명 · 기다리는 새 관리 1명')}},
+ {d:'어린 자녀에게는 휼양전으로 이어졌습니다. 새로 관리가 된 사람에게 줄 땅이 모자랍니다.',
+  run(){reset();grid(['o0','o1','w2','c3']);stamp(Y1,true);wm('科田');P('o0',{g:1,tag:'전직'});P('o1',{g:0,tag:'현직'});P('o2',{a:0,y:585});P('o3',{a:0,y:585});P('w2',{tag:'아내 · 수신전'});P('c3',{tag:'자녀 · 휼양전'});
+   for(let i=0;i<4;i++)to(`k${i}.a`,1);own(0,'o0');own(1,'o1');own(2,'w2');own(3,'c3',380);flow('A',12);for(let i=1;i<4;i++)flow('G'+i,12);queue(3);later(500,()=>shake(7));led('과전 4곳 · 현직 1명 · 기다리는 새 관리 3명')}}]},
+{k:'직전법',t:'현직에게만|준다',src:'근거 · 직전법',
+ note:'세조 12년(1466), 현직 관리에게만 수조권을 주고 수신전과 휼양전을 없앴습니다. 지급 액수도 줄였습니다(가장 높은 등급 150결 → 110결). 수조권이 나라로 돌아갔다가 새 관리에게 가는 움직임을 보여 준 뒤 “물러난 관리는 이제 무엇으로 살까?”를 물어보세요.',
+ beats:[{d:'세조는 현직 관리에게만 수조권을 주기로 했습니다. 전직 관리의 과전, 수신전, 휼양전을 거두어들입니다.',
+  run(){reset();grid(['o0','o1','w2','c3']);stamp(Y2);wm('職田');P('o0',{g:1,tag:'전직'});P('o1',{g:0,tag:'현직'});P('w2',{tag:'유족'});P('c3',{tag:'유족'});queue(3);
+   for(let i=0;i<4;i++)to(`k${i}.a`,1);own(1,'o1');own(0,'S',750);own(2,'S',950);own(3,'S',1150);flow('G1',12);flow('A',12);flow('G2',12);flow('G3',12);
+   later(800,()=>{flow('A',0);flow('G2',0);flow('G3',0)});later(1700,()=>{aside('o0',0,'전직');aside('w2',2,'유족');aside('c3',3,'유족');TI(0,{vac:1});TI(2,{vac:1});TI(3,{vac:1})});led('현직에게만 · 나라로 돌아온 과전 3곳')}},
+ {d:'돌아온 수조권이 새 관리들에게 갑니다. 다만 벼슬에서 물러나면 다시 내놓아야 합니다.',
+  run(){reset();grid(['n0','o1','n1','n2']);stamp(Y2,true);wm('職田');aside('o0',0,'전직');P('o0',{g:1});aside('w2',2,'유족');aside('c3',3,'유족');P('o1',{g:0,tag:'현직'});
+   ['n0','n1','n2'].forEach((id,j)=>{P(id,{g:0,mood:'idle',tag:'현직'});later(120*j,()=>kick(id+'.hop',-460))});
+   for(let i=0;i<4;i++){to(`k${i}.a`,1);to(`k${i}.ring`,1)}own(1,'o1');own(0,'n0',600);own(2,'n1',760);own(3,'n2',920);flow('G1',12);later(1700,()=>{flow('A',12);flow('G2',12);flow('G3',12)});led('과전 4곳 · 현직 4명 · 기다리는 새 관리 0명')}}]},
+{k:'부작용',t:'물러나면|끝이라면?',src:'근거 · 직전법 이후의 과다 수취',
+ note:'정해진 양을 넘는 수취는 과전법 때도 있었지만, 수조권이 재직 기간으로 한정된 뒤 더 심해졌다고 설명됩니다. 볏짚 값(초가) 같은 명목의 추가 징수가 대표 사례입니다. 화면의 계량 막대는 경향을 보여 주는 모형이며 실제 수치가 아닙니다.',
+ beats:[{d:'이 관리의 수조권은 벼슬에 있는 동안만 유효합니다. 물러난 뒤의 생활은 보장되지 않습니다. 관리는 어떻게 행동할까요?',
+  run(){reset();tri('n0');stamp(Y2,true);wm('職田');to('k0.a',1);own(0,'n0');to('k0.ring',1);flow('A',24,'조(租)');flow('X',2);to('meter',1);P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'})}},
+ {d:'벼슬에 있는 동안 정해진 양보다 더 거두려는 일이 늘어났습니다. 그 부담은 농민에게 돌아갑니다.',
+  run(){reset();tri('n0');stamp(Y2,true);wm('職田');to('k0.a',1);own(0,'n0');to('k0.ring',1);ST.A.label='정해진 양보다 더 거둠';to('A.l',1);to('A.r',88,1.4,2.4);to('A.n',1,2,3);flow('X',2);to('meter',1);
+   to('t0.keep',.26,1.2,2.4);to('alarm',1,1.5,2.5);TI(0,{sad:1,tag:'농민의 부담이 커짐'});P('n0',{tag:'물러나기 전에 더 거두자'});greedy=true}}]},
+{k:'관수관급제',t:'거두는 손을|바꾸다',src:'근거 · 관수관급제',
+ note:'성종 1년(1470), 직전의 조를 관청이 거두어 관리에게 지급하게 했습니다. 쌀알의 길이 끊기고 새로 이어지는 순간에 멈추고 “관리와 농민 사이에 무엇이 사라졌나?”를 물어보세요. 볏짚 값(초가)까지 관청이 거두게 된 것은 1478년이고, 창고까지의 운반 부담 때문에 농민의 부담이 곧바로 줄지는 않았다는 해설도 있습니다.',
+ beats:[{d:'성종 때, 관리가 농민에게서 직접 조를 거두지 못하게 했습니다.',
+  run(){reset();tri('n0');stamp(Y3);wm('官收官給');SV.tag='관청';to('k0.a',1);own(0,'n0');to('k0.ring',1);P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'});to('A.r',34);
+   later(650,()=>to('gate',1,260,11));later(880,()=>{shake(20);scatter('A');to('A.r',0,400,40);const[mx,my]=bz(ST.A.G,.5);ring(mx,my,RED,24);burst(mx,my,RED,30,560);flash=.12})}},
+ {d:'관청이 농민에게서 조를 거두고, 그것을 관리에게 나누어 줍니다. 관리와 농민 사이의 길이 끊겼습니다.',
+  run(){reset();tri('n0');stamp(Y3,true);wm('官收官給');SV.tag='관청';to('k0.a',1);own(0,'n0');to('k0.ring',1);P('n0',{tag:'현직 관리'});TI(0,{tag:'농민이 농사짓는 땅'});to('gate',1,260,11);flow('C',24,'조 · 관청이 거둠');later(1000,()=>flow('D',22,'관청이 관리에게 지급'))}}]},
+{k:'비교',t:'세 제도,|무엇이 달라졌나',src:'비교 · 세 제도',
+ note:'버튼(또는 숫자 키 1·2·3)으로 제도를 바꾸며 두 가지만 묻습니다. ① 수조권을 받는 사람은 어떻게 달라졌나? ② 조를 거두는 손은 언제 바뀌었나? 과전법 → 직전법은 “받는 사람”이, 직전법 → 관수관급제는 “거두는 손”이 바뀐다는 점을 학생이 말로 정리하게 해 주세요.',
+ beats:[{d:'제도를 바꿔 가며 보세요. 받는 사람과 거두는 손 가운데 무엇이 바뀌나요?',run(){mode(cmp)}}]},
+{k:'그 뒤',t:'수조권이|사라지다',src:'근거 · 직전 지급 중단',
+ note:'명종 11년(1556) 직전 지급이 중단되어 관리는 녹봉만 받게 됩니다. 나라의 토지와 농민에 대한 지배는 강해졌고, 수조권에 기댄 지배는 약해졌습니다. 이후 양반이 땅을 직접 소유하고 소작을 주는 지주 전호제의 확대로 수업을 이어갈 수 있습니다.',
+ beats:[{d:'16세기 중엽에는 직전을 주는 일마저 중단됩니다. 관리에게 남은 것은 나라에서 받는 녹봉뿐입니다.',
+  run(){reset();tri('n0');stamp(Y4);wm('祿');to('gate',1,260,11);flow('C',24,'조세');flow('D',22,'녹봉');P('n0',{tag:'관리 · 녹봉만 받음'});TI(0,{tag:'농민이 농사짓는 땅'});to('k0.a',1);own(0,'n0');
+   later(900,()=>{const t=TK[0];burst(t.x,t.y,JADE,34,420);ring(t.x,t.y,JADE,18);to('k0.a',0)})}},
+ {d:'받는 사람이 줄고, 거두는 손이 바뀌고, 마침내 수조권이 사라졌습니다.',
+  run(){reset();tri('n0');stamp(Y4,true);wm('祿');to('gate',1,260,11);flow('C',24,'조세');flow('D',22,'녹봉');P('n0',{tag:'관리 · 녹봉만 받음'});TI(0,{tag:'농민이 농사짓는 땅'});
+   $('extra').innerHTML='<ul class="facts"><li><b>받는 사람</b>전직·현직 → 현직 → 없음</li><li><b>거두는 손</b>관리 → 관청</li><li><b>결과</b>나라의 토지 지배가 강해짐</li></ul>';burst(900,332,GOLD,26,420)}}]}
+];
+const SRC=[['우리역사넷 · 한국사 연대기 「과전법」','https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i301300&code=kc_age_30'],['우리역사넷 · 교과서 용어 해설 「직전법」','https://contents.history.go.kr/front/tg/view.do?ganada&levelId=tg_003_0630&pageUnit=10&treeId=0105'],['우리역사넷 · 교과서 용어 해설 「관수관급제」','https://contents.history.go.kr/front/tg/view.do?ganada&levelId=tg_003_0110&pageUnit=10&treeId=0105'],['우리역사넷 · 사료로 본 한국사 「관수관급제」','https://contents.history.go.kr/front/hm/view.do?levelId=hm_080_0040'],['한국민족문화대백과사전 「직전」','https://encykorea.aks.ac.kr/Article/E0054533'],['한국민족문화대백과사전 「녹봉」','https://encykorea.aks.ac.kr/Article/E0012978']];
+let si=0,bi=0;
+function show(s,b,first){Q.length=0;const sc=SC[s],bt=sc.beats[b],fresh=first||s!==si;si=s;bi=b;
+  $('k').textContent=`장면 ${String(s+1).padStart(2,'0')} · ${sc.k}`;
+  if(fresh){const h=$('h');h.innerHTML=sc.t.split('|').map((ln,i)=>`<span class="ln">${[...ln].map((ch,j)=>`<span class="ch" style="animation-delay:${(i*6+j)*32}ms">${ch===' '?'&nbsp;':ch}</span>`).join('')}</span>`).join('');h.setAttribute('aria-label',sc.t.replace('|',' '))}
+  const d=$('desc');d.textContent=bt.d;d.classList.remove('sw');void d.offsetWidth;d.classList.add('sw');
+  $('src').textContent=sc.src+' ↗';$('extra').innerHTML='';bt.run();$('live').textContent=`${sc.k}. ${bt.d}`;
+  $('num').textContent=String(s+1).padStart(2,'0');$('of').textContent=`/ 0${SC.length}`+(sc.beats.length>1?`  ·  ${b+1}/${sc.beats.length}`:'');
+  [...$('dots').children].forEach((el,j)=>j===s?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
+  $('prev').disabled=s===0&&b===0;$('next').textContent=s===SC.length-1&&b===sc.beats.length-1?'처음부터 ↺':'다음 →';kick('cam.z',.42)}
+function next(){const n=SC[si].beats.length;if(bi<n-1)show(si,bi+1);else if(si<SC.length-1)show(si+1,0);else show(0,0)}
+function prev(){if(bi>0)show(si,bi-1);else if(si>0)show(si-1,SC[si-1].beats.length-1)}
+function dialog(note){const sc=SC[si];$('dbody').innerHTML=`<div class="eyebrow">장면 ${String(si+1).padStart(2,'0')} · ${sc.k}</div><h2>${note?'교사 노트':'근거 자료'}</h2>${note?`<p>${sc.note}</p>`:''}<h3>이 강의의 근거</h3>${SRC.map(v=>`<p><a target="_blank" rel="noopener" href="${v[1]}">${v[0]}</a></p>`).join('')}<p class="small">연도와 수치(1결당 30두·2두, 1391·1466·1470·1556년)는 위 자료를 따랐습니다. 논 한 필지, 과전 4곳, 인물 수, 쌀알의 양, 계량 막대는 제도를 단순화한 모형입니다. 강의는 인터넷 없이 작동하고, 근거 링크만 인터넷을 사용합니다.</p>`;$('dlg').showModal()}
+SC.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`${i+1}장면 ${s.k}`);b.title=s.k;b.onclick=()=>show(i,0);$('dots').append(b)});
+$('next').onclick=next;$('prev').onclick=prev;cv.onclick=next;$('memo').onclick=()=>dialog(true);$('src').onclick=()=>dialog(false);$('close').onclick=()=>$('dlg').close();
+$('extra').addEventListener('click',e=>{const b=e.target.closest('.mode');if(b){Q.length=0;mode(+b.dataset.m);kick('cam.z',.42);$('extra').querySelector(`[data-m="${cmp}"]`).focus()}});
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){$('full').textContent='F11로 전체 화면'}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'전체 화면 해제':'전체 화면'});
+document.addEventListener('keydown',e=>{if($('dlg').open||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key,onBtn=e.target.tagName==='BUTTON';
+  if(k==='ArrowRight'||k==='PageDown'||((k===' '||k==='Enter')&&!onBtn)){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='Home'){e.preventDefault();show(0,0)}else if(k==='End'){e.preventDefault();show(SC.length-1,0)}
+  else if(si===6&&'123'.includes(k)){Q.length=0;mode(+k-1);kick('cam.z',.42)}});
+show(0,0,true);
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;update(dt);draw();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.__lab={adv(ms){for(let i=0,n=Math.round(ms/1000*60);i<n;i++)update(1/60);draw()},info(){return{si,bi,cmp,parts:PT.length,tok:TK.map(t=>t.owner),hold:HOLD.slice(),rate:Object.fromEntries(Object.keys(ST).map(k=>[k,+g(k+'.r').toFixed(1)])),gate:+g('gate').toFixed(2)}},go:show};
+})();
+</script>
+</body>
+</html>
