@@ -121,7 +121,7 @@ function mk(n,v,k=80,c=13){return SP[n]||(SP[n]={v,t:v,vel:0,k,c})}
 function to(n,t,k,c){const s=mk(n,t);s.t=t;if(k!=null)s.k=k;if(c!=null)s.c=c}
 function snap(n,v){const s=mk(n,v);s.v=s.t=v;s.vel=0}
 function kick(n,v){const s=SP[n];if(s&&!RM)s.vel+=v}
-const g=n=>SP[n].v;
+const g=n=>SP[n].v;mk('zfo',0);mk('zbx',-150);mk('zba',0);mk('zb',0,160,12);
 snap('cam',1);SP.cam.k=140;SP.cam.c=13;
 ['fig','bld','zm','cnt','zsack','rl','rline','rA','rB','rC','kj','law','gr','mt','rt','rtA','rtB','gm'].forEach(n=>snap(n,0));['kn','kv','mx','lw0','lw1','lw2'].forEach(n=>mk(n,0,170,13));mk('lwl',0,30,11);mk('gl',0,26,10);['gb0','gb1','gb2','gb3'].forEach(n=>mk(n,0,42,13));mk('n26',0,50,14);mk('n32',0,50,14);['qc','q1','q2','q3'].forEach(n=>mk(n,0,90,14));['r0','r1','r2'].forEach(n=>mk(n,0,170,17));
 ['gs','gsD','gsT','gsP','gsG'].forEach(n=>mk(n,0,150,13));mk('gsY',0,60,13);
@@ -237,14 +237,16 @@ function drawTileSq(t,al){const s=TS*t.sc*(1+.15*t.pop),cx=t.x+24,cy=t.y+24,c=t.
 function person(kind,x,y,s,hop,al){if(al<.02)return;const c=ctx;c.save();c.globalAlpha=al;
   c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(x,y+2*s,30*s,5.5*s,0,0,TAU);c.fill();
   const vel=SP[hop].vel,sy=clamp(1-vel*.0009,.9,1.12)*(1+Math.sin(T*2+(kind==='L'?1:3))*.01);c.translate(x,y+g(hop));c.scale(s/sy,s*sy);
-  const gr=c.createLinearGradient(0,-86,0,0);if(kind==='L'){gr.addColorStop(0,'#f37a94');gr.addColorStop(1,'#c23f5f')}else{gr.addColorStop(0,'#f6f1e4');gr.addColorStop(1,'#d6cfbc')}
+  const gr=c.createLinearGradient(0,-86,0,0);if(kind==='L'){gr.addColorStop(0,'#f37a94');gr.addColorStop(1,'#c23f5f')}else if(kind==='B'){gr.addColorStop(0,'#d6dcee');gr.addColorStop(1,'#8d98b8')}else{gr.addColorStop(0,'#f6f1e4');gr.addColorStop(1,'#d6cfbc')}
   c.fillStyle=gr;c.beginPath();c.moveTo(-31,0);c.bezierCurveTo(-31,-46,-27,-86,0,-86);c.bezierCurveTo(27,-86,31,-46,31,0);c.closePath();c.fill();
   if(kind==='L'){c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.moveTo(-6,-84);c.lineTo(0,-60);c.lineTo(6,-84);c.closePath();c.fill()}
   else if(kind==='M'){c.save();c.clip();const kg=c.createLinearGradient(0,-58,0,0);kg.addColorStop(0,'#a8dcc0');kg.addColorStop(1,'#73b796');c.fillStyle=kg;c.fillRect(-34,-58,68,60);c.restore();c.strokeStyle='#34c488';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(1,-72);c.lineTo(-5,-52);c.moveTo(1,-72);c.lineTo(8,-56);c.stroke()}
+  else if(kind==='B'){c.strokeStyle='#56607f';c.lineWidth=3.5;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-8,-83);c.lineTo(0,-58);c.lineTo(8,-83);c.stroke();c.fillStyle='#56607f';for(const by of[-44,-28]){c.beginPath();c.arc(0,by,2.6,0,TAU);c.fill()}}
   else{c.fillStyle='#34c488';rr(-28.5,-40,57,7,3.5);c.fill()}
   c.fillStyle='#f3cfa8';c.beginPath();c.arc(0,-101,17,0,TAU);c.fill();
   c.fillStyle='#24222c';for(const d of[-1,1]){c.beginPath();c.arc(d*6,-100,2,0,TAU);c.fill()}
   if(kind==='L'){c.fillStyle='#2d3040';c.beginPath();c.ellipse(0,-113,28,5.5,0,0,TAU);c.fill();rr(-15.5,-137,31,25,8);c.fill();c.fillStyle='#f37a94';c.fillRect(-15.5,-121,31,4.5)}
+  else if(kind==='B'){c.fillStyle='#4a536f';c.beginPath();c.ellipse(0,-113,25,5,0,0,TAU);c.fill();c.beginPath();c.moveTo(-15,-113);c.bezierCurveTo(-15,-134,15,-134,15,-113);c.closePath();c.fill();c.fillStyle='#c9cfe0';c.fillRect(-14.5,-119,29,3.5)}
   else if(kind==='M'||kind==='C'){c.fillStyle='#2d3040';if(kind==='M'){c.beginPath();c.arc(0,-122,7.5,0,TAU);c.fill()}c.beginPath();c.moveTo(-17.8,-101);c.arc(0,-101,17.8,Math.PI,0);c.quadraticCurveTo(0,kind==='M'?-118:-112,-17.8,-101);c.closePath();c.fill()}
   else{const hg=c.createLinearGradient(0,-146,0,-108);hg.addColorStop(0,'#f6d88a');hg.addColorStop(1,'#d7a646');c.fillStyle=hg;c.beginPath();c.moveTo(-33,-108);c.quadraticCurveTo(-8,-124,0,-146);c.quadraticCurveTo(8,-124,33,-108);c.quadraticCurveTo(0,-101,-33,-108);c.fill()}
   c.restore()}
@@ -275,6 +277,8 @@ function building(x,y,s,al,label){if(al<.02)return;const c=ctx,gl=clamp(g('bglow
 let bldLabel='정부';
 function paper(x,y,rot,sz){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle='#fff6da';rr(-17*sz,-12*sz,34*sz,24*sz,3);ctx.fill();ctx.strokeStyle='#b0893a';ctx.lineWidth=1.5;ctx.stroke();ctx.strokeStyle='#8a6a2a';ctx.beginPath();ctx.moveTo(-10*sz,-4*sz);ctx.lineTo(10*sz,-4*sz);ctx.moveTo(-10*sz,3*sz);ctx.lineTo(5*sz,3*sz);ctx.stroke();ctx.restore()}
 function coin(x,y,sz,gold){if(gold){const r=7*sz;ctx.fillStyle='#9a6a12';ctx.beginPath();ctx.arc(x,y+1.6,r,0,TAU);ctx.fill();const gr=ctx.createLinearGradient(x,y-r,x,y+r);gr.addColorStop(0,'#ffe58a');gr.addColorStop(1,'#f0a926');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle='#a8731a';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r*.62,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.arc(x-r*.34,y-r*.38,r*.17,0,TAU);ctx.fill();return}ctx.fillStyle='#e6ecfa';ctx.beginPath();ctx.arc(x,y,7*sz,0,TAU);ctx.fill();ctx.strokeStyle='#8f9ab8';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,4*sz,0,TAU);ctx.stroke()}
+/* 받은 땅값: 황금 동전 더미 */
+function stack(x,y,n,al){if(n<1||al<.02)return;const c=ctx;c.save();c.globalAlpha=al;for(let i=0;i<n;i++){const yy=y-i*6;c.fillStyle='#a8731a';c.beginPath();c.ellipse(x,yy+3,15,6,0,0,TAU);c.fill();c.fillStyle=i===n-1?'#ffe58a':'#f5b93a';c.beginPath();c.ellipse(x,yy,15,6,0,0,TAU);c.fill()}c.restore()}
 function tpt(u,v){return[-150+40*v+260*u,-45+90*v]}
 function drawZoom(al){if(al<.02)return;const c=ctx,[x,y]=ZT,s=ZS;
   /* 지주 */
@@ -302,7 +306,10 @@ function drawZoom(al){if(al<.02)return;const c=ctx,[x,y]=ZT,s=ZS;
   const wv=Math.sin(T*4)*4;c.fillStyle=fc;c.beginPath();c.moveTo(2,-104);c.quadraticCurveTo(36,-108+wv,70,-100+wv*.5);c.lineTo(70,-66+wv*.5);c.quadraticCurveTo(36,-72+wv,2,-66);c.closePath();c.fill();
   c.fillStyle='#0b0c10';c.font=`800 ${fn.length>2?17:19}px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText(fn,36,-85+wv*.6);c.restore();
   c.restore();
-  person('F',x+170*s,y+12*s,1.25,'zf',al);pill(x+170*s,y-194,'농민',{fs:22,fg:JAC});
+  /* 땅을 사는 사람(되파는 장면) · 땅값을 받고 물러나는 농민 */
+  const fo=g('zfo'),fal=al*(1-.5*clamp(fo/300,0,1)),fx=x+170*s+fo;
+  if(Z.buyer){const bx=g('zbx'),bal=al*clamp(g('zba'),0,1);person('B',bx,y+12*s,1.25,'zb',bal);if(bal>.02){c.globalAlpha=bal;pill(bx,y-194,Z.own?'새 주인':'땅을 사는 사람',{fs:22,fg:'#dfe3f0'})}}
+  person('F',fx,y+12*s,1.25,'zf',fal);stack(fx+54,y+12*s-4,Z.coins||0,fal);c.globalAlpha=fal;pill(fx,y-194,'농민',{fs:22,fg:JAC});c.globalAlpha=al;
   /* 상환 눈금 */
   if(Z.flag==='F'||Z.pip>0){const bx=x-240,by=y+128;for(let i=0;i<5;i++){const on=i<Z.pip;c.globalAlpha=al;c.fillStyle=on?JAC:'rgba(255,255,255,.1)';rr(bx+i*98,by,88,30,8);c.fill();c.fillStyle=on?'#06281a':'#8d8f9b';c.font=`800 17px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText((i+1)+'년',bx+i*98+44,by+16)}
     c.globalAlpha=al;c.fillStyle=Z.done?JAC:INK;c.font=`900 74px ${FONT}`;c.textAlign='left';c.textBaseline='middle';c.fillText(Math.round(g('zpct'))+'%',x+270,by+10);c.font=`700 17px ${FONT}`;c.fillStyle='#b9bac4';c.fillText('한 해 수확에 견준 갚은 양',x+272,by-42)}
@@ -438,7 +445,7 @@ function drawGs(al){if(al<.02)return;const c=ctx;c.save();
       else{c.strokeStyle='rgba(255,198,87,.55)';c.lineWidth=1.3;c.setLineDash([3,3]);rr(x0+i*22+.5,338.5,17,27,5);c.stroke();c.setLineDash([])}}
     c.globalAlpha=al*gg;c.textAlign='center';c.textBaseline='middle';c.font=`700 20px ${FONT}`;c.fillStyle='#d5d6de';c.fillText(`해마다 수확의 20% · 15년 중 ${GS.yr}년째`,800,392)}
   c.restore()}
-function clr(){['kj','kn','kv','law','gr','mt','rt','gs'].forEach(n=>to(n,0));KJ.w0=0;Z.noL=false;Z.q=null;FIX=null;['qc','q1','q2','q3'].forEach(n=>snap(n,0))}
+function clr(){['kj','kn','kv','law','gr','mt','rt','gs'].forEach(n=>to(n,0));KJ.w0=0;Z.noL=false;Z.q=null;FIX=null;Z.buyer=false;Z.own=false;Z.coins=0;snap('zfo',0);snap('zba',0);snap('zbx',-150);['qc','q1','q2','q3'].forEach(n=>snap(n,0))}
 
 /* ---------- 장면 ---------- */
 let stKey='';
@@ -561,13 +568,19 @@ const SC=[
    later(12900,()=>{for(let i=58;i<65;i++)TL[i].dmT=.6})}},
 {k:'한계 ③',h:'다시 땅을 파는 농민',sub:'한계 ③ · 유상 분배의 부담',
  tb:'유상 분배의 부담으로 분배받은 농지를 다시 파는 농민도 있었다.',
- note:'다시 한 칸을 확대합니다. 농민은 땅을 받았지만 해마다 수확의 30%를 5년 동안 갚아야 했습니다. 화면에서는 두 해를 갚은 뒤 부담을 이기지 못하고 땅을 팔아 깃발이 ‘새 주인’으로 바뀝니다. 두 해라는 시점과 동전의 양은 설명을 위한 모형이며, 되판 농민이 얼마나 되었는지는 화면에 나타내지 않았습니다. “유상 분배는 농민에게 어떤 부담이었을까?”, “그런데도 대가를 받고 나눈 까닭은 무엇일까?”를 물으며 북한의 무상 분배와 견주어 볼 수 있습니다.',
+ note:'다시 한 칸을 확대합니다. 농민은 땅을 받았지만 해마다 수확의 30%를 5년 동안 갚아야 했습니다. 화면에서는 두 해를 갚은 뒤 부담을 이기지 못합니다. 그때 왼쪽에서 땅을 사는 사람이 나타나 황금색 동전(땅값)을 농민에게 건넵니다. 농민의 깃발이 뽑히고 농민은 동전을 들고 물러나며, 사는 사람이 논으로 들어와 ‘새 주인’ 깃발을 꽂습니다. 두 해라는 시점과 동전의 양, 새 주인의 모습은 설명을 위한 모형이며, 되판 농민이 얼마나 되었는지는 화면에 나타내지 않았습니다. “유상 분배는 농민에게 어떤 부담이었을까?”, “그런데도 대가를 받고 나눈 까닭은 무엇일까?”를 물으며 북한의 무상 분배와 견주어 볼 수 있습니다.',
  run(){zoomIn();Z.noL=true;base(6);stamp(Y50,true);Z.flag='F';snap('zflag',1);Z.tint=JA.slice();Z.ttint=JA;Z.rent=0;Z.keep=0;Z.papers=0;Z.pip=0;Z.done=false;snap('zpaid',0);snap('zpct',0);to('zsack',0);Z.lbls=[];
    for(let y=1;y<=2;y++)later(900+(y-1)*1300,()=>{const hd=zHand();zlabel('상환',1010,430,GOLD);for(let j=0;j<18;j++)later(j*26,()=>shoot(hd[0],hd[1],ZB[0]+70+Math.random()*30,ZB[1]+50,{h:90,d:.6,done:()=>kick('bglow',.25)}));
      later(520,()=>{to('zpaid',y);to('zpct',y*30);Z.pip=y;kick('zf',160);kick('cam',.12)})});
    later(4300,()=>{Z.lbls=[];zlabel('상환 부담',985,430,SOC);kick('zf',240)});
-   later(5700,()=>{for(let j=0;j<8;j++)later(j*60,()=>shoot(1640,560,ZT[0]+170*ZS,ZT[1]-40,{kind:'c',h:120,d:.8}));
-     later(950,()=>{setFlag('X');Z.ttint=[150,160,185];Z.lbls=[];zlabel('분배받은 농지를 되팖',1089,406,'#d7dae6')})})}}
+   /* 땅을 사는 사람이 나타난다 */
+   later(5500,()=>{Z.buyer=true;to('zba',1);to('zbx',420,22,8)});
+   /* 사는 사람이 황금 동전(땅값)을 농민에게 건넨다 */
+   later(7200,()=>{zlabel('땅값',548,424,GOLD);for(let j=0;j<8;j++)later(j*130,()=>{kick('zb',-36);shoot(462,588,ZT[0]+170*ZS-34,588,{kind:'c',gold:1,h:165,d:.85,sz:1.9,done:()=>{Z.coins++;kick('zf',-46)}})})});
+   /* 농민은 땅값을 받고 물러나고, 깃발이 뽑힌다. 사는 사람이 논으로 들어와 새 주인이 된다 */
+   later(9400,()=>{Z.lbls=[];zlabel('분배받은 농지를 되팖',800,420,'#d7dae6');to('zflag',0,150,20);to('zfo',300,14,7.5)});
+   later(10300,()=>{to('zbx',505,26,8.5)});
+   later(11300,()=>{setFlag('X');Z.own=true;Z.ttint=[150,160,185];kick('zb',-220)})}}
 ];
 const SRC=[['한국민족문화대백과사전 「농지개혁」(지주의 임의 처분·은닉)','https://encykorea.aks.ac.kr/Article/E0013191'],['국가기록원 · 주제 설명 「귀속농지」(군정 법령 제173호: 값은 연 생산량의 3배, 해마다 20%씩 15년)','https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=004859&sitePage=1-2-1'],['우리역사넷 · 한국사 연대기 「농지개혁」','https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_50&levelId=kc_i502070'],['우리역사넷 · 사료로 본 한국사 「제헌 국회에서 제정된 제헌 헌법」(제86조)','https://contents.history.go.kr/id/hm_145_0060'],['우리역사넷 · 사료로 본 한국사 「1946년 북한 토지 개혁에 대한 법령」','https://contents.history.go.kr/id/hm_157_0010'],['국사편찬위원회 한국사데이터베이스 · 「농지개혁의 실태와 의의」','https://db.history.go.kr/id/hn_043_0060_0020_0010'],['국가기록원 · 주제 설명 「농지개혁」','https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=003655&sitePage'],['국가기록원 · 기록으로 만나는 대한민국 「농지개혁」','https://theme.archives.go.kr/next/koreaOfRecord/farmlandReform.do'],['우리역사넷 · 사료로 본 한국사 「농지 개혁법」','https://contents.history.go.kr/front/hm/view.do?levelId=hm_154_0050']];
 let si=0;
