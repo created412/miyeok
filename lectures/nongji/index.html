@@ -141,7 +141,7 @@ function layout(p){const pos=[];
   const ja=range(65,100);if(p>=2)ja.push(...range(0,12));if(p>=4)ja.push(...range(44,58));if(p>=6)ja.push(...range(12,44));
   ja.forEach((i,k)=>pos[i]={x:X0+(20-Math.floor(k/5))*PITCH,y:Y0+(4-k%5)*PITCH,c:JA,own:1});return pos}
 const TL=[];for(let i=0;i<100;i++){const a=Math.random()*TAU,r=900+Math.random()*500;TL.push({x:800+Math.cos(a)*r,y:450+Math.sin(a)*r,vx:0,vy:0,tx:0,ty:0,c:NEU.slice(),tc:NEU,cAt:0,an:null,hl:0,own:-1,ph:Math.random()*TAU,sc:1,rot:0,lift:0,pop:0,tr:[],dm:0,dmT:0,fill:1,fillT:1,due:0})}
-let phase=0,flowOn=false;
+let phase=0,flowOn=false,FIX=null;
 function base(p,wave){phase=p;const pos=layout(p);for(let i=0;i<100;i++){const t=TL[i],q=pos[i];t.an=null;t.sc=1;t.rot=0;t.lift=0;t.tx=q.x;t.ty=q.y;t.tc=q.c;t.cAt=wave?T+(q.x-X0)/1200*wave:0;t.own=q.own;t.hl=0;t.dmT=0;t.fill=t.fillT=1;t.due=0}}
 function move(p,only,o){const from=layout(phase),pos=layout(p);phase=p;let n=0;
   for(let i=0;i<100;i++){const t=TL[i],q=pos[i];t.dmT=0;t.fill=t.fillT=1;t.due=0;if(only(i)&&!RM){const d=(o.delay||0)+n*(o.stagger||50);n++;t.hl=1;t.an={t0:T+d/1000,dur:o.dur||1.15,x1:q.x,y1:q.y,c1:q.c,own:q.own,via:o.via||null,on:false,start:o.start};t.tx=q.x;t.ty=q.y;t.tc=q.c}
@@ -186,7 +186,12 @@ function update(dt){T+=dt;
   for(let i=0;i<100;i++){const t=TL[i];t.pop*=Math.exp(-dt*6);t.dm+=(t.dmT-t.dm)*(RM?1:Math.min(1,dt*6));t.fill+=(t.fillT-t.fill)*(RM?1:Math.min(1,dt*5));
     if(t.an&&T>=t.an.t0){const a=t.an;if(!a.on){a.on=true;a.x0=t.x;a.y0=t.y;a.c0=t.c.slice();a.sc0=t.sc;t.hl=0;a.start&&a.start(t,i)}
       const u=clamp((T-a.t0)/a.dur,0,1);
-      if(a.lin){const e=easeC(u);t.x=lerp(a.x0,a.x1,e);t.y=lerp(a.y0,a.y1,e)-Math.sin(e*Math.PI)*(a.arc||60);t.sc=lerp(a.sc0,a.s1,e);t.rot=0;t.lift=Math.sin(u*Math.PI)*.7;for(let j=0;j<3;j++)t.c[j]=lerp(a.c0[j],a.c1[j],e)}
+      if(a.pth){const p=a.pth,sm=.58;
+        if(u<.3){const e=easeC(u/.3);t.x=lerp(a.x0,p[0]-24,e);t.y=lerp(a.y0,p[1]-24,e);t.sc=lerp(1,sm,e);t.lift=e*.6}
+        else if(u<.72){const e=ease((u-.3)/.42);t.x=lerp(p[0]-24,p[2]-24,e);t.y=lerp(p[1]-24,p[3]-24,e)-Math.sin(e*Math.PI)*(a.arc||62);t.sc=sm;t.lift=.6;for(let j=0;j<3;j++)t.c[j]=lerp(a.c0[j],a.c1[j],e);if(!a.h1&&e>.85){a.h1=1;a.mid&&a.mid()}}
+        else{const e=easeC((u-.72)/.28);t.x=lerp(p[2]-24,a.x1,e);t.y=lerp(p[3]-24,a.y1,e);t.sc=lerp(sm,1,e);t.lift=(1-e)*.6;for(let j=0;j<3;j++)t.c[j]=a.c1[j]}
+        t.rot=0}
+      else if(a.lin){const e=easeC(u);t.x=lerp(a.x0,a.x1,e);t.y=lerp(a.y0,a.y1,e)-Math.sin(e*Math.PI)*(a.arc||60);t.sc=lerp(a.sc0,a.s1,e);t.rot=0;t.lift=Math.sin(u*Math.PI)*.7;for(let j=0;j<3;j++)t.c[j]=lerp(a.c0[j],a.c1[j],e)}
       else if(a.via){const v=a.via;if(u<.5){const e=easeC(u*2);t.x=lerp(a.x0,v[0]-24,e);t.y=lerp(a.y0,v[1]+30,e)-Math.sin(e*Math.PI)*60;t.sc=1-.45*e;for(let j=0;j<3;j++)t.c[j]=lerp(a.c0[j],GV[j],e)}
         else{const e=easeC(u*2-1);t.x=lerp(v[0]-24,a.x1,e);t.y=lerp(v[1]+30,a.y1,e)-Math.sin(e*Math.PI)*60;t.sc=.55+.45*e;for(let j=0;j<3;j++)t.c[j]=lerp(GV[j],a.c1[j],e)}
         t.rot=0;t.lift=Math.sin(u*Math.PI)}
@@ -197,7 +202,7 @@ function update(dt){T+=dt;
     if(t.own===0)so++;else if(t.own===1)ja++;
     if(flowOn&&zm<.3&&!t.an&&t.own>=0&&!RM&&Math.random()<dt*(t.due?.7:.25)){if(t.due)shoot(t.x+24,t.y+10,BLD[0]+30+Math.random()*50,BLD[1]+44,{h:90+Math.random()*50,d:1+Math.random()*.3,sz:.8,done:()=>kick('bglow',.05)});
       else{const tg=t.own?fPile():lPile(),k=t.own?'f':'l';shoot(t.x+24,t.y+10,tg[0]+(Math.random()-.5)*36,tg[1]-8,{h:70+Math.random()*50,d:.8+Math.random()*.3,sz:.8,done:()=>{PILE[k]+=1}})}}}
-  if(phase>0){to('nso',so);to('nja',ja);const sc=Math.ceil(so/5),jc=Math.ceil(ja/5);to('lx',clamp(X0+sc*PITCH/2-62,150,1400));to('fx',clamp(X0+21*PITCH-8-jc*PITCH/2-62,1090,1420));to('ls',.8+.75*so/65);to('fs',.95+.65*(ja-35)/58)}
+  if(phase>0){to('nso',so);to('nja',ja);const sc=Math.ceil(so/5),jc=Math.ceil(ja/5);if(FIX){to('lx',FIX[0]);to('fx',FIX[1]);to('ls',FIX[2]);to('fs',FIX[3])}else{to('lx',clamp(X0+sc*PITCH/2-62,150,1400));to('fx',clamp(X0+21*PITCH-8-jc*PITCH/2-62,1090,1420));to('ls',.8+.75*so/65);to('fs',.95+.65*(ja-35)/58)}}
   if(RM){PILE.l=so*.7;PILE.f=ja*.7}else{PILE.l-=PILE.l*.35*dt;PILE.f-=PILE.f*.35*dt}
   /* 확대 장면의 흐름 */
   if(zm>.5&&!RM){const hd=zHand();if(Z.rent>0&&Math.random()<dt*Z.rent){const p=zLP();shoot(hd[0],hd[1],p[0]+(Math.random()-.5)*30,p[1]-10,{h:150,d:1.25,done:()=>{PILE.zl=(PILE.zl||0)+1;kick('zl',-20)}})}
@@ -398,13 +403,20 @@ function drawMt(al){if(al<.02)return;const c=ctx;c.save();c.globalAlpha=al;
   pill(330,Y0-24,'개혁 대상 · 농지',{fs:19,fg:JAC,bd:JAC});
   const mx=clamp(g('mx'),0,1.2);if(mx>.02){c.globalAlpha=al*Math.min(1,mx);c.translate(800,412);c.scale(mx,mx);pill(0,0,'개혁 대상에서 제외',{fs:26,fg:'#fff',bg:'rgba(214,72,104,.94)'})}
   c.restore()}
-function drawRt(al){if(al<.02)return;const c=ctx;bigNum(1236,388,g('n26'),'#8fb4ff','나라를 거쳐 나눈 땅 (12+14)',al*clamp(g('rtA'),0,1));bigNum(530,388,g('n32'),GOLD,'지주가 미리 팔거나 숨긴 땅',al*clamp(g('rtB'),0,1));
+const XL=[300,425],XF=[575,425];
+function drawRt(al){if(al<.02)return;const c=ctx;bigNum(1236,388,g('n26'),'#8fb4ff','나라를 거쳐 나눈 땅 (12+14)',al*clamp(g('rtA'),0,1));bigNum(440,300,g('n32'),GOLD,'정부를 거치지 않고 미리 팔거나 숨긴 땅',al*clamp(g('rtB'),0,1));
   /* 시행까지 걸린 시간: 이 눈금이 차는 동안 지주가 움직인다 */
   const d=clamp(g('dl'),0,1),x0=690,x1=910,y=342;c.save();c.globalAlpha=al;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=6;c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();
   if(d>.005){c.strokeStyle=GOLD;c.beginPath();c.moveTo(x0,y);c.lineTo(lerp(x0,x1,d),y);c.stroke()}c.fillStyle=GOLD;c.beginPath();c.arc(lerp(x0,x1,d),y,7,0,TAU);c.fill();
   c.font=`600 16px ${FONT}`;c.textBaseline='middle';c.fillStyle='#b9bac4';c.textAlign='left';c.fillText('논의 · 법 제정',x0-4,y+24);c.textAlign='right';c.fillStyle=d>.97?GOLD:'#b9bac4';c.fillText('1950 실시',x1+4,y+24);c.restore();
-  const s=clamp(g('rtS'),0,1);if(s>.02){c.globalAlpha=al*s;pill(790,448-(1-s)*12,'정부를 거치지 않고 직접 판다',{fs:20,fg:GOLD,bd:GOLD})}
-  const h=clamp(g('rtH'),0,1);if(h>.02){c.globalAlpha=al*h;pill(130,312-(1-h)*12,'숨긴 땅',{fs:20,fg:'#fff',bd:'rgba(255,255,255,.55)'});c.fillStyle='#9a9aa3';c.font=`500 14px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('칸 수는 모형',130,340)}
+  /* 사고파는 길: 위로는 땅이 지주에게서 농민에게, 아래로는 땅값이 농민에게서 지주에게 */
+  const s=clamp(g('rtS'),0,1);if(s>.02){const mx=(XL[0]+XF[0])/2,arrow=(x,y,dir,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x-dir*11,y-7);c.lineTo(x-dir*11,y+7);c.closePath();c.fill()};
+    c.save();c.globalAlpha=al*s*.6;c.lineWidth=2;c.lineCap='round';c.setLineDash([3,7]);
+    c.strokeStyle=GOLD;c.beginPath();c.moveTo(XL[0],XL[1]);c.quadraticCurveTo(mx,XL[1]-124,XF[0],XF[1]);c.stroke();
+    c.strokeStyle='#cfd6ea';c.beginPath();c.moveTo(XF[0],XF[1]+23);c.quadraticCurveTo(mx,XL[1]+55,XL[0],XL[1]+23);c.stroke();c.setLineDash([]);
+    c.globalAlpha=al*s;c.textAlign='center';c.textBaseline='middle';c.font=`800 18px ${FONT}`;
+    c.fillStyle=GOLD;c.fillText('땅',mx-14,398);arrow(mx+20,398,1,GOLD);c.fillStyle='#dfe5f5';c.fillText('땅값',mx+12,427);arrow(mx-30,427,-1,'#dfe5f5');c.restore()}
+  const h=clamp(g('rtH'),0,1);if(h>.02){c.globalAlpha=al*h;pill(112,418-(1-h)*12,'숨긴 땅',{fs:20,fg:'#fff',bd:'rgba(255,255,255,.55)'});c.fillStyle='#9a9aa3';c.font=`500 14px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('칸 수는 모형',112,446)}
   c.globalAlpha=1}
 /* 확대 장면에 얹는 교과서 사료 한 줄: 움직임에 맞춰 낱말에 밑줄이 켜진다 */
 function drawQ(al){const q=Z.q;if(!q)return;const v=clamp(g('qc'),0,1.1);if(v<.02)return;const c=ctx,x=1040,y=258,w=512,h=q.ex?130:104,a=al*Math.min(1,v);c.save();c.globalAlpha=a;c.translate((1-Math.min(1,v))*40,0);
@@ -426,7 +438,7 @@ function drawGs(al){if(al<.02)return;const c=ctx;c.save();
       else{c.strokeStyle='rgba(255,198,87,.55)';c.lineWidth=1.3;c.setLineDash([3,3]);rr(x0+i*22+.5,338.5,17,27,5);c.stroke();c.setLineDash([])}}
     c.globalAlpha=al*gg;c.textAlign='center';c.textBaseline='middle';c.font=`700 20px ${FONT}`;c.fillStyle='#d5d6de';c.fillText(`해마다 수확의 20% · 15년 중 ${GS.yr}년째`,800,392)}
   c.restore()}
-function clr(){['kj','kn','kv','law','gr','mt','rt','gs'].forEach(n=>to(n,0));KJ.w0=0;Z.noL=false;Z.q=null;['qc','q1','q2','q3'].forEach(n=>snap(n,0))}
+function clr(){['kj','kn','kv','law','gr','mt','rt','gs'].forEach(n=>to(n,0));KJ.w0=0;Z.noL=false;Z.q=null;FIX=null;['qc','q1','q2','q3'].forEach(n=>snap(n,0))}
 
 /* ---------- 장면 ---------- */
 let stKey='';
@@ -528,24 +540,25 @@ const SC=[
  run(){macro();to('fig',0);to('cnt',0);to('bld',0);flowOn=false;base(6);stamp(Y50,true);snap('mx',0);to('mt',1);
    later(900,()=>{for(const t of TL)later((t.tx-X0)/1130*900,()=>{t.pop=1})});
    later(2200,()=>{ring(800,466,JAC,40);burst(800,458,'#9aa3b5',26,300);shake(8);to('mx',1,170,12)})}},
-{k:'한계 ②',h:'미리 팔거나 숨긴 땅 32칸',sub:'한계 ② · 시행이 늦어지는 동안 지주가 미리 처분하거나 숨기기도',
+{k:'한계 ②',h:'미리 팔거나 숨긴 땅 32칸',sub:'한계 ② · 농지 개혁 시행이 늦어지는 동안',
  tb:'6·25 전쟁 등으로 정책 시행이 늦어지면서 지주가 토지를 미리 처분하거나 숨기기도 하였다.',
- note:'시간을 농지 개혁 실시 전으로 되돌려, 소작지에서 벗어난 58칸을 넘어간 길에 따라 나누어 보여 줍니다. 파란 26칸은 나라를 거쳐 나눈 땅(미군정의 귀속 농지 12칸 + 정부의 농지 개혁 14칸)입니다. 나머지 32칸(약 71만 3천 정보)은 농지 개혁이 논의되고 시행이 늦어지는 동안 지주가 정부를 거치지 않고 스스로 처분한 소작지입니다. 정부 건물 아래 눈금(논의·법 제정 → 1950 실시)이 차오르는 동안 붉은 칸이 하나씩 뛰어올라 금색으로 바뀌며 농민 쪽으로 넘어가고, 은빛 동전(농민이 지주에게 치른 땅값)이 지주에게 갑니다. 칸이 정부 건물을 거치지 않는다는 점을 앞의 ‘분배’ 장면과 견주어 보게 하세요. 마지막에 지주 뒤로 들어가는 속 빈 세 칸은 ‘숨긴 땅’입니다. 법의 허점을 이용하거나 법을 어겨 땅을 개혁 대상에서 빼돌린 경우를 뜻합니다(한국민족문화대백과사전은 지주가 농지를 임의 처분하거나 은닉한 사례가 적지 않았다고 설명합니다). 주의할 점: 통계는 이 32칸을 ‘지주가 처분한 소작지’로 한데 묶어 셉니다. 이 가운데 판 땅과 숨긴 땅이 각각 얼마인지는 통계로 나눌 수 없어서, 화면의 29칸·3칸은 설명을 위한 모형입니다. 숨긴 땅을 이 32칸 안에 넣어 그린 것도 설명을 위한 가정입니다. 나라가 나눈 땅보다 지주가 미리 처분한 땅이 더 많다는 점을, 앞 장면 그래프에서 소작지 비율이 농지 개혁 실시 전에 이미 32%까지 내려간 것과 이어 주세요. “지주가 미리 처분한 32칸은 농지 개혁의 성과일까, 한계일까?”가 토론 질문이 됩니다.',
- run(){macro();to('cnt',0);flowOn=false;base(4);bldLabel='정부';to('bld',.5);stamp(['1945~50','지주의 사전 처분','시행이 늦어지는 동안']);['n26','n32','rtA','rtB','rtS','rtH','dl'].forEach(n=>snap(n,0));to('rt',1);
-   const pos=layout(6),G=[255,198,87],BL=[96,150,245],HID=[[100,440],[94,410],[157,438]],isB=i=>i<12||(i>=44&&i<58);
+ note:'시간을 농지 개혁 실시 전으로 되돌려, 소작지에서 벗어난 58칸을 넘어간 길에 따라 나누어 보여 줍니다. 파란 26칸은 나라를 거쳐 나눈 땅(미군정의 귀속 농지 12칸 + 정부의 농지 개혁 14칸)입니다. 나머지 32칸(약 71만 3천 정보)은 농지 개혁이 논의되고 시행이 늦어지는 동안 지주가 정부를 거치지 않고 스스로 처분한 소작지입니다. 지주와 농민이 마주 서서 사고파는 모습으로 보여 줍니다. 농민이 은빛 동전(땅값)을 아래쪽 길로 지주에게 건네면, 지주가 붉은 칸을 하나 집어 위쪽 길로 농민에게 넘겨주고, 그 칸은 금색으로 바뀌어 농민 발밑에 놓입니다. 처음 두 번은 천천히 보여 주고 그 뒤로는 줄지어 이어집니다. 그동안 정부 건물 아래 눈금(논의·법 제정 → 1950 실시)이 차오릅니다. 칸이 정부 건물을 거치지 않는다는 점을 앞의 ‘분배’ 장면과 견주어 보게 하세요. 마지막에 지주 뒤로 들어가는 속 빈 세 칸은 ‘숨긴 땅’입니다. 법의 허점을 이용하거나 법을 어겨 땅을 개혁 대상에서 빼돌린 경우를 뜻합니다(한국민족문화대백과사전은 지주가 농지를 임의 처분하거나 은닉한 사례가 적지 않았다고 설명합니다). 주의할 점: 통계는 이 32칸을 ‘지주가 처분한 소작지’로 한데 묶어 셉니다. 이 가운데 판 땅과 숨긴 땅이 각각 얼마인지는 통계로 나눌 수 없어서, 화면의 29칸·3칸은 설명을 위한 모형입니다. 숨긴 땅을 이 32칸 안에 넣어 그린 것도 설명을 위한 가정입니다. 나라가 나눈 땅보다 지주가 미리 처분한 땅이 더 많다는 점을, 앞 장면 그래프에서 소작지 비율이 농지 개혁 실시 전에 이미 32%까지 내려간 것과 이어 주세요. “지주가 미리 처분한 32칸은 농지 개혁의 성과일까, 한계일까?”가 토론 질문이 됩니다.',
+ run(){macro();to('cnt',0);flowOn=false;base(4);FIX=[308,678,1.15,1.15];bldLabel='정부';to('bld',.5);stamp(['1945~50','지주의 사전 처분','시행이 늦어지는 동안']);['n26','n32','rtA','rtB','rtS','rtH','dl'].forEach(n=>snap(n,0));to('rt',1);
+   const pos=layout(6),G=[255,198,87],BL=[96,150,245],HID=[[190,440],[183,412],[268,438]],isB=i=>i<12||(i>=44&&i<58);
    if(RM){TL.forEach((t,i)=>{if(isB(i))t.tc=BL;else if(i>=58)t.dmT=.6});for(let j=0;j<29;j++){const t=TL[43-j],q=pos[12+j];t.tx=q.x;t.ty=q.y;t.tc=G;t.own=1}
      for(let k=0;k<3;k++){const t=TL[12+k];t.tx=HID[k][0];t.ty=HID[k][1];t.tc=G;t.sc=.62;t.fill=t.fillT=0;t.own=0}
      snap('n26',26);snap('n32',32);['rtA','rtB','rtS','rtH','dl'].forEach(n=>snap(n,1));return}
    let done=0;const tick=()=>{done++;to('n32',done);to('dl',done/32)};
    /* ① 나라를 거쳐 나눈 26칸 */
    later(700,()=>{TL.forEach((t,i)=>{if(isB(i)){t.tc=BL;t.cAt=T+(i<12?i:i-32)*.035;later((i<12?i:i-32)*35,()=>{t.pop=.8})}else if(i>=65)t.dmT=.6});to('rtA',1);to('n26',26)});
-   /* ② 시행이 늦어지는 동안 지주가 직접 판다: 칸은 농민에게, 동전은 지주에게. 정부 건물은 거치지 않는다 */
-   later(2400,()=>{to('rtB',1);to('rtS',1);kick('lhop',-260);
-     for(let j=0;j<29;j++)later(j*75,()=>{const t=TL[43-j],q=pos[12+j],a=fPile(),b=lPile();t.tx=q.x;t.ty=q.y;t.tc=G;t.an={t0:T,dur:1,x1:q.x,y1:q.y,c1:G,own:1,on:false,done:tick};
-       shoot(a[0],a[1]-30,b[0],b[1]-24,{kind:'c',h:70,d:1,sz:1.4,done:()=>kick('lhop',-26)})})});
+   /* ② 사고판다: 농민이 땅값(동전)을 건네면 지주가 칸을 집어 농민에게 넘겨준다. 정부 건물은 거치지 않는다 */
+   const sell=(j,at)=>later(at,()=>{const t=TL[43-j],q=pos[12+j];
+     shoot(XF[0],XF[1]+23,XL[0],XL[1]+23,{kind:'c',h:-16,d:.5,sz:1.5,done:()=>kick('lhop',j<2?-150:-28)});
+     t.tx=q.x;t.ty=q.y;t.tc=G;t.an={t0:T+.45,dur:j<2?1.7:1.45,x1:q.x,y1:q.y,c1:G,own:1,pth:[XL[0],XL[1],XF[0],XF[1]],on:false,mid:()=>kick('fhop',j<2?-150:-28),done:tick}});
+   later(2400,()=>{to('rtB',1);to('rtS',1);sell(0,400);sell(1,2100);for(let j=2;j<29;j++)sell(j,3800+(j-2)*80)});
    /* ③ 숨기기도 한다: 속 빈 칸이 지주 뒤로 들어간다 */
-   later(6000,()=>{to('rtH',1);for(let k=0;k<3;k++)later(k*380,()=>{const t=TL[12+k],h=HID[k];t.tx=h[0];t.ty=h[1];t.tc=G;t.fillT=0;t.an={t0:T,dur:1.1,x1:h[0],y1:h[1],c1:G,own:0,lin:1,s1:.62,arc:36,on:false,done:()=>{tick();shake(4)}}})});
-   later(8600,()=>{for(let i=58;i<65;i++)TL[i].dmT=.6})}},
+   later(10300,()=>{to('rtH',1);for(let k=0;k<3;k++)later(k*380,()=>{const t=TL[12+k],h=HID[k];t.tx=h[0];t.ty=h[1];t.tc=G;t.fillT=0;t.an={t0:T,dur:1.1,x1:h[0],y1:h[1],c1:G,own:0,lin:1,s1:.62,arc:36,on:false,done:()=>{tick();shake(4)}}})});
+   later(12900,()=>{for(let i=58;i<65;i++)TL[i].dmT=.6})}},
 {k:'한계 ③',h:'다시 땅을 파는 농민',sub:'한계 ③ · 유상 분배의 부담',
  tb:'유상 분배의 부담으로 분배받은 농지를 다시 파는 농민도 있었다.',
  note:'다시 한 칸을 확대합니다. 농민은 땅을 받았지만 해마다 수확의 30%를 5년 동안 갚아야 했습니다. 화면에서는 두 해를 갚은 뒤 부담을 이기지 못하고 땅을 팔아 깃발이 ‘새 주인’으로 바뀝니다. 두 해라는 시점과 동전의 양은 설명을 위한 모형이며, 되판 농민이 얼마나 되었는지는 화면에 나타내지 않았습니다. “유상 분배는 농민에게 어떤 부담이었을까?”, “그런데도 대가를 받고 나눈 까닭은 무엇일까?”를 물으며 북한의 무상 분배와 견주어 볼 수 있습니다.',
