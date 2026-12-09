@@ -9,7 +9,7 @@
     { id: 1, key: '1 영화·예능', name: '영화·예능', en: 'FILM & TV', peek: 'covers/movie-korea.webp' },
     { id: 2, key: '2 독서활동', name: '독서활동', en: 'READING', peek: 'covers/josaengtam.jpg' },
     { id: 3, key: '3 교과서 연계', name: '교과서 연계', en: 'TEXTBOOK', peek: 'covers/mirae-east.webp' },
-    { id: 4, key: '4 史AI연구소', name: '史AI연구소', en: 'AI LAB', peek: 'covers/lab-arcade.webp' },
+    { id: 4, key: '4 史AI연구소', name: '史AI연구소', en: 'AI LAB', peek: 'sai-lab-preview.webp' },
     { id: 5, key: '5 자료집·교육자료', name: '자료집·교육자료', en: 'ARCHIVE', peek: 'covers/ticket-world.webp' },
   ];
   const CHIPS = ['1987', '병인양요', '홀로코스트', '런닝맨', '이슬람', '꼬꼬무', '뮤지컬', '조생탐', '세계 대전', '5·18'];
