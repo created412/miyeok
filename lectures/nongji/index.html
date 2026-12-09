@@ -125,6 +125,7 @@ const g=n=>SP[n].v;
 snap('cam',1);SP.cam.k=140;SP.cam.c=13;
 ['fig','bld','zm','cnt','zsack','rl','rline','rA','rB','rC','kj','law','gr','mt','rt','rtA','rtB','gm'].forEach(n=>snap(n,0));['kn','kv','mx','lw0','lw1','lw2'].forEach(n=>mk(n,0,170,13));mk('lwl',0,30,11);mk('gl',0,26,10);['gb0','gb1','gb2','gb3'].forEach(n=>mk(n,0,42,13));mk('n26',0,50,14);mk('n32',0,50,14);['qc','q1','q2','q3'].forEach(n=>mk(n,0,90,14));['r0','r1','r2'].forEach(n=>mk(n,0,170,17));
 ['gs','gsD','gsT','gsP','gsG'].forEach(n=>mk(n,0,150,13));mk('gsY',0,60,13);
+['rtS','rtH'].forEach(n=>mk(n,0,150,13));mk('dl',0,40,12);
 snap('lx',580);snap('fx',1196);snap('ls',1.5);snap('fs',1);mk('lhop',0,170,9);mk('fhop',0,170,9);mk('zl',0,170,9);mk('zf',0,170,9);mk('bglow',0,60,8);
 snap('nso',65);snap('nja',35);SP.nso.k=SP.nja.k=60;SP.nso.c=SP.nja.c=15;
 snap('zflag',1);snap('zpaid',0);snap('zpct',0);SP.zpct.k=50;SP.zpct.c=14;
@@ -397,7 +398,14 @@ function drawMt(al){if(al<.02)return;const c=ctx;c.save();c.globalAlpha=al;
   pill(330,Y0-24,'개혁 대상 · 농지',{fs:19,fg:JAC,bd:JAC});
   const mx=clamp(g('mx'),0,1.2);if(mx>.02){c.globalAlpha=al*Math.min(1,mx);c.translate(800,412);c.scale(mx,mx);pill(0,0,'개혁 대상에서 제외',{fs:26,fg:'#fff',bg:'rgba(214,72,104,.94)'})}
   c.restore()}
-function drawRt(al){if(al<.02)return;bigNum(840,388,g('n26'),'#8fb4ff','나라를 거쳐 나눈 땅 (12+14)',al*clamp(g('rtA'),0,1));bigNum(530,388,g('n32'),GOLD,'지주가 미리 판 땅',al*clamp(g('rtB'),0,1))}
+function drawRt(al){if(al<.02)return;const c=ctx;bigNum(1236,388,g('n26'),'#8fb4ff','나라를 거쳐 나눈 땅 (12+14)',al*clamp(g('rtA'),0,1));bigNum(530,388,g('n32'),GOLD,'지주가 미리 팔거나 숨긴 땅',al*clamp(g('rtB'),0,1));
+  /* 시행까지 걸린 시간: 이 눈금이 차는 동안 지주가 움직인다 */
+  const d=clamp(g('dl'),0,1),x0=690,x1=910,y=342;c.save();c.globalAlpha=al;c.lineCap='round';c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=6;c.beginPath();c.moveTo(x0,y);c.lineTo(x1,y);c.stroke();
+  if(d>.005){c.strokeStyle=GOLD;c.beginPath();c.moveTo(x0,y);c.lineTo(lerp(x0,x1,d),y);c.stroke()}c.fillStyle=GOLD;c.beginPath();c.arc(lerp(x0,x1,d),y,7,0,TAU);c.fill();
+  c.font=`600 16px ${FONT}`;c.textBaseline='middle';c.fillStyle='#b9bac4';c.textAlign='left';c.fillText('논의 · 법 제정',x0-4,y+24);c.textAlign='right';c.fillStyle=d>.97?GOLD:'#b9bac4';c.fillText('1950 실시',x1+4,y+24);c.restore();
+  const s=clamp(g('rtS'),0,1);if(s>.02){c.globalAlpha=al*s;pill(790,448-(1-s)*12,'정부를 거치지 않고 직접 판다',{fs:20,fg:GOLD,bd:GOLD})}
+  const h=clamp(g('rtH'),0,1);if(h>.02){c.globalAlpha=al*h;pill(130,312-(1-h)*12,'숨긴 땅',{fs:20,fg:'#fff',bd:'rgba(255,255,255,.55)'});c.fillStyle='#9a9aa3';c.font=`500 14px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('칸 수는 모형',130,340)}
+  c.globalAlpha=1}
 /* 확대 장면에 얹는 교과서 사료 한 줄: 움직임에 맞춰 낱말에 밑줄이 켜진다 */
 function drawQ(al){const q=Z.q;if(!q)return;const v=clamp(g('qc'),0,1.1);if(v<.02)return;const c=ctx,x=1040,y=258,w=512,h=q.ex?130:104,a=al*Math.min(1,v);c.save();c.globalAlpha=a;c.translate((1-Math.min(1,v))*40,0);
   c.fillStyle='rgba(18,20,29,.94)';rr(x,y,w,h,14);c.fill();c.strokeStyle='rgba(255,198,87,.45)';c.lineWidth=1.5;c.stroke();c.fillStyle=GOLD;rr(x,y+14,5,h-28,2.5);c.fill();
@@ -511,7 +519,7 @@ const SC=[
  note:'버튼(또는 숫자 키 1·2)으로 1945년과 개혁 뒤를 오가며 보여 주세요. 소작지는 65칸에서 7칸으로 줄었습니다. 이 장면에 들어올 때 정부 건물을 거치지 않고 한꺼번에 넘어가는 32칸이 있습니다. 그 까닭은 한계 ② 장면에서 밝혀지므로, 여기서는 “방금 넘어간 칸들은 앞 장면과 무엇이 달랐나?” 정도만 물어 두세요. 수확이 자기 것이 되면 농민의 태도가 어떻게 달라질지(생산 의욕)도 이야기해 볼 수 있습니다.',
  run(){macro();to('bld',0);base(4);view=1;stamp(['1950','농지 개혁 뒤',''],true);move(6,i=>i>=12&&i<44,{delay:500,stagger:26,dur:.95});TOG()}},
 {k:'자료',h:'소작지는 언제 줄었을까',sub:'교과서 자료 · 자·소작지 면적 변화',
- note:'교과서 85쪽 그래프(한국농촌경제연구원, 1989)를 옮긴 장면입니다. 막대는 자작지와 소작지의 면적(천 정보), 선은 소작지 비율입니다. 소작지 비율은 65%(1945년 말) → 60%(1947년 말) → 32%(1949년 6월) → 8%(1951년 말)로 내려갑니다. 금색 점선은 농지 개혁이 실시된 1950년입니다. “선이 가장 가파르게 내려간 때는 언제인가? 그때는 농지 개혁이 실시되기 전인데 왜 줄었을까?”를 물어보세요. 실마리는 귀속 농지 분배(1948)와, 한계 ② 장면에 나오는 지주의 사전 처분입니다. 앞 장면의 7칸과 그래프의 8%가 다른 까닭: 7칸은 1945년 말 농지 약 223만 정보를 100칸으로 본 것이고, 8%는 1951년 말 농지 195만 8천 정보에 대한 비율입니다. 남은 소작지의 넓이는 약 15만 8천~15만 9천 정보로 같습니다.',
+ note:'교과서 85쪽 그래프(한국농촌경제연구원, 1989)를 옮긴 장면입니다. 막대는 자작지와 소작지의 면적(천 정보), 선은 소작지 비율입니다. 소작지 비율은 65%(1945년 말) → 60%(1947년 말) → 32%(1949년 6월) → 8%(1951년 말)로 내려갑니다. 금색 점선은 농지 개혁이 실시된 1950년입니다. “선이 가장 가파르게 내려간 때는 언제인가? 그때는 농지 개혁이 실시되기 전인데 왜 줄었을까?”를 물어보세요. 실마리는 귀속 농지 분배(1948)와, 한계 ② 장면에 나오는 지주의 사전 처분(미리 팔거나 숨긴 땅)입니다. 앞 장면의 7칸과 그래프의 8%가 다른 까닭: 7칸은 1945년 말 농지 약 223만 정보를 100칸으로 본 것이고, 8%는 1951년 말 농지 195만 8천 정보에 대한 비율입니다. 남은 소작지의 넓이는 약 15만 8천~15만 9천 정보로 같습니다.',
  run(){to('zm',0);to('rl',0);to('bld',0);flowOn=false;base(6);stamp(null);['gb0','gb1','gb2','gb3','gl','gm'].forEach(n=>snap(n,0));to('gr',1);
    GD.forEach((d,i)=>later(500+i*900,()=>{to('gb'+i,1);to('gl',i)}));later(4300,()=>to('gm',1))}},
 {k:'한계 ①',h:'농지만 대상이었다',sub:'한계 ① · 농지가 아닌 땅은 개혁 대상에서 제외',
@@ -520,13 +528,24 @@ const SC=[
  run(){macro();to('fig',0);to('cnt',0);to('bld',0);flowOn=false;base(6);stamp(Y50,true);snap('mx',0);to('mt',1);
    later(900,()=>{for(const t of TL)later((t.tx-X0)/1130*900,()=>{t.pop=1})});
    later(2200,()=>{ring(800,466,JAC,40);burst(800,458,'#9aa3b5',26,300);shake(8);to('mx',1,170,12)})}},
-{k:'한계 ②',h:'지주가 미리 판 땅 32칸',sub:'한계 ② · 시행이 늦어지는 동안 미리 처분하거나 숨기기도',
+{k:'한계 ②',h:'미리 팔거나 숨긴 땅 32칸',sub:'한계 ② · 시행이 늦어지는 동안 지주가 미리 처분하거나 숨기기도',
  tb:'6·25 전쟁 등으로 정책 시행이 늦어지면서 지주가 토지를 미리 처분하거나 숨기기도 하였다.',
- note:'자작지로 바뀐 58칸을 넘어간 길에 따라 나누어 보여 줍니다. 파란 26칸은 나라를 거쳐 나눈 땅(미군정의 귀속 농지 12칸 + 정부의 농지 개혁 14칸)입니다. 금색 32칸은 농지 개혁이 논의되고 늦어지는 동안 지주가 직접 판 소작지 약 71만 3천 정보입니다. 은빛 동전은 농민이 지주에게 치른 값입니다. 나라가 나눈 땅보다 지주가 미리 판 땅이 더 많다는 점을, 앞 장면 그래프에서 소작지 비율이 농지 개혁 실시 전에 이미 32%까지 내려간 것과 이어 주세요. “지주가 미리 판 32칸은 농지 개혁의 성과일까, 한계일까?”가 토론 질문이 됩니다. 교과서가 말한 ‘숨긴’ 땅은 통계로 확인하지 못해 화면에 넣지 않았습니다.',
- run(){macro();to('cnt',0);to('bld',0);flowOn=false;base(6);stamp(['1945~50','지주의 사전 처분','시행이 늦어지는 동안']);['n26','n32','rtA','rtB'].forEach(n=>snap(n,0));to('rt',1);
-   later(700,()=>{TL.forEach((t,i)=>{if(i<12||(i>=44&&i<58)){t.tc=[96,150,245];t.cAt=T+(i<12?i:i-32)*.035;later((i<12?i:i-32)*35,()=>{t.pop=.8})}else t.dmT=.6});to('rtA',1);to('n26',26)});
-   later(2700,()=>{let n=0;TL.forEach((t,i)=>{if(i>=12&&i<44)later(n++*45,()=>{t.tc=[255,198,87];t.cAt=0;t.dmT=0;t.pop=1;t.hl=1})});to('rtB',1);to('n32',32);
-     for(let j=0;j<14;j++)later(j*110,()=>{const a=fPile(),b=lPile();shoot(a[0],a[1]-40,b[0],b[1]-30,{kind:'c',h:210,d:1.15,done:()=>kick('lhop',-30)})});later(600,()=>{kick('lhop',-260);shake(6)})})}},
+ note:'시간을 농지 개혁 실시 전으로 되돌려, 소작지에서 벗어난 58칸을 넘어간 길에 따라 나누어 보여 줍니다. 파란 26칸은 나라를 거쳐 나눈 땅(미군정의 귀속 농지 12칸 + 정부의 농지 개혁 14칸)입니다. 나머지 32칸(약 71만 3천 정보)은 농지 개혁이 논의되고 시행이 늦어지는 동안 지주가 정부를 거치지 않고 스스로 처분한 소작지입니다. 정부 건물 아래 눈금(논의·법 제정 → 1950 실시)이 차오르는 동안 붉은 칸이 하나씩 뛰어올라 금색으로 바뀌며 농민 쪽으로 넘어가고, 은빛 동전(농민이 지주에게 치른 땅값)이 지주에게 갑니다. 칸이 정부 건물을 거치지 않는다는 점을 앞의 ‘분배’ 장면과 견주어 보게 하세요. 마지막에 지주 뒤로 들어가는 속 빈 세 칸은 ‘숨긴 땅’입니다. 법의 허점을 이용하거나 법을 어겨 땅을 개혁 대상에서 빼돌린 경우를 뜻합니다(한국민족문화대백과사전은 지주가 농지를 임의 처분하거나 은닉한 사례가 적지 않았다고 설명합니다). 주의할 점: 통계는 이 32칸을 ‘지주가 처분한 소작지’로 한데 묶어 셉니다. 이 가운데 판 땅과 숨긴 땅이 각각 얼마인지는 통계로 나눌 수 없어서, 화면의 29칸·3칸은 설명을 위한 모형입니다. 숨긴 땅을 이 32칸 안에 넣어 그린 것도 설명을 위한 가정입니다. 나라가 나눈 땅보다 지주가 미리 처분한 땅이 더 많다는 점을, 앞 장면 그래프에서 소작지 비율이 농지 개혁 실시 전에 이미 32%까지 내려간 것과 이어 주세요. “지주가 미리 처분한 32칸은 농지 개혁의 성과일까, 한계일까?”가 토론 질문이 됩니다.',
+ run(){macro();to('cnt',0);flowOn=false;base(4);bldLabel='정부';to('bld',.5);stamp(['1945~50','지주의 사전 처분','시행이 늦어지는 동안']);['n26','n32','rtA','rtB','rtS','rtH','dl'].forEach(n=>snap(n,0));to('rt',1);
+   const pos=layout(6),G=[255,198,87],BL=[96,150,245],HID=[[100,440],[94,410],[157,438]],isB=i=>i<12||(i>=44&&i<58);
+   if(RM){TL.forEach((t,i)=>{if(isB(i))t.tc=BL;else if(i>=58)t.dmT=.6});for(let j=0;j<29;j++){const t=TL[43-j],q=pos[12+j];t.tx=q.x;t.ty=q.y;t.tc=G;t.own=1}
+     for(let k=0;k<3;k++){const t=TL[12+k];t.tx=HID[k][0];t.ty=HID[k][1];t.tc=G;t.sc=.62;t.fill=t.fillT=0;t.own=0}
+     snap('n26',26);snap('n32',32);['rtA','rtB','rtS','rtH','dl'].forEach(n=>snap(n,1));return}
+   let done=0;const tick=()=>{done++;to('n32',done);to('dl',done/32)};
+   /* ① 나라를 거쳐 나눈 26칸 */
+   later(700,()=>{TL.forEach((t,i)=>{if(isB(i)){t.tc=BL;t.cAt=T+(i<12?i:i-32)*.035;later((i<12?i:i-32)*35,()=>{t.pop=.8})}else if(i>=65)t.dmT=.6});to('rtA',1);to('n26',26)});
+   /* ② 시행이 늦어지는 동안 지주가 직접 판다: 칸은 농민에게, 동전은 지주에게. 정부 건물은 거치지 않는다 */
+   later(2400,()=>{to('rtB',1);to('rtS',1);kick('lhop',-260);
+     for(let j=0;j<29;j++)later(j*75,()=>{const t=TL[43-j],q=pos[12+j],a=fPile(),b=lPile();t.tx=q.x;t.ty=q.y;t.tc=G;t.an={t0:T,dur:1,x1:q.x,y1:q.y,c1:G,own:1,on:false,done:tick};
+       shoot(a[0],a[1]-30,b[0],b[1]-24,{kind:'c',h:70,d:1,sz:1.4,done:()=>kick('lhop',-26)})})});
+   /* ③ 숨기기도 한다: 속 빈 칸이 지주 뒤로 들어간다 */
+   later(6000,()=>{to('rtH',1);for(let k=0;k<3;k++)later(k*380,()=>{const t=TL[12+k],h=HID[k];t.tx=h[0];t.ty=h[1];t.tc=G;t.fillT=0;t.an={t0:T,dur:1.1,x1:h[0],y1:h[1],c1:G,own:0,lin:1,s1:.62,arc:36,on:false,done:()=>{tick();shake(4)}}})});
+   later(8600,()=>{for(let i=58;i<65;i++)TL[i].dmT=.6})}},
 {k:'한계 ③',h:'다시 땅을 파는 농민',sub:'한계 ③ · 유상 분배의 부담',
  tb:'유상 분배의 부담으로 분배받은 농지를 다시 파는 농민도 있었다.',
  note:'다시 한 칸을 확대합니다. 농민은 땅을 받았지만 해마다 수확의 30%를 5년 동안 갚아야 했습니다. 화면에서는 두 해를 갚은 뒤 부담을 이기지 못하고 땅을 팔아 깃발이 ‘새 주인’으로 바뀝니다. 두 해라는 시점과 동전의 양은 설명을 위한 모형이며, 되판 농민이 얼마나 되었는지는 화면에 나타내지 않았습니다. “유상 분배는 농민에게 어떤 부담이었을까?”, “그런데도 대가를 받고 나눈 까닭은 무엇일까?”를 물으며 북한의 무상 분배와 견주어 볼 수 있습니다.',
@@ -537,7 +556,7 @@ const SC=[
    later(5700,()=>{for(let j=0;j<8;j++)later(j*60,()=>shoot(1640,560,ZT[0]+170*ZS,ZT[1]-40,{kind:'c',h:120,d:.8}));
      later(950,()=>{setFlag('X');Z.ttint=[150,160,185];Z.lbls=[];zlabel('분배받은 농지를 되팖',1089,406,'#d7dae6')})})}}
 ];
-const SRC=[['국가기록원 · 주제 설명 「귀속농지」(군정 법령 제173호: 값은 연 생산량의 3배, 해마다 20%씩 15년)','https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=004859&sitePage=1-2-1'],['우리역사넷 · 한국사 연대기 「농지개혁」','https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_50&levelId=kc_i502070'],['우리역사넷 · 사료로 본 한국사 「제헌 국회에서 제정된 제헌 헌법」(제86조)','https://contents.history.go.kr/id/hm_145_0060'],['우리역사넷 · 사료로 본 한국사 「1946년 북한 토지 개혁에 대한 법령」','https://contents.history.go.kr/id/hm_157_0010'],['국사편찬위원회 한국사데이터베이스 · 「농지개혁의 실태와 의의」','https://db.history.go.kr/id/hn_043_0060_0020_0010'],['국가기록원 · 주제 설명 「농지개혁」','https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=003655&sitePage'],['국가기록원 · 기록으로 만나는 대한민국 「농지개혁」','https://theme.archives.go.kr/next/koreaOfRecord/farmlandReform.do'],['우리역사넷 · 사료로 본 한국사 「농지 개혁법」','https://contents.history.go.kr/front/hm/view.do?levelId=hm_154_0050']];
+const SRC=[['한국민족문화대백과사전 「농지개혁」(지주의 임의 처분·은닉)','https://encykorea.aks.ac.kr/Article/E0013191'],['국가기록원 · 주제 설명 「귀속농지」(군정 법령 제173호: 값은 연 생산량의 3배, 해마다 20%씩 15년)','https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=004859&sitePage=1-2-1'],['우리역사넷 · 한국사 연대기 「농지개혁」','https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_50&levelId=kc_i502070'],['우리역사넷 · 사료로 본 한국사 「제헌 국회에서 제정된 제헌 헌법」(제86조)','https://contents.history.go.kr/id/hm_145_0060'],['우리역사넷 · 사료로 본 한국사 「1946년 북한 토지 개혁에 대한 법령」','https://contents.history.go.kr/id/hm_157_0010'],['국사편찬위원회 한국사데이터베이스 · 「농지개혁의 실태와 의의」','https://db.history.go.kr/id/hn_043_0060_0020_0010'],['국가기록원 · 주제 설명 「농지개혁」','https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=003655&sitePage'],['국가기록원 · 기록으로 만나는 대한민국 「농지개혁」','https://theme.archives.go.kr/next/koreaOfRecord/farmlandReform.do'],['우리역사넷 · 사료로 본 한국사 「농지 개혁법」','https://contents.history.go.kr/front/hm/view.do?levelId=hm_154_0050']];
 let si=0;
 function show(s,first){Q.length=0;const sc=SC[s];si=s;
   const h=$('h');h.innerHTML=[...sc.h].map((ch,j)=>`<span class="ch" style="animation-delay:${j*30}ms">${ch===' '?'&nbsp;':ch}</span>`).join('');h.setAttribute('aria-label',sc.h);
