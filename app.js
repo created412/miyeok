@@ -202,6 +202,22 @@
       <div class="row-m">${showCat ? `<span>${esc(c.name)}</span>` : ''}<span>${esc(it.sub)}</span>${it.target ? `<span>${esc(it.target)}</span>` : ''}${it.type ? `<span>${esc(it.type)}</span>` : ''}</div>
       <div class="row-a">${acts(it)}</div></div>`;
   }
+  // Keep modified clicks native. Only the resource tickets tear, not the entrance pass.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.tk .row-a a.go[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const card = a.closest('.tk'); e.preventDefault();
+    if (card.classList.contains('is-tearing')) return;
+    const url = a.href; card.classList.add('is-tearing');
+    const done = () => {
+      // A blocked new tab must not swallow the resource link.
+      let tab = null; try { tab = window.open('about:blank', '_blank'); } catch (_) {}
+      if (tab) { tab.opener = null; tab.location.replace(url); } else { window.location.assign(url); }
+      setTimeout(() => card.classList.remove('is-tearing'), 250);
+    };
+    setTimeout(done, 660);
+  });
+
   function ticketHTML(it, n) {
     return `<article class="tk"><div class="tk-stub"><span>ADMIT ONE · ${pad(n)}</span></div>
       <div class="tk-body"><div class="tk-k"><span>${esc(it.sub)}</span><span>${esc(catOf(it).en)}</span></div>
@@ -306,8 +322,7 @@
       G.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.books', start: 'top top', end: () => '+=' + dist(), pin: '.books-pin', scrub: 1, invalidateOnRefresh: true } });
       G.fromTo('.bk-tilt', { rotateY: -38, z: -80 }, { rotateY: 8, z: 0, ease: 'none', stagger: .05, scrollTrigger: { trigger: '.books', start: 'top top', end: () => '+=' + dist(), scrub: 1 } });
     });
-    // tickets fan in
-    $$('.tix').forEach(t => G.from(t.children, { y: 120, rotate: (i) => (i % 2 ? 7 : -7), opacity: 0, duration: 1.1, stagger: .09, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 82%' } }));
+    // Resource tickets stay level and readable throughout.
     // lab typing
     const ty = $('.typed');
     if (ty) { const full = ty.dataset.type; ty.textContent = ''; ST.create({ trigger: ty, start: 'top 85%', once: true, onEnter: () => { let i = 0; const iv = setInterval(() => { ty.textContent = full.slice(0, ++i); if (i >= full.length) clearInterval(iv); }, 110); } }); }

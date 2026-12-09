@@ -326,7 +326,7 @@ html[data-d="d"] .lobby .go.ghost{border-color:var(--olive);color:var(--olive)}
 
 /* 새 자료·수업 나눔 (B의 입장권, 고급지 + 금박) */
 html[data-d="d"] .tk{background:#F7F2E4;background-image:linear-gradient(180deg,rgba(255,255,255,.5),transparent 40%);box-shadow:inset 0 0 0 1px rgba(201,164,92,.55),0 26px 40px -30px rgba(30,25,10,.6);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-html[data-d="d"] .tk:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:inset 0 0 0 1px rgba(201,164,92,.9),0 40px 50px -30px rgba(30,25,10,.6)}
+html[data-d="d"] .tk:hover{transform:none;box-shadow:inset 0 0 0 1px rgba(201,164,92,.9),0 40px 50px -30px rgba(30,25,10,.6)}
 html[data-d="d"] .tk-stub{border-right:2px dashed rgba(201,164,92,.7);background:linear-gradient(180deg,rgba(78,91,49,.06),rgba(78,91,49,.12))}
 html[data-d="d"] .tk h3{font-family:var(--serif);font-weight:700;letter-spacing:-.03em}
 html[data-d="d"] .tk-k{font-family:var(--cg);font-size:13px;letter-spacing:.14em;color:var(--red2)}
@@ -524,3 +524,15 @@ body.d-intro .d-myticket{z-index:190}
 .reel-toggle{display:inline-block;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;padding:7px 14px;font:inherit;font-size:.85rem;cursor:pointer;margin:2px 0 10px}
 .reel-toggle:focus-visible,.lobby-row:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.lobby-row{overflow-x:auto;scrollbar-width:thin}.reel-track{animation:none;will-change:auto}.reel-set[aria-hidden],.reel-toggle{display:none}}
+
+/* 자료 입장권: 본문은 고정, 왼쪽 검표 조각만 뜯긴다. */
+html[data-d="d"] .tk{--tk-paper:#f7f2e4;--tk-line:rgba(167,130,58,.55);--tk-stub:#eee9d8;grid-template-columns:52px minmax(0,1fr)}
+html[data-d="d"][data-mode="night"] .tk{--tk-paper:#141a0d;--tk-line:rgba(214,243,107,.38);--tk-stub:#202718}
+html[data-d="d"] .tk.is-tearing{background:transparent;box-shadow:none;transition:none;z-index:2}
+.tk.is-tearing:before,.tk.is-tearing:after{visibility:hidden}
+.tk.is-tearing .tk-body{position:relative;background:var(--tk-paper);box-shadow:inset -1px 0 var(--tk-line),inset 0 1px var(--tk-line),inset 0 -1px var(--tk-line)}
+.tk.is-tearing .tk-body:before,.tk.is-tearing .tk-stub:after{content:'';position:absolute;top:0;bottom:0;width:5px;background:var(--tk-paper);mask:linear-gradient(135deg,transparent 48%,#000 51%) top left/100% 7px repeat-y;pointer-events:none}
+.tk.is-tearing .tk-body:before{left:-4px}
+.tk.is-tearing .tk-stub:after{right:-4px;background:var(--tk-stub);transform:rotate(180deg)}
+html[data-d="d"] .tk.is-tearing .tk-stub{z-index:1;background:var(--tk-stub);border-right:1px dashed var(--tk-line);box-shadow:inset 1px 0 var(--tk-line),inset 0 1px var(--tk-line),inset 0 -1px var(--tk-line);transform-origin:100% 100%;animation:resource-stub-tear 650ms both}
+@keyframes resource-stub-tear{0%{transform:none;opacity:1}22%{transform:translateX(-1px) rotate(-2deg)}55%{transform:translate(-4px,-1px) rotate(-9deg);opacity:1}75%{transform:translate(-16px,4px) rotate(-13deg);opacity:.95}100%{transform:translate(-38px,24px) rotate(-20deg);opacity:0}}
