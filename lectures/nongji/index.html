@@ -123,7 +123,7 @@ function snap(n,v){const s=mk(n,v);s.v=s.t=v;s.vel=0}
 function kick(n,v){const s=SP[n];if(s&&!RM)s.vel+=v}
 const g=n=>SP[n].v;
 snap('cam',1);SP.cam.k=140;SP.cam.c=13;
-['fig','bld','zm','cnt','zsack','rl','rline','rA','rB','rC','kj','law','gr','mt','rt','rtA','rtB','gm'].forEach(n=>snap(n,0));['kn','kv','mx','lw0','lw1','lw2'].forEach(n=>mk(n,0,170,13));mk('lwl',0,30,11);mk('gl',0,26,10);['gb0','gb1','gb2','gb3'].forEach(n=>mk(n,0,42,13));mk('n26',0,50,14);mk('n32',0,50,14);['r0','r1','r2'].forEach(n=>mk(n,0,170,17));
+['fig','bld','zm','cnt','zsack','rl','rline','rA','rB','rC','kj','law','gr','mt','rt','rtA','rtB','gm'].forEach(n=>snap(n,0));['kn','kv','mx','lw0','lw1','lw2'].forEach(n=>mk(n,0,170,13));mk('lwl',0,30,11);mk('gl',0,26,10);['gb0','gb1','gb2','gb3'].forEach(n=>mk(n,0,42,13));mk('n26',0,50,14);mk('n32',0,50,14);snap('sa',0);['sr0','sr1','sr2'].forEach(n=>mk(n,0,120,15));['sh0','sh1','sh2'].forEach(n=>mk(n,0,60,13));['r0','r1','r2'].forEach(n=>mk(n,0,170,17));
 snap('lx',580);snap('fx',1196);snap('ls',1.5);snap('fs',1);mk('lhop',0,170,9);mk('fhop',0,170,9);mk('zl',0,170,9);mk('zf',0,170,9);mk('bglow',0,60,8);
 snap('nso',65);snap('nja',35);SP.nso.k=SP.nja.k=60;SP.nso.c=SP.nja.c=15;
 snap('zflag',1);snap('zpaid',0);snap('zpct',0);SP.zpct.k=50;SP.zpct.c=14;
@@ -303,7 +303,7 @@ function draw(){const c=ctx;c.setTransform(K,0,0,K,0,0);c.globalAlpha=1;
   const bg=c.createRadialGradient(700,430,0,700,430,1100);bg.addColorStop(0,'#10131b');bg.addColorStop(1,'#030407');c.fillStyle=bg;c.fillRect(0,0,W,H);
   const z=g('cam')*(1+Math.sin(T*.5)*.004),jx=(Math.random()-.5)*2*shk,jy=(Math.random()-.5)*2*shk;c.translate(W/2+jx,H/2+jy);c.scale(z,z);c.translate(-W/2,-H/2);
   for(const m of MOTE){c.globalAlpha=.12+.1*Math.sin(T*1.3+m.ph);c.fillStyle='#cfd6ff';c.beginPath();c.arc(m.x,m.y,m.r,0,TAU);c.fill()}c.globalAlpha=1;
-  const zm=clamp(g('zm'),0,1),rl=clamp(g('rl'),0,1),gv=clamp(g('gr'),0,1),mac=(1-zm)*(1-rl)*(1-gv),fig=clamp(g('fig'),0,1)*mac,cnt=clamp(g('cnt'),0,1)*mac;
+  const zm=clamp(g('zm'),0,1),rl=clamp(g('rl'),0,1),gv=clamp(g('gr'),0,1),sv=clamp(g('sa'),0,1),mac=(1-zm)*(1-rl)*(1-gv)*(1-sv),fig=clamp(g('fig'),0,1)*mac,cnt=clamp(g('cnt'),0,1)*mac;
   c.globalAlpha=mac;c.fillStyle='rgba(255,255,255,.028)';rr(X0-22,Y0-22,1212,316,24);c.fill();c.strokeStyle='rgba(255,255,255,.07)';c.lineWidth=1;c.stroke();c.globalAlpha=1;
   for(const t of TL)if(!t.an||!t.an.on)drawTileSq(t,mac);
   if(mac>.5){c.globalAlpha=.75*mac;c.fillStyle='#7d7f8c';c.font=`500 15px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('1칸 ≈ 1945년 말 남한 농지의 1% · 반올림',800,826);c.globalAlpha=1}
@@ -315,7 +315,7 @@ function draw(){const c=ctx;c.setTransform(K,0,0,K,0,0);c.globalAlpha=1;
   building(BLD[0],BLD[1],.82,clamp(g('bld'),0,1)*mac,bldLabel);
   drawMt(clamp(g('mt'),0,1)*mac);drawKj(clamp(g('kj'),0,1)*mac);drawLaw(clamp(g('law'),0,1)*mac);drawRt(clamp(g('rt'),0,1)*mac);
   for(const t of TL)if(t.an&&t.an.on)drawTileSq(t,1);
-  drawZoom(zm);drawRule(rl);drawGraph(gv);
+  drawZoom(zm);drawRule(rl);drawGraph(gv);drawSa(sv);
   for(const p of PT){const e=p.t,x=lerp(p.x0,p.x1,e),y=lerp(p.y0,p.y1,e)-p.h*4*e*(1-e),al=Math.min(1,e*8,(1-e)*8);c.globalAlpha=al;
     if(p.kind==='g'){const dx=p.x1-p.x0,dy=(p.y1-p.y0)-p.h*4*(1-2*e);grain(x,y,Math.atan2(dy,dx),p.sz,GOLD)}else if(p.kind==='c')coin(x,y,p.sz);else paper(x,y,e*TAU*1.5,p.sz)}
   c.globalAlpha=1;
@@ -375,7 +375,23 @@ function drawMt(al){if(al<.02)return;const c=ctx;c.save();c.globalAlpha=al;
   const mx=clamp(g('mx'),0,1.2);if(mx>.02){c.globalAlpha=al*Math.min(1,mx);c.translate(800,412);c.scale(mx,mx);pill(0,0,'개혁 대상에서 제외',{fs:26,fg:'#fff',bg:'rgba(214,72,104,.94)'})}
   c.restore()}
 function drawRt(al){if(al<.02)return;bigNum(840,388,g('n26'),'#8fb4ff','나라를 거쳐 나눈 땅 (12+14)',al*clamp(g('rtA'),0,1));bigNum(530,388,g('n32'),GOLD,'지주가 미리 판 땅',al*clamp(g('rtB'),0,1))}
-function clr(){['kj','kn','kv','law','gr','mt','rt'].forEach(n=>to(n,0));KJ.w0=0;Z.noL=false}
+const SA=[['제1조','목적','농지를 농민에게 알맞게 나눈다','농가 살림의 자립 · 농업 생산력 증진 · 농민 생활의 향상','경자유전',JAC],
+  ['제5조','정부가 얻는 농지','알맞은 보상을 하고 정부가 사들인다','농가가 아닌 사람 · 직접 농사짓지 않는 사람 · 한도를 넘는 부분의 농지','유상 매입','#e6ecfa'],
+  ['제13조','갚는 방법','생산량의 125%를 5년 동안 낸다','분배받은 농지의 값 · 그 땅의 주생산물 생산량 기준','유상 분배',GOLD]];
+function drawSa(al){if(al<.02)return;const c=ctx,x0=230,w=1140,h=150;c.save();
+  for(let i=0;i<3;i++){const v=g('sr'+i);if(v<.02)continue;const d=SA[i],y=340+i*172,a=al*clamp(v,0,1),hv=clamp(g('sh'+i),0,1);
+    c.save();c.globalAlpha=a;c.translate(0,(1-clamp(v,0,1.1))*40);
+    const gd=c.createLinearGradient(0,y-h/2,0,y+h/2);gd.addColorStop(0,'#1b1f2e');gd.addColorStop(1,'#11131b');c.fillStyle=gd;rr(x0,y-h/2,w,h,18);c.fill();c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;c.stroke();
+    c.textBaseline='middle';c.textAlign='left';c.fillStyle=GOLD;c.font=`800 32px ${FONT}`;c.fillText(d[0],x0+34,y-14);c.fillStyle='#8d8f9b';c.font=`600 17px ${FONT}`;c.fillText(d[1],x0+36,y+24);
+    const tx=x0+262;c.font=`800 31px ${FONT}`;const tw=c.measureText(d[2]).width;
+    if(hv>.01){c.fillStyle='rgba(255,198,87,.3)';rr(tx-6,y-12,(tw+12)*hv,20,5);c.fill()}
+    c.fillStyle=GOLD;c.beginPath();c.arc(tx-36,y-18,17,0,TAU);c.fill();c.fillStyle='#17120a';c.font=`800 20px ${FONT}`;c.textAlign='center';c.fillText('ㄱㄴㄷ'[i],tx-36,y-17);
+    c.textAlign='left';c.fillStyle=INK;c.font=`800 31px ${FONT}`;c.fillText(d[2],tx,y-18);
+    c.fillStyle='#b9bac4';c.font=`500 19px ${FONT}`;c.fillText(d[3],tx,y+26);
+    if(hv>.02){c.globalAlpha=a*hv;const px=x0+w-128;c.fillStyle='#8d8f9b';c.font=`700 26px ${FONT}`;c.textAlign='center';c.fillText('→',px-118-(1-hv)*20,y);pill(px,y,d[4],{fs:27,fg:d[5],bd:d[5]})}
+    c.restore()}
+  c.globalAlpha=.75*al;c.fillStyle='#7d7f8c';c.font=`500 15px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillText('교과서 87쪽 자료 탐구 · 『농지 개혁법』(1949. 6. 21.) · 뜻을 풀어 옮김',800,826);c.restore()}
+function clr(){['kj','kn','kv','law','gr','mt','rt','sa'].forEach(n=>to(n,0));KJ.w0=0;Z.noL=false}
 
 /* ---------- 장면 ---------- */
 let stKey='';
@@ -400,7 +416,7 @@ const SC=[
  run(){macro();to('bld',0);base(1,.9);stamp(['1945','광복 직후',''],true);later(500,()=>{kick('lhop',-300);kick('fhop',-300)})}},
 {k:'경자유전',h:'농사짓는 사람이 땅을',sub:'경자유전(耕者有田) · 광복 이후 농민의 바람',
  tb:'광복 이후 대다수 농민은 ‘경자유전’의 원칙이 실현되기를 원하였다. 북한에서 토지 개혁이 진행되자 남한에서도 토지 개혁을 원하는 목소리가 더욱 높아졌다.',
- note:'경자유전은 농사짓는 사람(耕者)이 농지를 가진다(有田)는 뜻입니다. 글자가 뜬 뒤 붉은 65칸을 가리키며 “이 원칙대로라면 이 칸들은 누구의 것이 되어야 할까?”를 물어보세요. 이어서 위쪽에서 내려오는 물결은 1946년 3월 북한의 토지 개혁 소식입니다. 교과서는 이 일로 남한에서도 토지 개혁을 원하는 목소리가 더 높아졌다고 설명합니다. (보충) 북한의 토지 개혁은 대가 없이 거두어 대가 없이 나누는 무상 몰수·무상 분배 방식이었습니다. 남한의 유상 매입·유상 분배와 견주는 이야기는 장면 07·08에서 다시 꺼낼 수 있습니다. 물결과 흰 테두리는 분위기를 나타낸 그림입니다.',
+ note:'경자유전은 농사짓는 사람(耕者)이 농지를 가진다(有田)는 뜻입니다. 글자가 뜬 뒤 붉은 65칸을 가리키며 “이 원칙대로라면 이 칸들은 누구의 것이 되어야 할까?”를 물어보세요. 이어서 위쪽에서 내려오는 물결은 1946년 3월 북한의 토지 개혁 소식입니다. 교과서는 이 일로 남한에서도 토지 개혁을 원하는 목소리가 더 높아졌다고 설명합니다. (보충) 북한의 토지 개혁은 대가 없이 거두어 대가 없이 나누는 무상 몰수·무상 분배 방식이었습니다. 남한의 유상 매입·유상 분배와 견주는 이야기는 유상 매입·유상 분배 장면에서 다시 꺼낼 수 있습니다. 물결과 흰 테두리는 분위기를 나타낸 그림입니다.',
  run(){macro();to('cnt',0);to('bld',0);flowOn=false;base(1);stamp(['1945','광복 직후',''],true);KJ.t0=T;KJ.w0=0;['kn','kv'].forEach(n=>snap(n,0));to('kj',1);
    later(1500,()=>kick('fhop',-320));
    later(3200,()=>{stamp(['1946','북한 토지 개혁','3월']);to('kn',1,150,12)});
@@ -416,7 +432,13 @@ const SC=[
    later(500,()=>{to('lw0',1);ring(LX[0],LY,GOLD,30)});
    later(2300,()=>to('lwl',1));later(3000,()=>{to('lw1',1);ring(LX[1],LY,GOLD,30);stamp(['1949','농지 개혁법 제정','6월'])});
    later(4800,()=>to('lwl',2));later(5500,()=>{to('lw2',1);ring(LX[2],LY,GOLD,30);burst(LX[2],LY,GOLD,18,360);stamp(['1950','농지 개혁법 개정','3월 · 이어서 실시']);for(const t of TL)if(t.own===0)t.hl=1;kick('cam',.2)})}},
-{k:'3정보',h:'기준은 3정보',sub:'농지 개혁법 · 한 가구당 3정보가 소유 상한',
+{k:'사료',h:'농지 개혁법을 읽다',sub:'교과서 사료 · 1949년 6월 제정 농지 개혁법',
+ tp:'교과서 87쪽 자료 · 『농지 개혁법』(1949. 6. 21.)',
+ tb:'제1조 본 법은 헌법에 의하여 ㉠ 농지를 농민에게 적절히 분배함으로써 농가 경제의 자립과 농업 생산력의 증진으로 인한 농민 생활의 향상 내지 국민 경제의 균형과 발전을 기함을 목적으로 한다.<br>제5조 정부는 다음에 의하여 농지를 취득한다. 2. ㉡ 다음 농지는 적당한 보상으로 정부가 매수한다. (가) 농가 아닌 자의 농지 (나) 자경하지 않는 자의 농지 (다) 본 법 규정의 한도를 초과하는 부분의 농지<br>제13조 분배받은 농지에 대한 상환액 및 상환 방법은 다음에 의한다. 1. ㉢ 상환액은 당해 농지의 주생산물 생산량의 12할 5푼(125%)을 5년간 납입케 한다.',
+ note:'화면의 ㄱ·ㄴ·ㄷ 동그라미는 교과서 사료의 ㉠·㉡·㉢입니다. ㉠은 경자유전의 원칙, ㉡은 유상 매입, ㉢은 유상 분배를 가리킵니다. 조문이 한 줄씩 나오고 약 1초 뒤 오른쪽에 낱말이 뜨므로, 낱말이 뜨기 전에 “이 조문은 무엇을 말하는가?”를 먼저 물어보세요. 제5조의 ‘한도’는 3정보이며 다음 장면에서 다룹니다. 주의할 점: 이 사료는 1949년 6월 제정법이어서 상환액이 125%입니다. 실제 농지 개혁은 1950년 3월 개정법에 따라 실시되었고, 개정법은 상환액을 보상액과 같은 150%로 고쳤습니다. 그래서 뒤의 유상 분배 장면은 150%(해마다 30%)로 보여 줍니다. 화면의 문장은 조문의 뜻을 풀어 옮긴 것이고 원문은 위와 같습니다.',
+ run(){to('zm',0);to('rl',0);to('bld',0);flowOn=false;base(2);stamp(['1949','농지 개혁법','6월 21일 제정']);['sr0','sr1','sr2','sh0','sh1','sh2'].forEach(n=>snap(n,0));to('sa',1);
+   for(let i=0;i<3;i++){later(500+i*1900,()=>to('sr'+i,1));later(1500+i*1900,()=>{to('sh'+i,1);ring(1242,340+i*172,[JAC,'#e6ecfa',GOLD][i],26);kick('cam',.1)})}}},
+{k:'3정보',h:'기준은 3정보',sub:'농지 개혁법 제5조의 한도 · 한 가구당 3정보',
  tb:'농지 개혁은 한 가구당 3정보를 소유 상한으로 하고, 그 이상의 농지는 국가가 지가 증권을 발급하여 사들이는 형식으로 진행되었다.',
  note:'농지 개혁법이 정한 기준을 보여 주는 장면입니다. 정부가 사들이는 땅은 ① 농가가 아닌 사람의 농지, ② 직접 농사짓지 않는 사람의 농지, ③ 3정보를 넘는 부분의 농지입니다(제5조). 그래서 소작을 준 땅은 전부, 직접 농사짓는 땅은 3정보를 넘는 부분만 사들입니다. 나누어 줄 때도 한 집의 경영 면적이 3정보를 넘을 수 없었고(제12조), 그 땅을 지금 경작하는 농가가 먼저 받았습니다(제11조). 1정보는 3,000평, 약 1만㎡입니다. 화면의 8칸·5칸은 예시이며 실제 통계가 아닙니다. 선이 그어진 뒤 멈추고 “선 위의 땅은 어떻게 될까?”를 먼저 물어보세요.',
  run(){ruleIn();base(2);stamp(Y50);ruleSetup();
@@ -430,9 +452,9 @@ const SC=[
  run(){zoomIn();base(2);stamp(Y50,true);Z.flag='L';snap('zflag',1);Z.ttint=SO;Z.rent=15;Z.keep=0;Z.papers=0;Z.pip=0;Z.done=false;snap('zpaid',0);snap('zpct',0);to('zsack',0);Z.lbls=[];zlabel('소작료',540,470,GOLD);
    later(1300,()=>{shoot(ZB[0]-60,ZB[1]+40,ZL[0]-70,ZL[1]-60,{kind:'p',h:120,d:1.1,sz:1.6,done:()=>{Z.papers=1;kick('zl',-320);ring(ZL[0]-70,ZL[1]-60,'#fff6da',16)}})});
    later(2500,()=>{Z.rent=0;Z.lbls=[];setFlag('G');Z.ttint=GV})}},
-{k:'유상 분배',h:'농민은 5년 동안 갚는다',sub:'유상 분배 · 해마다 수확의 30%',
+{k:'유상 분배',h:'농민은 5년 동안 갚는다',sub:'유상 분배 · 해마다 수확의 30%씩 5년 · 합계 150% (1949년 제정법은 125%)',
  tb:'유상 매입, 유상 분배 · 국가가 대가를 주고 토지를 사들인 뒤, 농민에게 대가를 받고 분배하는 방식이다.',
- note:'농민은 평년 수확량의 150%를 5년에 나누어(해마다 30%) 정부에 갚고, 정부는 같은 방식으로 지주에게 보상합니다(1950년 개정법 기준, 1949년 제정법의 상환액은 125%). 한 해가 지날 때마다 논이 한 줄씩 초록으로 채워집니다. 다 갚은 뒤에는 수확이 농민의 자루에 쌓입니다. 실제로는 전쟁 등으로 상환과 보상이 늦어진 경우가 많았습니다. 보상 가격이 시중 쌀값보다 낮고 물가가 크게 올라 지주가 실제로 받은 것은 액면의 절반 남짓(약 53%)이라는 평가가 있고, 전쟁 중 생활이 어려워 지가 증권을 30~70% 깎아 판 지주도 많았습니다.',
+ note:'농민은 평년 수확량의 150%를 5년에 나누어(해마다 30%) 정부에 갚고, 정부는 같은 방식으로 지주에게 보상합니다(1950년 개정법 기준. 교과서 사료 제13조에 나오는 125%는 1949년 제정법의 상환액입니다). 한 해가 지날 때마다 논이 한 줄씩 초록으로 채워집니다. 다 갚은 뒤에는 수확이 농민의 자루에 쌓입니다. 실제로는 전쟁 등으로 상환과 보상이 늦어진 경우가 많았습니다. 보상 가격이 시중 쌀값보다 낮고 물가가 크게 올라 지주가 실제로 받은 것은 액면의 절반 남짓(약 53%)이라는 평가가 있고, 전쟁 중 생활이 어려워 지가 증권을 30~70% 깎아 판 지주도 많았습니다.',
  run(){zoomIn();base(2);stamp(Y50,true);Z.flag='G';snap('zflag',1);Z.tint=GV.slice();Z.ttint=GV;Z.rent=0;Z.keep=0;Z.papers=1;Z.pip=0;Z.done=false;snap('zpaid',0);snap('zpct',0);to('zsack',0);Z.lbls=[];
    later(500,()=>setFlag('F'));
    for(let y=1;y<=5;y++)later(1300+(y-1)*1050,()=>{const hd=zHand();zlabel('상환',1010,430,GOLD);zlabel('보상',520,470,'#e6ecfa');for(let j=0;j<14;j++)later(j*26,()=>shoot(hd[0],hd[1],ZB[0]+70+Math.random()*30,ZB[1]+50,{h:90,d:.6,done:()=>kick('bglow',.25)}));
@@ -483,7 +505,7 @@ function show(s,first){Q.length=0;const sc=SC[s];si=s;
   [...$('dots').children].forEach((el,j)=>j===s?el.setAttribute('aria-current','step'):el.removeAttribute('aria-current'));
   $('prev').disabled=s===0;$('next').textContent=s===SC.length-1?'처음부터 ↺':'다음 →';kick('cam',.2)}
 const next=()=>show(si<SC.length-1?si+1:0),prev=()=>{if(si>0)show(si-1)};
-function dialog(){const sc=SC[si];$('dbody').innerHTML=`<div class="eyebrow">장면 ${String(si+1).padStart(2,'0')} · ${sc.k}</div><h2>교사 노트</h2>${sc.tb?`<h3>교과서 85쪽</h3><p>“${sc.tb}”</p><h3>수업에서</h3>`:''}<p>${sc.note}</p><h3>칸 수의 근거</h3><p class="small">1945년 말 총경지 223만 정보 가운데 소작지 65%. 귀속 농지 분배 26만 8천 정보(12칸), 농지 개혁 분배 31만 7천 정보(14칸. 일반 농지 30만 2천 + 3정보 초과 자작지 1만 5천, 1966년 말 분배 완결 기준), 지주가 직접 처분한 소작지 71만 3천 정보(32칸), 남은 소작지 15만 9천 정보(7칸). 칸 수는 반올림한 값입니다. 확대 장면의 논 한 칸과 쌀알·동전의 양은 제도를 설명하는 모형입니다. 그래프 장면의 수치는 교과서 85쪽 자료(한국농촌경제연구원, 1989)를 그대로 옮겼습니다.</p>${SRC.map(v=>`<p><a target="_blank" rel="noopener" href="${v[1]}">${v[0]}</a></p>`).join('')}<p class="small">강의는 인터넷 없이 작동하고, 근거 링크만 인터넷을 사용합니다.</p>`;$('dlg').showModal()}
+function dialog(){const sc=SC[si];$('dbody').innerHTML=`<div class="eyebrow">장면 ${String(si+1).padStart(2,'0')} · ${sc.k}</div><h2>교사 노트</h2>${sc.tb?`<h3>${sc.tp||'교과서 85쪽'}</h3><p>${sc.tp?sc.tb:'“'+sc.tb+'”'}</p><h3>수업에서</h3>`:''}<p>${sc.note}</p><h3>칸 수의 근거</h3><p class="small">1945년 말 총경지 223만 정보 가운데 소작지 65%. 귀속 농지 분배 26만 8천 정보(12칸), 농지 개혁 분배 31만 7천 정보(14칸. 일반 농지 30만 2천 + 3정보 초과 자작지 1만 5천, 1966년 말 분배 완결 기준), 지주가 직접 처분한 소작지 71만 3천 정보(32칸), 남은 소작지 15만 9천 정보(7칸). 칸 수는 반올림한 값입니다. 확대 장면의 논 한 칸과 쌀알·동전의 양은 제도를 설명하는 모형입니다. 그래프 장면의 수치는 교과서 85쪽 자료(한국농촌경제연구원, 1989)를 그대로 옮겼습니다.</p>${SRC.map(v=>`<p><a target="_blank" rel="noopener" href="${v[1]}">${v[0]}</a></p>`).join('')}<p class="small">강의는 인터넷 없이 작동하고, 근거 링크만 인터넷을 사용합니다.</p>`;$('dlg').showModal()}
 SC.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',`${i+1}장면 ${s.k}`);b.title=s.k;b.onclick=()=>show(i);$('dots').append(b)});
 $('next').onclick=next;$('prev').onclick=prev;cv.onclick=next;$('memo').onclick=dialog;$('close').onclick=()=>$('dlg').close();
 $('extra').addEventListener('click',e=>{const b=e.target.closest('.mode');if(b){setView(+b.dataset.v);$('extra').querySelector(`[data-v="${view}"]`).focus()}});
