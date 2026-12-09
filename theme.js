@@ -1,22 +1,14 @@
-/* 미역 극장 — 시안 4종 (A 막이 오르는 극장 / B 매표소 / C 네온 간판 / D 미역 벨벳 극장 = A+B) */
+/* 미역 벨벳 극장 */
 (function () {
   'use strict';
-  const D = document.documentElement.dataset.d || 'd';
-  try { localStorage.setItem('miyeok-design2', D); } catch (e) {}
-  const NAMES = { a: '막이 오르는 극장', b: '매표소', c: '네온 간판', d: '벨벳 극장' };
+  const D = 'd';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  /* 시안 고르기 막대 */
-  const bar = document.createElement('div');
-  bar.className = 'pick';
-  bar.innerHTML = `<span class="pick-k">시안 고르기</span>` + ['a', 'b', 'c', 'd'].map(k => `<a href="?d=${k}" data-k="${k}" class="${k === D ? 'on' : ''}"><b>${k.toUpperCase()}</b><span>${NAMES[k]}</span></a>`).join('');
-  document.body.appendChild(bar);
-  bar.addEventListener('click', e => {
-    const a = e.target.closest('a'); if (!a) return; e.preventDefault();
-    const k = a.dataset.k; if (k === D) return;
-    try { localStorage.setItem('miyeok-design2', k); sessionStorage.removeItem('miyeok-intro-' + k); } catch (err) {}
-    location.href = location.pathname + '?d=' + k + location.hash;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.reel-toggle'); if (!b) return;
+    const box = b.closest('.lobby'); const paused = box.classList.toggle('reel-paused');
+    b.textContent = paused ? '포스터 다시 재생' : '포스터 일시정지';
   });
 
   /* 시안 D: 세리프 글꼴 + 조명 스위치(낮/밤). 밤에는 밝은 구간이 어두워지고 네온이 켜집니다. */
@@ -55,11 +47,14 @@
   function lobbyHTML(H) {
     const { tx, esc } = H;
     const pad = tx('패들렛 주소');
+    const sizes = [1243,900,900,900,1144,636];
+    const group = copy => '<div class="reel-set"'+(copy?' aria-hidden="true"':'')+'>'+POSTERS.map((p,i) => '<figure class="lp"><img width="900" height="'+sizes[i]+'" src="/posters/'+p+'" alt="'+(copy?'':'미역 연수 안내 포스터 '+(i+1))+'" decoding="async"></figure>').join('')+'</div>';
     const k = D === 'a' ? '로비에 걸린 포스터' : D === 'b' ? '매표소 게시판' : D === 'd' ? 'LOBBY GALLERY — 로비 갤러리' : '극장 앞 진열창';
     return `<section class="lobby wrap sec" ${D === 'b' || D === 'd' ? '' : 'data-dark'}>
       <p class="k">${k}</p>
       <h2 class="h2"><span class="line-mask"><span>미역이 실제로 열어 온 <span class="r">연수</span>들</span></span></h2>
-      <div class="lobby-row">${POSTERS.map(p => `<figure class="lp"><img src="/posters/${p}" alt="미역 연수 안내 포스터" loading="lazy"></figure>`).join('')}</div>
+      <div class="lobby-row" aria-label="연수 포스터 갤러리" tabindex="0"><div class="reel-track">${group(false)}${group(true)}</div></div>
+      <button type="button" class="reel-toggle">포스터 일시정지</button>
       ${pad ? `<p class="lobby-f"><a class="go ghost" href="${esc(pad)}" target="_blank" rel="noopener">연수 후기 보기 ↗</a></p>` : ''}
     </section>`;
   }
@@ -159,7 +154,6 @@
 
   function homeMotion(G, ST) {
     const sc = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
-    if (document.querySelector('.lobby-row')) G.from('.lp', { y: 70, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.lobby-row', start: 'top 86%' } });
     if (D === 'a' || D === 'd') {
       const hero = $('.heroA');
       hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
