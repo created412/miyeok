@@ -113,7 +113,7 @@
         <div class="ms-now"><span class="mono">NOW SHOWING</span><b>${n}</b><span>편 절찬 상영 중</span></div>
       </div>
       <div class="floor"></div>
-      <div class="scroll-hint mono"><i></i>SCROLL</div>${D === 'd' ? '<button class="d-replay" type="button" data-cursor="다시"><i aria-hidden="true"></i>인트로 다시 보기</button>' : ''}
+      ${D === 'd' && window.ROOMS ? '<a class="d-enter" href="#/lobby" data-cursor="입장">상영관 입장하기 <i aria-hidden="true">→</i></a>' : '<div class="scroll-hint mono"><i></i>SCROLL</div>'}
     </section>`;
   }
 

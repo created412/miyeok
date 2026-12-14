@@ -374,6 +374,7 @@
   const state = { cat: 0, sub: '', q: '', tgt: '', type: '' };
   function category(id) {
     const c = CATS.find(x => x.id === id); if (!c) return home();
+    if (window.ROOMS && MY.D === 'd') return ROOMS.hall(app, id);
     const all = ITEMS.filter(i => i.cat === c.key);
     const subs = [...new Set(all.map(i => i.sub || '기타'))];
     const types = [...new Set(all.map(i => i.type).filter(Boolean))];
@@ -462,6 +463,7 @@
     const m = h.match(/^\/c\/(\d)/);
     if (m) { const c = CATS.find(x => x.id === +m[1]); return c ? `<em>제${c.id}관 · ${c.en}</em>${esc(tx('메뉴' + c.id + ' 이름', c.name))}` : ''; }
     if (h.startsWith('/about')) return '<em>ABOUT</em>미역';
+    if (h.startsWith('/lobby')) return '<em>LOBBY</em>상영관 로비';
     return '<em>MIYEOK CINEMATHEQUE</em>미역';
   }
   function render(h) {
@@ -470,10 +472,14 @@
     $$('.hd-nav a').forEach(a => a.classList.toggle('on', h.startsWith('/c/' + (a.dataset.nav || '').slice(1))));
     let page;
     if ((m = h.match(/^\/c\/(\d)/))) { const id = +m[1]; page = () => category(id); }
+    else if (h.startsWith('/lobby') && window.ROOMS && MY.D === 'd') page = () => { app.innerHTML = ROOMS.lobbyHTML(); };
     else if (h.startsWith('/about')) page = about;
     else { page = home; if ((m = h.match(/^\/s\/(.*)$/))) { const qv = m[1]; setTimeout(() => window.__openSearch(qv), 400); } }
+    document.body.classList.toggle('in-room', !!window.ROOMS && MY.D === 'd' && /^\/c\/\d/.test(h));
+    document.body.classList.toggle('in-lobby', !!window.ROOMS && MY.D === 'd' && h.startsWith('/lobby'));
     if (G) ctx = G.context(page); else page();
     if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0);
+    if (window.ROOMS) {  ROOMS.mountLobby(); if (h.startsWith('/lobby')) [900, 1900].forEach(t => setTimeout(() => refreshDark(), t)); }
     if (ST) requestAnimationFrame(() => ST.refresh());
     refreshDark();
   }
@@ -482,6 +488,7 @@
     const h = routeOf();
     if (firstRoute || !anim) { render(h); if (firstRoute) { firstRoute = false; } return; }
     if (busy) return; busy = true;
+    if (window.ROOMS && MY.D === 'd' && /^\/c\/\d/.test(h)) { ROOMS.transition(() => render(h), () => { busy = false; }); return; }
     if (MY.transition) { MY.transition(G, labelOf(h), () => { render(h); if (h === '/' || h.startsWith('/s/')) ctx && ctx.add(() => MY.heroIntro(G)); }, () => { busy = false; }); return; }
     const sh = $('#shutter'); sh.querySelector('.shutter-label').innerHTML = labelOf(h);
     G.timeline({ onComplete: () => { busy = false; } })
@@ -514,6 +521,7 @@
     const lead = MY.intro(G, anim);
     await load();
     initLenis();
+    if (window.ROOMS) ROOMS.init({ items: ITEMS, cats: CATS, name: c => tx('메뉴' + c.id + ' 이름', c.name) });
     chrome();
     cursor();
     refreshDark = darkWatch();
