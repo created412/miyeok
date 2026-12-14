@@ -256,9 +256,12 @@
     const stmt = stmtRaw.split(' ').map(w => w.startsWith('*') ? `<span class="sw r">${esc(w.replace(/\*/g, ''))}</span>` : `<span class="sw">${esc(w)}</span>`).join(' ');
     const yr = new Date().getFullYear();
     const H = { n, crew, yr, tx, esc, CATS, ITEMS, pad, wordsHTML, charsHTML };
+    const useRooms = !!window.ROOMS && MY.D === 'd';
 
     app.innerHTML = `
     ${MY.heroHTML(H)}
+
+    ${useRooms ? ROOMS.lobbyHTML() : ''}
 
     <section class="statement wrap sec" data-dark><p class="k">PROLOGUE</p><p class="stmt">${stmt}</p></section>
 
@@ -271,9 +274,9 @@
         <div class="num"><b data-count="6">0</b><span>개의 분과</span><small>독서 · 영화 · 예능 · 뮤지컬 · 게임 · 사진</small></div>
         <div class="num"><b data-count="${crew.length}">0</b><span>명의 선생님</span><small>CAST & CREW</small></div>
       </div>
-      <p class="k" style="margin-top:110px">PROGRAM — 상영관 안내</p>
+      ${useRooms ? '' : `<p class="k" style="margin-top:110px">PROGRAM — 상영관 안내</p>
       <h2 class="h2"><span class="line-mask"><span>오늘 어느 상영관에 들어가 볼까요<span class="r">?</span></span></span></h2>
-      ${MY.progHTML(H)}
+      ${MY.progHTML(H)}`}
     </section>
 
     ${MY.lobbyHTML(H)}
@@ -374,6 +377,7 @@
   const state = { cat: 0, sub: '', q: '', tgt: '', type: '' };
   function category(id) {
     const c = CATS.find(x => x.id === id); if (!c) return home();
+    if (window.ROOMS && MY.D === 'd') return ROOMS.hall(app, id);
     const all = ITEMS.filter(i => i.cat === c.key);
     const subs = [...new Set(all.map(i => i.sub || '기타'))];
     const types = [...new Set(all.map(i => i.type).filter(Boolean))];
@@ -472,8 +476,10 @@
     if ((m = h.match(/^\/c\/(\d)/))) { const id = +m[1]; page = () => category(id); }
     else if (h.startsWith('/about')) page = about;
     else { page = home; if ((m = h.match(/^\/s\/(.*)$/))) { const qv = m[1]; setTimeout(() => window.__openSearch(qv), 400); } }
+    document.body.classList.toggle('in-room', !!window.ROOMS && MY.D === 'd' && /^\/c\/\d/.test(h));
     if (G) ctx = G.context(page); else page();
     if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0);
+    if (window.ROOMS) { if (h === '/lobby') [60, 500, 1300].forEach(t => setTimeout(() => { const l = document.getElementById('rmLobby'); if (l && routeOf() === '/lobby') { if (ST) ST.refresh(); lenis ? lenis.scrollTo(l, { immediate: true }) : l.scrollIntoView(); } }, t)); ROOMS.mountLobby(); }
     if (ST) requestAnimationFrame(() => ST.refresh());
     refreshDark();
   }
@@ -482,6 +488,7 @@
     const h = routeOf();
     if (firstRoute || !anim) { render(h); if (firstRoute) { firstRoute = false; } return; }
     if (busy) return; busy = true;
+    if (window.ROOMS && MY.D === 'd' && /^\/c\/\d/.test(h)) { ROOMS.transition(() => render(h), () => { busy = false; }); return; }
     if (MY.transition) { MY.transition(G, labelOf(h), () => { render(h); if (h === '/' || h.startsWith('/s/')) ctx && ctx.add(() => MY.heroIntro(G)); }, () => { busy = false; }); return; }
     const sh = $('#shutter'); sh.querySelector('.shutter-label').innerHTML = labelOf(h);
     G.timeline({ onComplete: () => { busy = false; } })
@@ -514,6 +521,7 @@
     const lead = MY.intro(G, anim);
     await load();
     initLenis();
+    if (window.ROOMS) ROOMS.init({ items: ITEMS, cats: CATS, name: c => tx('메뉴' + c.id + ' 이름', c.name) });
     chrome();
     cursor();
     refreshDark = darkWatch();
