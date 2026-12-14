@@ -61,7 +61,7 @@
   function lobbyInner() {
     return '<h2 class="title">어느 상영관으로 모실까요?<small>가고 싶은 상영관을 골라 눌러 주세요</small></h2>' + mapHTML();
   }
-  function lobbyHTML() { return '<section class="rm mapmode" id="rmLobby" data-dark aria-label="상영관 선택">' + lobbyInner() + '</section>'; }
+  function lobbyHTML() { return '<section class="rm mapmode" id="rmLobby" data-bg="' + (new URLSearchParams(location.search).get('bg') || '1') + '" data-dark aria-label="상영관 선택">' + lobbyInner() + '</section>'; }
 
   let peeked = 0;
   function mountLobby() {

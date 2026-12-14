@@ -605,7 +605,7 @@ export function run(G, done, opt = {}) {
       if (c.width !== Math.round(W)) { c.width = Math.round(W); c.height = Math.round(H); }
       const x = c.getContext('2d'); x.clearRect(0, 0, W, H);
       if (S.beam < 0.02) return;
-      if (!dust.length) for (let i = 0; i < 110; i++) dust.push({ u: Math.random(), v: Math.random(), s: 0.4 + Math.random() * 1.4, sp: 0.0003 + Math.random() * 0.0009, ph: Math.random() * 6.28 });
+      if (!dust.length) for (let i = 0; i < (LITE ? 40 : 110); i++) dust.push({ u: Math.random(), v: Math.random(), s: 0.4 + Math.random() * 1.4, sp: 0.0003 + Math.random() * 0.0009, ph: Math.random() * 6.28 });
       const bw = Math.min(W * 0.78, 1000);
       x.globalCompositeOperation = 'lighter';
       dust.forEach(p => {
@@ -620,6 +620,7 @@ export function run(G, done, opt = {}) {
       });
     }
 
+    const LITE = new URLSearchParams(location.search).get('open') === 'lite';
     /* 술: 진자처럼 흔들림. 묶이는 순간 크게 흔들리고, 커튼이 흔들리면 따라 흔들리고, 마우스로 건드리면 흔들림 */
     const t1 = performance.now();
     function tassels() {
@@ -629,7 +630,7 @@ export function run(G, done, opt = {}) {
         ks.forEach((k, i) => {
           const el = TS[i]; if (!el) return; PD[i].el = el.querySelector('.sk');
           const w = Math.max(30, k.waist * 0.6);
-          if (k.on && !PD[i].shown) { PD[i].shown = true; PD[i].drop = 1; PD[i].w += 0.03 * (i ? -1 : 1); }
+          if (k.on && !PD[i].shown) { PD[i].shown = true; PD[i].drop = 0.5; PD[i].w += 0.012 * (i ? -1 : 1); }
           PD[i].drop *= 0.86;
           el.style.width = w + 'px'; el.style.left = (k.x - w * 0.493) + 'px'; el.style.top = (k.y - w * 0.04 - PD[i].drop * w * 0.12) + 'px';
           el.style.opacity = PD[i].shown ? String(1 - PD[i].drop * 0.8) : '0';
@@ -637,8 +638,8 @@ export function run(G, done, opt = {}) {
       }
       PD.forEach((d, i) => {
         if (!d.el) return;
-        const rest = Math.sin(t * 0.9 + i * 2.1) * 0.005 + S.mot * Math.sin(t * 1.6 + i) * 0.02;
-        d.w += (rest - d.a) * 0.03; d.w *= 0.972; d.a += d.w;
+        const rest = Math.sin(t * 0.9 + i * 2.1) * 0.005 + S.mot * Math.sin(t * 1.6 + i) * 0.012;
+        d.w += (rest - d.a) * 0.04; d.w *= 0.955; d.a += d.w; d.a = Math.max(-0.22, Math.min(0.22, d.a));
         d.el.style.transform = `rotate(${d.a.toFixed(4)}rad)`;
       });
     }
@@ -647,7 +648,7 @@ export function run(G, done, opt = {}) {
       const vx = e.clientX - lmx; lmx = e.clientX;
       PD.forEach((d, i) => {
         if (!d.el) return; const r = d.el.getBoundingClientRect();
-        if (Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height * 0.6)) < r.width * 0.9) d.w += vx * 0.0007 * (i ? -1 : 1);
+        if (Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height * 0.6)) < r.width * 0.9) d.w += Math.max(-40, Math.min(40, vx)) * 0.0004 * (i ? -1 : 1);
       });
     });
 
@@ -687,6 +688,8 @@ export function run(G, done, opt = {}) {
       requestAnimationFrame(() => requestAnimationFrame(settle));
     });
 
+    if (LITE && !opt.mounted) { tkl.style.display = 'none'; torn = true; K.run = false; curtainShow().then(() => { if (tl) tl.timeScale(1.5); }); }
+
     /* 다시 들어왔을 때: 입장권 없이, 커튼이 이미 묶여 있는 첫 화면으로 */
     if (opt.mounted) {
       try { const n = sessionStorage.getItem('miyeok-ticket-d'); if (n) ensureBadge(n, false); } catch (e) {}
@@ -696,7 +699,7 @@ export function run(G, done, opt = {}) {
       Object.assign(S, { p: 1, tie: 1, rope: 1, dim: 0.95, pre: 0, spot: 0.4, mot: 0.12, mamt: 0 });
       root.querySelectorAll('.ds-tie').forEach(el => { el.style.opacity = 1; });
       finished = true; resolve(); settle();
-      PD[0].w += 0.03; PD[1].w += 0.03;
+      PD[0].w += 0.012; PD[1].w += 0.012;
       threeP.then(T => { if (!alive) return; gl = T ? makeCurtain(T, cv, S, box) : null; if (!gl) root.classList.add('nogl'); layout(); startLoop(); });
     }
   });
