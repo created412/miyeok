@@ -564,12 +564,14 @@ export function run(G, done, opt = {}) {
         .add(settle, 12.3);
     }
 
+    let skip = 0;
     function startLoop() {
       const loop = () => {
         if (!alive) return;
         if (!root.isConnected) { dispose(); return; }        /* 다른 상영관으로 가서 첫 화면이 사라지면 정리 */
         raf = requestAnimationFrame(loop);
         if (document.hidden || !vis) return;                 /* 첫 화면이 안 보이면 쉬기 */
+        if (root.classList.contains('settled') && (skip ^= 1)) return;   /* 자리 잡은 뒤엔 절반 프레임으로 가볍게 */
         if (gl) gl.frame(); else cssFrame(); tassels(); dustFrame();
       };
       loop();
