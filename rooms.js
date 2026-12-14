@@ -39,6 +39,12 @@
       { p: [423, 497, 662, 497, 668, 722, 605, 722, 603, 826, 423, 826], s: [455, 512, 623, 579], d: [509, 752, 565, 801] },
       { p: [93, 830, 340, 830, 340, 1190, 155, 1190, 152, 1072, 85, 1072], s: [131, 846, 306, 911], d: [194, 1100, 251, 1149] },
       { p: [432, 830, 675, 830, 684, 1072, 612, 1072, 610, 1190, 425, 1190], s: [461, 846, 635, 911], d: [514, 1100, 571, 1149] }] } };
+  /* 꼭짓점을 둥글게 깎은 윤곽선 (사각형으로 안 보이게) */
+  function roundPath(f, r) {
+    const P = []; for (let i = 0; i < f.length; i += 2) P.push([f[i], f[i + 1]]);
+    const n = P.length, pt = (a, b, d) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l]; };
+    return P.map((c, i) => { const p = P[(i + n - 1) % n], q = P[(i + 1) % n], d = Math.min(r, Math.hypot(c[0] - p[0], c[1] - p[1]) / 2, Math.hypot(c[0] - q[0], c[1] - q[1]) / 2), a = pt(c, p, d), b = pt(c, q, d); return (i ? 'L' : 'M') + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + c[0].toFixed(1) + ' ' + c[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); }).join('') + 'Z';
+  }
   const portrait = matchMedia('(orientation:portrait)');
   function mapHTML() {
     const M = portrait.matches ? MAPS.tall : MAPS.wide, [cx, cy, z] = M.c;
@@ -50,7 +56,7 @@
       const [x, y, w, h] = box(r.d), mid = x + w / 2, f = M.font, t = esc(nameOf(k + 1));
       const sw2 = Math.max([...t].reduce((a, c) => a + (c.charCodeAt(0) > 0x2e80 ? 1 : .6), 0) * f + 22, w + 14), top = y - f * 2.15;
       return '<a href="#/c/' + (k + 1) + '" data-n="' + (k + 1) + '" aria-label="' + (k + 1) + '관 ' + t + ' ' + of(k + 1).length + '편 입장">'
-        + '<polygon class="room" points="' + r.p.map((v, i) => i % 2 ? Y(v) : X(v)).join(' ') + '"/>'
+        + '<path class="room" d="' + roundPath(r.p.map((v, i) => i % 2 ? Y(v) : X(v)), 18) + '"/>'
         + '<rect class="glow" x="' + sx + '" y="' + sy + '" width="' + sw + '" height="' + sh + '" rx="3"/><polygon class="rmbeam" points="' + [sx + sw * .4, sy - sh * .8, sx + sw * .6, sy - sh * .8, sx + sw, sy + sh, sx, sy + sh].join(' ') + '"/>' + books
         + '<g class="door"><polygon class="spill" fill="url(#rmspill)" points="' + [x, y + h, x + w, y + h, x + w * 1.35, y + h * 1.6, x - w * .35, y + h * 1.6].join(' ') + '"/><rect class="light" fill="url(#rmlight)" x="' + (x + w * .08) + '" y="' + (y + h * .06) + '" width="' + w * .84 + '" height="' + h * .94 + '"/><rect class="lf" x="' + (x + w * .08) + '" y="' + (y + h * .06) + '" width="' + w * .42 + '" height="' + h * .94 + '"/><rect class="rt" x="' + (x + w * .5) + '" y="' + (y + h * .06) + '" width="' + w * .42 + '" height="' + h * .94 + '"/></g>'
         + '<g class="sign"><rect x="' + (mid - sw2 / 2) + '" y="' + top + '" width="' + sw2 + '" height="' + f * 2.2 + '" rx="5"/><text class="rmno" x="' + mid + '" y="' + (top + f * .8) + '" font-size="' + f * .62 + '">' + (k + 1) + '관</text><text x="' + mid + '" y="' + (top + f * 1.82) + '" font-size="' + f + '">' + t + '</text></g></a>';

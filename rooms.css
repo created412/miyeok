@@ -115,7 +115,7 @@
 .rm .rmfloor{flex:1;min-height:0;width:100%}
 .rm .rmfloor a{cursor:pointer;outline:none}
 .rm .rmfloor .room{fill:#ffd58a00;stroke:#ffd58a00;stroke-width:3;stroke-linejoin:round;transition:fill .25s,stroke .25s}
-.rm .rmfloor .on .room,.rm .rmfloor a:focus-visible .room{fill:#ffffff14;stroke:#fff;stroke-width:7;filter:drop-shadow(0 0 8px #fffc)}
+.rm .rmfloor .on .room,.rm .rmfloor a:focus-visible .room{fill:#ffd58a1f;stroke:#ffe2a6;stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ffd58a99)}
 .rm .glow{fill:none;stroke:#ffe9a8;stroke-width:12;opacity:0;filter:blur(7px);transition:opacity .8s ease}
 .rm .rmbeam{display:none}
 .rm .on .glow,.rm a:focus-visible .glow{opacity:.75}
