@@ -607,7 +607,7 @@ export function run(G, done, opt = {}) {
       if (c.width !== Math.round(W)) { c.width = Math.round(W); c.height = Math.round(H); }
       const x = c.getContext('2d'); x.clearRect(0, 0, W, H);
       if (S.beam < 0.02) return;
-      if (!dust.length) for (let i = 0; i < (LITE ? 40 : 110); i++) dust.push({ u: Math.random(), v: Math.random(), s: 0.4 + Math.random() * 1.4, sp: 0.0003 + Math.random() * 0.0009, ph: Math.random() * 6.28 });
+      if (!dust.length) for (let i = 0; i < 40; i++) dust.push({ u: Math.random(), v: Math.random(), s: 0.4 + Math.random() * 1.4, sp: 0.0003 + Math.random() * 0.0009, ph: Math.random() * 6.28 });
       const bw = Math.min(W * 0.78, 1000);
       x.globalCompositeOperation = 'lighter';
       dust.forEach(p => {
@@ -622,7 +622,6 @@ export function run(G, done, opt = {}) {
       });
     }
 
-    const LITE = new URLSearchParams(location.search).get('open') === 'lite';
     /* 술: 진자처럼 흔들림. 묶이는 순간 크게 흔들리고, 커튼이 흔들리면 따라 흔들리고, 마우스로 건드리면 흔들림 */
     const t1 = performance.now();
     function tassels() {
@@ -690,7 +689,8 @@ export function run(G, done, opt = {}) {
       requestAnimationFrame(() => requestAnimationFrame(settle));
     });
 
-    if (LITE && !opt.mounted) { tkl.style.display = 'none'; torn = true; K.run = false; curtainShow().then(() => { if (tl) tl.timeScale(1.5); }); }
+    /* 입장권 단계 없이 바로 커튼이 열림 */
+    if (!opt.mounted) { tkl.style.display = 'none'; torn = true; K.run = false; curtainShow().then(() => { if (tl) tl.timeScale(1.5); }); }
 
     /* 다시 들어왔을 때: 입장권 없이, 커튼이 이미 묶여 있는 첫 화면으로 */
     if (opt.mounted) {

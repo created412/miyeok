@@ -461,16 +461,8 @@ body.in-room .cursor,body.in-lobby .cursor{display:none!important}
 .rm.mapmode{--cv:#4E5B31;--cv2:#1E2512;--cg:#C9A45C}
 .rm.mapmode::before,.rm.mapmode::after{content:"";position:absolute;pointer-events:none;z-index:0}
 .rm.mapmode>*{position:relative;z-index:1}
-/* 1) 커튼 결: 양옆 벨벳 주름 + 위에서 내려오는 조명 */
-.rm.mapmode[data-bg="1"]{background:radial-gradient(ellipse 60% 70% at 50% 8%,#4a5a2a55,#0000 70%),#0a120b}
-.rm.mapmode[data-bg="1"]::before{inset:0 auto 0 0;width:clamp(0px,18vw,300px);background:repeating-linear-gradient(90deg,#1E2512 0,#4E5B31 9%,#8A9A4E 14%,#4E5B31 19%,#1E2512 28%);opacity:.9;-webkit-mask:linear-gradient(90deg,#000 55%,#0000);mask:linear-gradient(90deg,#000 55%,#0000)}
-.rm.mapmode[data-bg="1"]::after{inset:0 0 0 auto;width:clamp(0px,18vw,300px);background:repeating-linear-gradient(90deg,#1E2512 0,#4E5B31 9%,#8A9A4E 14%,#4E5B31 19%,#1E2512 28%);opacity:.9;-webkit-mask:linear-gradient(270deg,#000 55%,#0000);mask:linear-gradient(270deg,#000 55%,#0000)}
-/* 2) 무대 조명: 안내도 뒤 큰 금빛 후광 + 위 스포트라이트 두 줄기 */
-.rm.mapmode[data-bg="2"]{background:radial-gradient(ellipse 48% 62% at 50% 55%,#c9a45c38,#0000 72%),radial-gradient(ellipse 120% 40% at 50% 100%,#4E5B3166,#0000),#0a120b}
-.rm.mapmode[data-bg="2"]::before{left:14%;top:-6%;width:22%;height:70%;background:linear-gradient(180deg,#ffe9b255,#0000 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(10px)}
-.rm.mapmode[data-bg="2"]::after{right:14%;top:-6%;width:22%;height:70%;background:linear-gradient(180deg,#ffe9b255,#0000 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(10px)}
-/* 3) 극장 로비: 금색 전구 띠 + 벨벳 바닥 빛 + 양옆 어두운 금 테두리 */
-.rm.mapmode[data-bg="3"]{background:linear-gradient(180deg,#141b0c,#0a120b 40%,#16200d),#0a120b}
-.rm.mapmode[data-bg="3"]::before{inset:56px 0 0;border-inline:clamp(0px,5vw,80px) solid transparent;background:radial-gradient(circle,#ffd98a 0 2.4px,#0000 3px) 0 0/34px 34px;-webkit-mask:linear-gradient(90deg,#000,#0000 5%,#0000 95%,#000);mask:linear-gradient(90deg,#000,#0000 5%,#0000 95%,#000);opacity:.55;filter:drop-shadow(0 0 5px #ffc14d)}
-.rm.mapmode[data-bg="3"]::after{inset:auto 0 0;height:30%;background:radial-gradient(ellipse 70% 100% at 50% 100%,#4E5B3166,#0000)}
+/* 커튼 결: 양옆 벨벳 주름 + 위에서 내려오는 조명 */
+.rm.mapmode{background:radial-gradient(ellipse 60% 70% at 50% 8%,#4a5a2a55,#0000 70%),#0a120b}
+.rm.mapmode::before{inset:0 auto 0 0;width:clamp(0px,18vw,300px);background:repeating-linear-gradient(90deg,#1E2512 0,#4E5B31 9%,#8A9A4E 14%,#4E5B31 19%,#1E2512 28%);opacity:.9;-webkit-mask:linear-gradient(90deg,#000 55%,#0000);mask:linear-gradient(90deg,#000 55%,#0000)}
+.rm.mapmode::after{inset:0 0 0 auto;width:clamp(0px,18vw,300px);background:repeating-linear-gradient(90deg,#1E2512 0,#4E5B31 9%,#8A9A4E 14%,#4E5B31 19%,#1E2512 28%);opacity:.9;-webkit-mask:linear-gradient(270deg,#000 55%,#0000);mask:linear-gradient(270deg,#000 55%,#0000)}
 @media(max-width:900px){.rm.mapmode::before,.rm.mapmode::after{display:none}}

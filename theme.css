@@ -259,14 +259,16 @@ html[data-d="d"] .cur:after{height:14px;background:repeating-linear-gradient(90d
 html[data-d="d"] .curtain{display:block}
 html[data-d="d"] .cur-sign{border-color:rgba(201,164,92,.7);background:rgba(10,13,6,.84);color:var(--gold2)}
 body.d3d .heroD .drape,body.d3d .heroD .pelmet{visibility:hidden}
-.heroD .msign{border:1px solid rgba(201,164,92,.75);outline:1px solid rgba(201,164,92,.3);outline-offset:8px;background:rgba(9,12,5,.55)}
-.heroD .ms-k{font-family:var(--cg);font-size:15px;font-weight:600;letter-spacing:.42em;color:var(--gold)}
-.heroD .ms-t{font-family:var(--serif);letter-spacing:-.05em;--sh:-60%;animation:dSheen 7s cubic-bezier(.45,0,.25,1) 2s 2}
+.heroD .msign{border:1px solid rgba(201,164,92,.75);outline:1px solid rgba(201,164,92,.3);outline-offset:8px;background:rgba(9,12,5,.72)}
+.heroD .ms-k{font-family:var(--cg);font-size:16px;font-weight:700;letter-spacing:.42em;color:#F0D68C;text-shadow:0 2px 6px #000,0 0 14px #000a}
+.heroD .ms-s{color:#F4EEDA;text-shadow:0 2px 8px #000,0 0 18px #000b}
+.heroD .ms-now{text-shadow:0 2px 6px #000}
+.heroD .ms-t{font-family:var(--serif);letter-spacing:-.05em;filter:drop-shadow(0 3px 0 #0b1005) drop-shadow(0 6px 16px #000d);--sh:-60%;animation:dSheen 7s cubic-bezier(.45,0,.25,1) 2s 2}
 @property --sh{syntax:"<percentage>";inherits:true;initial-value:-60%}
 @keyframes dSheen{0%{--sh:-60%}38%,100%{--sh:160%}}
 .heroD .ms-t .ch{padding-bottom:.14em;margin-bottom:-.08em}
 /* 글자 자체의 그라데이션: 단어 전체에 이어지게(각 글자 위치는 theme.js가 맞춤). 빛줄기·번짐 없음 */
-.heroD .ms-t .ch>span{background-image:linear-gradient(105deg,transparent calc(var(--sh) - 7%),rgba(255,250,226,.7) var(--sh),transparent calc(var(--sh) + 7%)),linear-gradient(180deg,#B3B36A 0%,#7F9447 52%,#5E713A 100%);background-size:var(--gw,100%) 100%,100% 100%;background-position:var(--gx,0) 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroD .ms-t .ch>span{background-image:linear-gradient(105deg,transparent calc(var(--sh) - 7%),rgba(255,250,226,.7) var(--sh),transparent calc(var(--sh) + 7%)),linear-gradient(180deg,#F3EDB0 0%,#D2DC86 52%,#A9BE5C 100%);background-size:var(--gw,100%) 100%,100% 100%;background-position:var(--gx,0) 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){.heroD .ms-t{animation:none}}
 @keyframes dFoil{0%,100%{background-position:110% 0,50% 50%,0 0}50%{background-position:-10% 0,50% 50%,0 0}}
 .heroD .ms-now{border-color:rgba(201,164,92,.5)}
